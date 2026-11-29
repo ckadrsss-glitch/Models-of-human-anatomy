@@ -1,0 +1,494 @@
+{
+ "generated": "2026-11-29",
+ "scale": 1.13074,
+ "fh_rotation_deg": 4.83,
+ "source_landmarks_mm": {
+  "S": [
+   19,
+   -3.5
+  ],
+  "N": [
+   84.5,
+   3
+  ],
+  "Po": [
+   -3,
+   -19.5
+  ],
+  "Or": [
+   68,
+   -25.5
+  ],
+  "Ba": [
+   -7.5,
+   -41.3
+  ],
+  "PTM": [
+   38.5,
+   -24
+  ],
+  "PNS": [
+   40.5,
+   -50
+  ],
+  "C0": [
+   9,
+   -27.5
+  ],
+  "Co": [
+   4.6,
+   -24.3
+  ]
+ },
+ "airway_REF": {
+  "upper": 17.37,
+  "lower": 14.88
+ },
+ "models": {
+  "REF": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 5.5,
+   "L1APog": 1.2,
+   "overbite": 2.6,
+   "overjet": 1.1,
+   "nasolabial": 101.38,
+   "lipCant": 7.67,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "V55": {
+   "CoA": 100.26,
+   "CoGn": 130,
+   "diff": 29.74,
+   "LAFH": 55,
+   "ANperp": 1,
+   "PogNperp": 14.23,
+   "MPFH": 16.26,
+   "facialAxis": 103.1,
+   "facialAxisDev": 13.1,
+   "U1A": 11.56,
+   "L1APog": 4.92,
+   "overbite": 2.2,
+   "overjet": 1.05,
+   "nasolabial": 53.05,
+   "lipCant": 55.99,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "V85": {
+   "CoA": 99.61,
+   "CoGn": 130,
+   "diff": 30.39,
+   "LAFH": 85,
+   "ANperp": 1,
+   "PogNperp": -11.01,
+   "MPFH": 31.83,
+   "facialAxis": 84.38,
+   "facialAxisDev": -5.62,
+   "U1A": -2.5,
+   "L1APog": 0.28,
+   "overbite": 2.92,
+   "overjet": 1.19,
+   "nasolabial": 112.65,
+   "lipCant": -3.6,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "MAX_R": {
+   "CoA": 95.14,
+   "CoGn": 130,
+   "diff": 34.86,
+   "LAFH": 69.73,
+   "ANperp": -4,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 5.5,
+   "L1APog": 3.82,
+   "overbite": 2.49,
+   "overjet": -3.94,
+   "nasolabial": 98.73,
+   "lipCant": 7.71,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "MAX_P": {
+   "CoA": 103.9,
+   "CoGn": 130,
+   "diff": 26.1,
+   "LAFH": 70.47,
+   "ANperp": 5,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 5.5,
+   "L1APog": -0.9,
+   "overbite": 2.69,
+   "overjet": 5.13,
+   "nasolabial": 104.14,
+   "lipCant": 7.64,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "U1_R": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 1.5,
+   "L1APog": -3.16,
+   "overbite": 5.88,
+   "overjet": 1.1,
+   "nasolabial": 107.81,
+   "lipCant": 1.23,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "U1_P": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 9,
+   "L1APog": 1.2,
+   "overbite": 0.86,
+   "overjet": 4.93,
+   "nasolabial": 94.76,
+   "lipCant": 14.29,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "L1_P": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 8.72,
+   "L1APog": 5,
+   "overbite": -1.5,
+   "overjet": 1.1,
+   "nasolabial": 95.36,
+   "lipCant": 13.68,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "L1_R": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 5.5,
+   "L1APog": -1.5,
+   "overbite": 3.96,
+   "overjet": 4,
+   "nasolabial": 101.38,
+   "lipCant": 7.67,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "U1_INT": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 5.36,
+   "L1APog": 1.2,
+   "overbite": 0.35,
+   "overjet": 0.86,
+   "nasolabial": 100.71,
+   "lipCant": 8.33,
+   "exposure": 2.4,
+   "FHdeg": 0
+  },
+  "L1_INT": {
+   "CoA": 100,
+   "CoGn": 130,
+   "diff": 30,
+   "LAFH": 70,
+   "ANperp": 1,
+   "PogNperp": 2.33,
+   "MPFH": 22.88,
+   "facialAxis": 93.95,
+   "facialAxisDev": 3.95,
+   "U1A": 5.5,
+   "L1APog": 1.29,
+   "overbite": 0.35,
+   "overjet": 0.86,
+   "nasolabial": 101.38,
+   "lipCant": 7.67,
+   "exposure": 2.4,
+   "FHdeg": 0
+  }
+ },
+ "passed": 37,
+ "total": 37,
+ "checks": [
+  {
+   "name": "FH horizontal (Po.y = Or.y) in film space",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "N-perp exactly ⟂ FH (vertical line through N; FH angle 0°)",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "Porion posterior to orbitale, both below N",
+   "pass": true,
+   "detail": [
+    [
+     -96.44598246025062,
+     -33.68269811137507
+    ],
+    [
+     -11.497300535230663,
+     -33.68269811137507
+    ]
+   ]
+  },
+  {
+   "name": "Pogonion (chin) ≠ porion (ear): Pog anterior & inferior",
+   "pass": true,
+   "detail": [
+    11.272939225931239,
+    -118.94417779829323
+   ]
+  },
+  {
+   "name": "anatomic Gn between Pog and Me (antero-inferior)",
+   "pass": true,
+   "detail": [
+    [
+     8.606448417711052,
+     -125.95368761540904
+    ],
+    [
+     11.272939225931239,
+     -118.94417779829323
+    ],
+    [
+     4.8835976906373775,
+     -127.84029216595619
+    ]
+   ]
+  },
+  {
+   "name": "constructed Gn ≠ anatomic Gn (N–Pog ∩ Go–Me)",
+   "pass": true,
+   "detail": 5.50329762938438
+  },
+  {
+   "name": "A between ANS and prosthion, posterior to both",
+   "pass": true,
+   "detail": [
+    [
+     11.221535683635118,
+     -58.127846837293625
+    ],
+    [
+     9.939768180004606,
+     -61.356783744111766
+    ],
+    [
+     12.842258209646866,
+     -70.37676727036377
+    ]
+   ]
+  },
+  {
+   "name": "REF Co–A = 100.0 mm",
+   "pass": true,
+   "detail": 100.00005498247886
+  },
+  {
+   "name": "REF Co–Gn = 130.0 mm",
+   "pass": true,
+   "detail": 130.00002251319307
+  },
+  {
+   "name": "REF differential = Co–Gn − Co–A = 30 mm",
+   "pass": true,
+   "detail": 29.999967530714216
+  },
+  {
+   "name": "REF ANS–Me = 70 mm (Table V: Co–A 100 → 70–74)",
+   "pass": true,
+   "detail": 69.9999606550236
+  },
+  {
+   "name": "REF A–N perp = +1 mm (adult composite)",
+   "pass": true,
+   "detail": 1.0000246660046113
+  },
+  {
+   "name": "REF Pog–N perp within large-face range −2…+2 mm (±0.5)",
+   "pass": true,
+   "detail": 2.3331957119312445
+  },
+  {
+   "name": "REF MP–FH ≈ 22° adult (±3)",
+   "pass": true,
+   "detail": 22.880836597241352
+  },
+  {
+   "name": "REF facial axis ≈ 90° (|deviation| ≤ 4°; Ricketts SD 3.5° — see VALIDATION.md)",
+   "pass": true,
+   "detail": 93.9463088232624
+  },
+  {
+   "name": "REF U1–A within 4–6 mm",
+   "pass": true,
+   "detail": 5.5000168803081415
+  },
+  {
+   "name": "REF L1–A-Pog within 1–3 mm",
+   "pass": true,
+   "detail": 1.199990058669064
+  },
+  {
+   "name": "REF overjet > 0 (no incisor collision)",
+   "pass": true,
+   "detail": 1.0976671959589073
+  },
+  {
+   "name": "REF upper incisor exposure 2–3 mm",
+   "pass": true,
+   "detail": 2.4000000000000057
+  },
+  {
+   "name": "REF nasolabial within lecture 102 ± 8°",
+   "pass": true,
+   "detail": 101.37629239584238
+  },
+  {
+   "name": "REF upper pharynx within 15–20 mm (historical)",
+   "pass": true,
+   "detail": 17.372418645124483
+  },
+  {
+   "name": "REF lower pharynx ≤ 15 mm",
+   "pass": true,
+   "detail": 14.88146978091872
+  },
+  {
+   "name": "V55 Co–Gn exactly constant (rigid rotation)",
+   "pass": true,
+   "detail": 130.00002251319307
+  },
+  {
+   "name": "V55 ANS–Me = 55 mm",
+   "pass": true,
+   "detail": 54.999970946154185
+  },
+  {
+   "name": "V55 cranium, ANS and point A unchanged",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "V85 Co–Gn exactly constant (rigid rotation)",
+   "pass": true,
+   "detail": 130.0000225131931
+  },
+  {
+   "name": "V85 ANS–Me = 85 mm",
+   "pass": true,
+   "detail": 85.000032427515
+  },
+  {
+   "name": "V85 cranium, ANS and point A unchanged",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "V85: chin moves posteriorly (CW rotation)",
+   "pass": true,
+   "detail": -13.34254762895765
+  },
+  {
+   "name": "V55: chin moves anteriorly (CCW rotation)",
+   "pass": true,
+   "detail": 11.897725421907655
+  },
+  {
+   "name": "Co–Gn constant during the whole animated rotation (every 0.05 s)",
+   "pass": true,
+   "detail": 5.684341886080802e-14
+  },
+  {
+   "name": "MAX_R A–N perp = −4 (posterior negative)",
+   "pass": true,
+   "detail": -3.9999945399953827
+  },
+  {
+   "name": "MAX_P A–N perp = +5 (anterior positive)",
+   "pass": true,
+   "detail": 5.000017416004621
+  },
+  {
+   "name": "U1_R / U1_P illustrate 1.5 / 9 mm",
+   "pass": true,
+   "detail": [
+    1.5000045239987116,
+    8.999999446156824
+   ]
+  },
+  {
+   "name": "U1_R keeps a positive overjet",
+   "pass": true,
+   "detail": 1.097679652818318
+  },
+  {
+   "name": "L1_P = +5 mm and keeps a positive overjet",
+   "pass": true,
+   "detail": [
+    5.00001669960453,
+    1.0976524584504368
+   ]
+  },
+  {
+   "name": "intrusion states reduce the overbite",
+   "pass": true,
+   "detail": [
+    0.3459432127443307,
+    0.3459432127443307
+   ]
+  }
+ ]
+}

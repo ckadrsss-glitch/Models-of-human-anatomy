@@ -1,0 +1,604 @@
+{
+ "units": "mm (lateral cephalogram, ≈8 % radiographic enlargement included in all 1984 values)",
+ "datasets": {
+  "mcnamara1984_tableV": {
+   "source": "McNamara JA Jr. A method of cephalometric evaluation. Am J Orthod 1984;86(6):449–469. doi:10.1016/S0002-9416(84)90352-X",
+   "note": "Composite norms (Table V). Derived by arbitrarily combining comparable values of Bolton, Burlington and Ann Arbor samples; not directly related to age or sex.",
+   "rows": [
+    {
+     "coA": 80,
+     "coGn": [
+      97,
+      100
+     ],
+     "lafh": [
+      57,
+      58
+     ]
+    },
+    {
+     "coA": 85,
+     "coGn": [
+      105,
+      108
+     ],
+     "lafh": [
+      60,
+      62
+     ]
+    },
+    {
+     "coA": 90,
+     "coGn": [
+      113,
+      116
+     ],
+     "lafh": [
+      63,
+      64
+     ]
+    },
+    {
+     "coA": 95,
+     "coGn": [
+      122,
+      125
+     ],
+     "lafh": [
+      67,
+      69
+     ]
+    },
+    {
+     "coA": 100,
+     "coGn": [
+      130,
+      133
+     ],
+     "lafh": [
+      70,
+      74
+     ]
+    },
+    {
+     "coA": 105,
+     "coGn": [
+      138,
+      141
+     ],
+     "lafh": [
+      75,
+      79
+     ]
+    }
+   ]
+  },
+  "lecture_composite_26": {
+   "source": "Supplied lecture slide (transcribed verbatim from the production brief; not modified)",
+   "note": "Rows 80, 85, 90, 95, 100, 105 coincide with Table V; the 20 intermediate rows are not printed in the 1984 paper.",
+   "rows": [
+    {
+     "coA": 80,
+     "coGn": [
+      97,
+      100
+     ],
+     "lafh": [
+      57,
+      58
+     ]
+    },
+    {
+     "coA": 81,
+     "coGn": [
+      99,
+      102
+     ],
+     "lafh": [
+      57,
+      58
+     ]
+    },
+    {
+     "coA": 82,
+     "coGn": [
+      101,
+      104
+     ],
+     "lafh": [
+      58,
+      59
+     ]
+    },
+    {
+     "coA": 83,
+     "coGn": [
+      103,
+      106
+     ],
+     "lafh": [
+      58,
+      59
+     ]
+    },
+    {
+     "coA": 84,
+     "coGn": [
+      104,
+      107
+     ],
+     "lafh": [
+      59,
+      60
+     ]
+    },
+    {
+     "coA": 85,
+     "coGn": [
+      105,
+      108
+     ],
+     "lafh": [
+      60,
+      62
+     ]
+    },
+    {
+     "coA": 86,
+     "coGn": [
+      107,
+      110
+     ],
+     "lafh": [
+      60,
+      62
+     ]
+    },
+    {
+     "coA": 87,
+     "coGn": [
+      109,
+      112
+     ],
+     "lafh": [
+      61,
+      63
+     ]
+    },
+    {
+     "coA": 88,
+     "coGn": [
+      111,
+      114
+     ],
+     "lafh": [
+      61,
+      63
+     ]
+    },
+    {
+     "coA": 89,
+     "coGn": [
+      112,
+      115
+     ],
+     "lafh": [
+      62,
+      64
+     ]
+    },
+    {
+     "coA": 90,
+     "coGn": [
+      113,
+      116
+     ],
+     "lafh": [
+      63,
+      64
+     ]
+    },
+    {
+     "coA": 91,
+     "coGn": [
+      115,
+      118
+     ],
+     "lafh": [
+      63,
+      64
+     ]
+    },
+    {
+     "coA": 92,
+     "coGn": [
+      117,
+      120
+     ],
+     "lafh": [
+      64,
+      65
+     ]
+    },
+    {
+     "coA": 93,
+     "coGn": [
+      119,
+      122
+     ],
+     "lafh": [
+      65,
+      66
+     ]
+    },
+    {
+     "coA": 94,
+     "coGn": [
+      121,
+      124
+     ],
+     "lafh": [
+      66,
+      67
+     ]
+    },
+    {
+     "coA": 95,
+     "coGn": [
+      122,
+      125
+     ],
+     "lafh": [
+      67,
+      69
+     ]
+    },
+    {
+     "coA": 96,
+     "coGn": [
+      124,
+      127
+     ],
+     "lafh": [
+      67,
+      69
+     ]
+    },
+    {
+     "coA": 97,
+     "coGn": [
+      126,
+      129
+     ],
+     "lafh": [
+      68,
+      70
+     ]
+    },
+    {
+     "coA": 98,
+     "coGn": [
+      128,
+      131
+     ],
+     "lafh": [
+      68,
+      70
+     ]
+    },
+    {
+     "coA": 99,
+     "coGn": [
+      129,
+      132
+     ],
+     "lafh": [
+      69,
+      71
+     ]
+    },
+    {
+     "coA": 100,
+     "coGn": [
+      130,
+      133
+     ],
+     "lafh": [
+      70,
+      74
+     ]
+    },
+    {
+     "coA": 101,
+     "coGn": [
+      132,
+      135
+     ],
+     "lafh": [
+      71,
+      75
+     ]
+    },
+    {
+     "coA": 102,
+     "coGn": [
+      134,
+      137
+     ],
+     "lafh": [
+      72,
+      76
+     ]
+    },
+    {
+     "coA": 103,
+     "coGn": [
+      136,
+      139
+     ],
+     "lafh": [
+      73,
+      77
+     ]
+    },
+    {
+     "coA": 104,
+     "coGn": [
+      137,
+      140
+     ],
+     "lafh": [
+      74,
+      78
+     ]
+    },
+    {
+     "coA": 105,
+     "coGn": [
+      138,
+      141
+     ],
+     "lafh": [
+      75,
+      79
+     ]
+    }
+   ]
+  },
+  "lecture_differential_examples": {
+   "source": "Supplied lecture slide (transcribed verbatim from the production brief; not modified)",
+   "note": "1984 text: 85 → 105–108 (Δ 20–23), 94 → 120–123 (Δ 26–29), 100 → 130–133 (Δ 30–33).",
+   "rows": [
+    {
+     "coA": 85,
+     "coGn": 105,
+     "diff": 20,
+     "label": "малое лицо"
+    },
+    {
+     "coA": 94,
+     "coGn": 120,
+     "diff": 26,
+     "label": "среднее лицо"
+    },
+    {
+     "coA": 100,
+     "coGn": 130,
+     "diff": 30,
+     "label": "большое лицо"
+    }
+   ]
+  }
+ },
+ "comparison": [
+  {
+   "coA": 80,
+   "lecture_coGn": "97–100",
+   "lecture_ansMe": "57–58",
+   "paper_coGn": "97–100",
+   "paper_ansMe": "57–58",
+   "status": "identical to 1984 Table V"
+  },
+  {
+   "coA": 81,
+   "lecture_coGn": "99–102",
+   "lecture_ansMe": "57–58",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 82,
+   "lecture_coGn": "101–104",
+   "lecture_ansMe": "58–59",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 83,
+   "lecture_coGn": "103–106",
+   "lecture_ansMe": "58–59",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 84,
+   "lecture_coGn": "104–107",
+   "lecture_ansMe": "59–60",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 85,
+   "lecture_coGn": "105–108",
+   "lecture_ansMe": "60–62",
+   "paper_coGn": "105–108",
+   "paper_ansMe": "60–62",
+   "status": "identical to 1984 Table V"
+  },
+  {
+   "coA": 86,
+   "lecture_coGn": "107–110",
+   "lecture_ansMe": "60–62",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 87,
+   "lecture_coGn": "109–112",
+   "lecture_ansMe": "61–63",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 88,
+   "lecture_coGn": "111–114",
+   "lecture_ansMe": "61–63",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 89,
+   "lecture_coGn": "112–115",
+   "lecture_ansMe": "62–64",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 90,
+   "lecture_coGn": "113–116",
+   "lecture_ansMe": "63–64",
+   "paper_coGn": "113–116",
+   "paper_ansMe": "63–64",
+   "status": "identical to 1984 Table V"
+  },
+  {
+   "coA": 91,
+   "lecture_coGn": "115–118",
+   "lecture_ansMe": "63–64",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 92,
+   "lecture_coGn": "117–120",
+   "lecture_ansMe": "64–65",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 93,
+   "lecture_coGn": "119–122",
+   "lecture_ansMe": "65–66",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 94,
+   "lecture_coGn": "121–124",
+   "lecture_ansMe": "66–67",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)",
+   "paper_text": "1984 text: Co–A 94 → Co–Gn 120–123, ANS–Me 66–68 (lecture row: 121–124 / 66–67)"
+  },
+  {
+   "coA": 95,
+   "lecture_coGn": "122–125",
+   "lecture_ansMe": "67–69",
+   "paper_coGn": "122–125",
+   "paper_ansMe": "67–69",
+   "status": "identical to 1984 Table V"
+  },
+  {
+   "coA": 96,
+   "lecture_coGn": "124–127",
+   "lecture_ansMe": "67–69",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 97,
+   "lecture_coGn": "126–129",
+   "lecture_ansMe": "68–70",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 98,
+   "lecture_coGn": "128–131",
+   "lecture_ansMe": "68–70",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 99,
+   "lecture_coGn": "129–132",
+   "lecture_ansMe": "69–71",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 100,
+   "lecture_coGn": "130–133",
+   "lecture_ansMe": "70–74",
+   "paper_coGn": "130–133",
+   "paper_ansMe": "70–74",
+   "status": "identical to 1984 Table V"
+  },
+  {
+   "coA": 101,
+   "lecture_coGn": "132–135",
+   "lecture_ansMe": "71–75",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 102,
+   "lecture_coGn": "134–137",
+   "lecture_ansMe": "72–76",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 103,
+   "lecture_coGn": "136–139",
+   "lecture_ansMe": "73–77",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 104,
+   "lecture_coGn": "137–140",
+   "lecture_ansMe": "74–78",
+   "paper_coGn": "",
+   "paper_ansMe": "",
+   "status": "lecture only (row not in 1984 Table V)"
+  },
+  {
+   "coA": 105,
+   "lecture_coGn": "138–141",
+   "lecture_ansMe": "75–79",
+   "paper_coGn": "138–141",
+   "paper_ansMe": "75–79",
+   "status": "identical to 1984 Table V"
+  }
+ ]
+}

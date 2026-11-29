@@ -1,0 +1,91 @@
+# Radiographic contours for the McNamara analysis, from the lateral projection of assets/skull.bin
+# (both sides superimposed, like a lateral cephalogram). Writes src/contours.js.
+#   mandible.post / inf / ant   posterior border of condyle+ramus, inferior border, anterior symphysis
+#   mandible.cond               condylar head outline (upper part, for condylion)
+#   maxilla.ant                 anterior contour of the maxilla in the midline slab (|x|<4 mm): ANS → prosthion
+#   incU / incL                 labial contour of the upper / lower central incisors (max z per row)
+# usage: python3 tools/contours.py
+import json, numpy as np
+from PIL import Image, ImageDraw
+H = json.load(open("assets/skull.json")); raw = open("assets/skull.bin", "rb").read()
+def ch(n):
+    c = next(c for c in H["chunks"] if c["name"] == n)
+    return np.frombuffer(raw[c["offset"]:c["offset"] + c["bytes"]], dtype=c["dtype"]).reshape(c["shape"])
+P = ch("position"); idx = ch("index").reshape(-1, 3)
+ob = {o[0]: o for o in H["objects"]}
+K = 8.0
+Z0, Z1, Y0, Y1 = -40.0, 110.0, -115.0, 30.0
+W, Hh = int((Z1 - Z0) * K), int((Y1 - Y0) * K)
+def mask(names, xmax=None):
+    m = Image.new("L", (W, Hh), 0); d = ImageDraw.Draw(m)
+    sel = np.zeros(len(P), bool)
+    for n in names:
+        _, _, a, nv = ob[n]; sel[a:a + nv] = True
+    tri = idx[sel[idx[:, 0]]]
+    if xmax is not None: tri = tri[np.abs(P[tri].mean(1)[:, 0]) < xmax]
+    for t in tri: d.polygon([((P[i, 2] - Z0) * K, (Y1 - P[i, 1]) * K) for i in t], fill=255)
+    return np.array(m) > 0
+zc = lambda col: Z0 + (col + 0.5) / K
+yc = lambda row: Y1 - (row + 0.5) / K
+R = lambda v: float(round(v, 2))
+def rows_max(M, ylo, yhi, zmin=-99, step=2):
+    out = []
+    for r in range(int((Y1 - yhi) * K), int((Y1 - ylo) * K) + 1, step):
+        c = np.where(M[r])[0]; c = c[zc(c) > zmin] if len(c) else c
+        if len(c): out.append([R(zc(c.max())), R(yc(r))])
+    return out
+M = mask(["Mandible"])
+rows = np.where(M.any(1))[0]; top = rows.min()
+post = []
+for r in range(top, rows.max() + 1, 4):
+    c = np.where(M[r])[0]
+    if len(c): post.append([R(zc(c.min())), R(yc(r))])
+inf = []
+cols = np.where(M.any(0))[0]
+for c in range(cols.min(), cols.max() + 1, 4):
+    r = np.where(M[:, c])[0]
+    if len(r): inf.append([R(zc(c)), R(yc(r.max()))])
+ant = rows_max(M, -106, -76, zmin=55, step=4)
+# condylar head outline: upper boundary per column for z in [0, 18]
+cond = []
+for c in range(int((0 - Z0) * K), int((18 - Z0) * K), 2):
+    r = np.where(M[:, c])[0]; r = r[yc(r) > -40] if len(r) else r
+    if len(r): cond.append([R(zc(c)), R(yc(r.min()))])
+MX = mask(["Maxilla.l", "Maxilla.r"], xmax=4)
+maxa = rows_max(MX, -64, -44, zmin=70, step=2)
+IU = mask(["Upper medial incisor.l", "Upper medial incisor.r"]); IL = mask(["Lower medial incisor.l", "Lower medial incisor.r"])
+incU = rows_max(IU, -80, -50, step=2); incL = rows_max(IL, -95, -68, step=2)
+def lowest(Mk):
+    r = np.where(Mk.any(1))[0].max(); c = np.where(Mk[r])[0]; return [R(zc(c.mean())), R(yc(r))]
+def highest(Mk):
+    r = np.where(Mk.any(1))[0].min(); c = np.where(Mk[r])[0]; return [R(zc(c.mean())), R(yc(r))]
+out = {"note": "lateral-projection contours, mm (z anterior, y up), source specimen; see tools/contours.py",
+       "mandible": {"post": post, "inf": inf, "ant": ant, "cond": cond},
+       "maxilla": {"ant": maxa}, "incU": incU, "incL": incL,
+       "tipU": lowest(IU), "tipL": highest(IL)}
+for key, n in [("m6U", "Upper first molar tooth.l"), ("m6L", "Lower first molar tooth.l"), ("p4U", "Upper first premolar.l"), ("p4L", "Lower first premolar.l")]:
+    Mk = mask([n]); out[key] = lowest(Mk) if key.endswith("U") else highest(Mk)
+# apices (pivots for incisor proclination): highest / lowest point of the central incisor roots
+out["apexU"] = highest(IU); out["apexL"] = lowest(IL)
+# airway (midline Z-Anatomy soft tissues, assets/soft.bin): posterior pharyngeal wall and posterior border of the tongue
+SH = json.load(open("assets/soft.json")); sraw = open("assets/soft.bin", "rb").read()
+sch = lambda n: (lambda c: np.frombuffer(sraw[c["offset"]:c["offset"] + c["bytes"]], dtype=c["dtype"]).reshape(c["shape"]))(next(c for c in SH["chunks"] if c["name"] == n))
+SP = sch("position"); sob = {o[0]: o for o in SH["objects"]}
+def verts(names, xw):
+    v = np.concatenate([SP[sob[n][2]:sob[n][2] + sob[n][3]] for n in names]); return v[np.abs(v[:, 0]) < xw]
+wv = verts(["Nasopharynx", "Oropharynx", "Laryngopharynx"], 2.0)
+wall = []
+for y in np.arange(-34, -112, -3.0):
+    s_ = wv[(wv[:, 1] <= y + 1.5) & (wv[:, 1] > y - 1.5)]
+    if len(s_): wall.append([R(s_[:, 2].min()), R(y)])
+tv = verts(["Tongue"], 3.0)
+tongue = []
+for y in np.arange(-70, -104, -2.0):
+    s_ = tv[(tv[:, 1] <= y + 1) & (tv[:, 1] > y - 1)]
+    if len(s_) and s_[:, 2].min() < 34: tongue.append([R(s_[:, 2].min()), R(y)])
+out["airway"] = {"wall": wall, "tongue": tongue}
+print("wall", wall); print("tongue", tongue)
+open("src/contours.js", "w").write("// generated by tools/contours.py — do not edit\nexport const CONTOURS = " + json.dumps(out, separators=(",", ":")) + ";\n")
+print({k: out[k] for k in ["tipU","tipL","m6U","m6L","p4U","p4L","apexU","apexL"]})
+print("cond", cond[::4]); print("maxa", maxa); print("ant", ant)
+print("incU", incU[::2]); print("incL", incL[::2])

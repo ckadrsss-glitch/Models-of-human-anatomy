@@ -1,0 +1,76 @@
+// Calibrates the specimen scale and every parameter set shown in the film so that the values MEASURED
+// on the deformed bone hit the chosen targets exactly (Levenberg–Marquardt, finite differences).
+// Updates SCALE in src/morph.js and writes src/states.js.     usage: node tools/calibrate.mjs
+import fs from 'fs';
+import { pathToFileURL } from 'url';
+const MORPH = new URL('../src/morph.js', import.meta.url);
+
+function gauss(A, b) {
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  return M.map((r, i) => r[n] / r[i]);
+}
+function solve(ceph, base, keys, targets, { iters = 80, h = 0.02 } = {}) {
+  let x = keys.map((k) => base[k] ?? 0), lambda = 1e-2;
+  const P = (xx) => { const o = { ...base }; keys.forEach((k, i) => (o[k] = xx[i])); return o; };
+  const res = (xx) => { const c = ceph(P(xx)); return targets.map(([m, v, w = 1]) => (c[m] - v) * w); };
+  let r = res(x), err = r.reduce((a, b) => a + b * b, 0);
+  for (let it = 0; it < iters && err > 1e-10; it++) {
+    const J = keys.map((_, j) => { const xx = x.slice(); xx[j] += h; return res(xx).map((v, i) => (v - r[i]) / h); });
+    const n = keys.length, A = Array.from({ length: n }, () => new Array(n).fill(0)), g = new Array(n).fill(0);
+    for (let a = 0; a < n; a++) { for (let b = 0; b < n; b++) for (let i = 0; i < r.length; i++) A[a][b] += J[a][i] * J[b][i]; for (let i = 0; i < r.length; i++) g[a] += J[a][i] * r[i]; }
+    let improved = false;
+    for (let t = 0; t < 12 && !improved; t++) {
+      const M = A.map((row, a) => row.map((v, b) => v + (a === b ? lambda * (1 + v) : 0)));
+      const dx = gauss(M, g.map((v) => -v)), xn = x.map((v, i) => v + dx[i]);
+      const rn = res(xn), en = rn.reduce((a, b) => a + b * b, 0);
+      if (en < err) { x = xn; r = rn; err = en; lambda = Math.max(lambda / 3, 1e-7); improved = true; } else lambda *= 4;
+    }
+    if (!improved) break;
+  }
+  return { P: Object.fromEntries(Object.entries(P(x)).map(([k, v]) => [k, +v.toFixed(4)])), err };
+}
+
+let REF, M, scale;
+for (let pass = 0; pass < 6; pass++) {
+  M = await import(MORPH.href + '?v=' + pass);
+  const c0 = M.ceph(REF ?? M.ZERO);
+  scale = +(M.SCALE * 100 / c0.CoA).toFixed(5);            // Co–A = 100 mm
+  if (Math.abs(scale - M.SCALE) > 1e-5) {
+    fs.writeFileSync(MORPH, fs.readFileSync(MORPH, 'utf8').replace(/export const SCALE = [\d.]+;/, `export const SCALE = ${scale};`));
+    M = await import(MORPH.href + '?w=' + pass);
+  }
+  const s = solve(M.ceph, REF ?? M.ZERO, ['chin', 'rot', 'nas', 'u1', 'l1'],
+    [['CoGn', 130], ['LAFH', 70], ['ANperp', 1.0], ['U1A', 5.5], ['L1APog', 1.2]]);
+  REF = s.P;
+  console.log('pass', pass, 'SCALE', M.SCALE, 'CoA', M.ceph(REF).CoA.toFixed(3), 'err', s.err.toExponential(2));
+  if (Math.abs(M.ceph(REF).CoA - 100) < 0.002 && s.err < 1e-6) break;
+}
+const { ceph } = M;
+const fit = (keys, targets, base = REF) => { const s = solve(ceph, base, keys, targets); if (s.err > 1e-4) console.warn('residual', keys, targets, s.err); return s.P; };
+const OJ = ceph(REF).overjet;
+// vertical configurations: rigid rotation of the same mandible about the condylar centre; the upper dento-alveolar
+// segment follows (occlusion kept), cranium, ANS and point A stay
+const vert = (lafh) => fit(['rot'], [['LAFH', lafh]]);
+const STATES = {
+  REF,
+  V55: vert(55),                                           // same mandible, short lower face (autorotation forward)
+  V85: vert(85),                                           // same mandible, long lower face (down-and-back)
+  MAX_R: fit(['max'], [['ANperp', -4]]),                   // retrusive maxilla
+  MAX_P: fit(['max'], [['ANperp', 5]]),                    // protrusive maxilla
+  U1_R: fit(['u1', 'l1'], [['U1A', 1.5], ['overjet', OJ]]),   // retroclined upper incisor (lower follows: no collision)
+  U1_P: fit(['u1'], [['U1A', 9.0]]),                       // proclined upper incisor (overjet increases)
+  L1_P: fit(['l1', 'u1'], [['L1APog', 5.0], ['overjet', OJ]]),  // proclined lower incisor (upper follows)
+  L1_R: fit(['l1'], [['L1APog', -1.5]]),                   // retroclined lower incisor
+  U1_INT: { ...REF, u1v: -2.0 },                           // upper incisor intrusion (up 2 mm)
+  L1_INT: { ...REF, l1v: -2.0 },                           // lower incisor intrusion (down 2 mm)
+};
+const keys = ['CoA', 'CoGn', 'diff', 'LAFH', 'ANperp', 'PogNperp', 'MPFH', 'facialAxis', 'U1A', 'L1APog', 'overbite', 'overjet', 'nasolabial', 'lipCant', 'exposure'];
+for (const [k, P] of Object.entries(STATES)) { const c = ceph(P); console.log(k.padEnd(7), keys.map((m) => `${m} ${c[m].toFixed(1)}`).join('  ')); }
+fs.writeFileSync(new URL('../src/states.js', import.meta.url), `// generated by tools/calibrate.mjs — do not edit (SCALE ${scale})
+export const STATES = ${JSON.stringify(STATES, null, 1)};
+`);

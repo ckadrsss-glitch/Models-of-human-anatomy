@@ -79,8 +79,8 @@ export const CAM = {
   full: { k: 3.9, cz: -82, cy: -10 },        // whole skull, face to the right
   face: { k: 7.6, cz: -14, cy: -58 },        // face, FH and N-perp, mandible
   mid: { k: 5.8, cz: -30, cy: -50 },         // Co → Gn effective lengths
-  teeth: { k: 13.5, cz: 4, cy: -78 },        // incisors, A vertical, A–Pog
-  airway: { k: 8.6, cz: -52, cy: -82 },      // pharynx
+  teeth: { k: 13.5, cz: 13, cy: -78 },        // incisors, A vertical, A–Pog
+  airway: { k: 8.6, cz: -57, cy: -82 },      // pharynx
   stack: { k: 3.0, cz: -32, cy: -40, dyA: 120, dyB: -73.3, clipA: [300, 885], clipB: [885, 1500] },  // two faces stacked (hook, payoff)
 };
 const mixCam = (A, B, u) => ({ k: Math.exp(lerp(Math.log(A.k), Math.log(B.k), u)), cz: lerp(A.cz, B.cz, u), cy: lerp(A.cy, B.cy, u) });

@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 FR=${1:-build/frames}; AU=${2:-assets/audio/mix.m4a}; NAME=${3:-CK_BIOMECHANICS_McNAMARA}; OUT=export; mkdir -p "$OUT" build
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$AU")
-VB=$(python3 -c "print(int((24.3*8*1024*1024/float('$DUR') - 160000 - 30000)/1000))")   # kbit/s, ~24.3 MB target incl. container
+VB=$(python3 -c "print(int((23.4*8*1000*1000/float('$DUR') - 160000 - 30000)/1000))")   # kbit/s, ~23.4 MB (decimal) target incl. container
 M="$OUT/${NAME}_MASTER.mp4"; I="$OUT/${NAME}_INSTAGRAM.mp4"
 echo "duration $DUR s · Instagram video ${VB}k"
 ffmpeg -y -v error -framerate 30 -i "$FR/%05d.jpg" -i "$AU" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 12 -profile:v high \

@@ -225,7 +225,7 @@ export class Film {
     let y = y0 + pad;
     for (const r of rows) {
       const l = r.lh ?? lh;
-      this.text(x, r.t, r.align === 'left' ? cx - w / 2 + 28 : cx, y + l / 2 - 2, { size: r.s ?? 28, weight: r.w ?? 600, color: r.c ?? '#fff', alpha: alpha * (r.a ?? 1), align: r.align ?? 'center', maxW: w - 40, shadow: false });
+      this.text(x, r.t, r.align === 'left' ? cx - w / 2 + 28 : cx, y + l / 2 - 2, { size: Math.max(23, r.s ?? 28), weight: r.w ?? 600, color: r.c ?? '#fff', alpha: alpha * (r.a ?? 1), align: r.align ?? 'center', maxW: w - 40, shadow: false });
       y += l;
     }
     return h;
@@ -372,7 +372,7 @@ export class Film {
         { t: 'NASOLABIAL ANGLE', c: COL.ang, s: 30, w: 700 },
         { t: `модель ${ri(c.nasolabial)}°  ·  ориентир 102° ± 8°`, s: 26, w: 600 },
         { t: 'лекционный ориентир · McNamara 1984 цитирует ≈ 110°', c: COL.dim, s: 21, w: 500, lh: 34 },
-      ], { alpha: vA * (1 - smooth((t - T.lip + 0.05) / 0.3)), w: 860 });
+      ], { alpha: vA * (1 - smooth((t - 13.35) / 0.3)), w: 860 });
     }
     const l = win(t, T.lip + 0.1, 15.35, 0.35, 0.3) * fade;
     if (l > 0) {
@@ -381,10 +381,10 @@ export class Film {
       this.arc(x, sn, v, ls, { radius: 70, color: COL.ang, alpha: l, progress: smooth((t - T.lip - 0.2) / 0.5) });
       this.text(x, `${ri(c.lipCant)}°`, ls[0] + 26, ls[1] + 34, { size: 34, weight: 700, color: COL.ang, alpha: l, align: 'left' });
       this.panel(x, 540, 1452, [
-        { t: 'UPPER LIP CANT', c: COL.ang, s: 30, w: 700 },
+        { t: 'UPPER LIP CANT', c: COL.ang, s: 30, w: 700, _: 0 },
         { t: `модель ${ri(c.lipCant)}°  ·  ♀ 14° ± 8° (лекция)`, s: 26, w: 600 },
         { t: 'исторический / лекционный ориентир — нет в статье 1984 г.', c: COL.dim, s: 21, w: 500, lh: 34 },
-      ], { alpha: l, w: 860 });
+      ], { alpha: l * smooth((t - 13.45) / 0.3), w: 860 });
     }
   }
 
@@ -575,12 +575,13 @@ export class Film {
     this.line(x, P(c.Co), P(c.Gn), { color: COL.lin, width: 4.5, alpha: g, glow: 0.35 });
     this.dot(x, P(c.Co), { alpha: g, r: 4.5, color: COL.lin }); this.dot(x, P(c.Gn), { alpha: g, r: 4.5, color: COL.lin });
     const mG = P([(c.Co[0] + c.Gn[0]) / 2, (c.Co[1] + c.Gn[1]) / 2]);
-    this.text(x, `Co–Gn ${ri(c.CoGn)} mm`, mG[0] - 60, mG[1] + 28, { size: 32, weight: 700, color: COL.lin, alpha: g });
+    const lG = P([c.Co[0] + (c.Gn[0] - c.Co[0]) * 0.32, c.Co[1] + (c.Gn[1] - c.Co[1]) * 0.32]);
+    this.text(x, `Co–Gn ${ri(c.CoGn)} mm`, lG[0] - 20, lG[1] + 44, { size: 32, weight: 700, color: COL.lin, alpha: g });
     // lower anterior face height — changes
     const h = a * smooth((t - T.inc10 + 0.3) / 0.4);
     this.line(x, P(c.ANS), P(c.Me), { color: COL.lin, width: 4, alpha: h, dash: [14, 8] });
     this.dot(x, P(c.ANS), { alpha: h, r: 4.5 }); this.dot(x, P(c.Me), { alpha: h, r: 4.5 });
-    this.text(x, `ANS–Me ${ri(c.LAFH)} mm`, Math.min(P(c.ANS)[0], P(c.Me)[0]) - 34, (P(c.ANS)[1] + P(c.Me)[1]) / 2 - 20, { size: 30, weight: 700, color: COL.lin, alpha: h, align: 'right' });
+    this.text(x, `ANS–Me ${ri(c.LAFH)} mm`, Math.max(P(c.ANS)[0], P(c.Me)[0]) + 26, P(c.ANS)[1] + 70, { size: 30, weight: 700, color: COL.lin, alpha: h, align: 'left' });
     // condylar hinge + rotation sense
     const rotA = a * morph;
     const c0 = P(c.C0), dr = c.rotDelta = (d.P.rot - ST.REF.rot);
@@ -598,7 +599,7 @@ export class Film {
     const dev = Math.abs(c.PogNperp - ref.PogNperp) > 2;
     this.dot(x, pg, { r: 6, color: dev ? COL.dev : COL.lin, alpha: pc });
     this.line(x, np, pg, { color: dev ? COL.dev : COL.lin, width: 3.5, alpha: pc });
-    this.text(x, `Pog ${sg(c.PogNperp)} mm`, Math.max(np[0], pg[0]) + 18, pg[1] - 4, { size: 30, weight: 700, color: dev ? COL.dev : COL.lin, alpha: pc, align: 'left' });
+    this.text(x, `Pog ${sg(c.PogNperp)} mm`, Math.min(Math.max(np[0], pg[0]) + 18, 1050 - this.tw(`Pog ${sg(c.PogNperp)} mm`, 30)), pg[1] + 40, { size: 30, weight: 700, color: dev ? COL.dev : COL.lin, alpha: pc, align: 'left' });
     // captions
     const cap = (tt, t0, t1, col) => this.text(x, tt, 540, 1508, { size: 32, weight: 700, color: col, alpha: a * win(t, t0, t1, 0.3, 0.3) });
     cap(`ANS–Me ↑  →  Pog кзади ${sg(c.PogNperp - ref.PogNperp)} mm · ретрогнатия`, VERT_KEYS[1][0] - 0.2, VERT_KEYS[2][0] + 0.2, COL.dev);
@@ -778,7 +779,6 @@ export class Film {
     // functional occlusal plane
     const f = a * smooth((t - T.op16) / 0.45);
     this.line(x, P(c.m6), P(c.p4), { color: COL.plane, width: 3.5, alpha: f, extendA: 40, extendB: 260, progress: smooth((t - T.op16) / 0.7) });
-    this.text(x, 'functional occlusal plane', P(c.m6)[0] + 10, P(c.m6)[1] + 40, { size: 24, weight: 600, color: COL.plane, alpha: f, align: 'left' });
     {   // lower incisal edge relative to the functional occlusal plane (signed, + above the plane)
       const fl = a * smooth((t - T.op16 - 0.5) / 0.4);
       const A = c.m6, dv = [c.p4[0] - A[0], c.p4[1] - A[1]], L = Math.hypot(...dv), u = [dv[0] / L, dv[1] / L];
@@ -786,7 +786,7 @@ export class Film {
       const dd = (c.tipL[1] - foot[1]) >= 0 ? Math.hypot(c.tipL[0] - foot[0], c.tipL[1] - foot[1]) : -Math.hypot(c.tipL[0] - foot[0], c.tipL[1] - foot[1]);
       this.line(x, P(foot), P(c.tipL), { color: COL.lin, width: 3, alpha: fl });
       this.dot(x, P(c.tipL), { r: 4.5, alpha: fl, color: COL.lin });
-      this.text(x, `L1 ↔ FOP ${sg(dd)} mm`, P(c.tipL)[0] - 30, P(c.tipL)[1] + 60, { size: 26, weight: 700, color: COL.lin, alpha: fl, align: 'right' });
+      this.text(x, `L1 ↔ FOP ${sg(dd)} mm`, P(c.tipL)[0] + 40, P(c.tipL)[1] + 110, { size: 28, weight: 700, color: COL.lin, alpha: fl * (1 - win(t, V16_KEYS[4][0] - 0.3, V16_KEYS[6][0], 0.25, 0.25)), align: 'left' });
     }
     const r = a * win(t, T.ob16 + 0.15, 101.65, 0.35, 0.3);
     this.panel(x, 540, 1452, [

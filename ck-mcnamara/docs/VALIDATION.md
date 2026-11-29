@@ -2,6 +2,8 @@
 
 Checked against McNamara JA Jr., Am J Orthod 1984;86(6):449–469. "Shown" = what the film displays.
 
+> **V2 FINAL:** the complete, page-referenced report is [SCIENTIFIC_VALIDATION.md](SCIENTIFIC_VALIDATION.md). Rows 12, 16, 17 below were updated for V2.
+
 | # | Topic | Lecture (brief) | Original 1984 | Shown in the film |
 |---|---|---|---|---|
 | 1 | Composite table | 26 rows, Co–A 80…105 mm | Table V prints **6 rows** (80, 85, 90, 95, 100, 105) | the 6 Table V rows; note that the 20 intermediate rows are lecture-only. Full 26-row table kept unmodified in `data/` |
@@ -15,12 +17,12 @@ Checked against McNamara JA Jr., Am J Orthod 1984;86(6):449–469. "Shown" = wha
 | 9 | Mandibular plane | ≈ 25° / ≈ 22° | Go–Me to anatomic FH; 25° mixed, 22° adult | ✔ |
 | 10 | Facial axis | raw ≈ 90°, deviation 0° | Ba–N vs PTM → constructed Gn; recorded as deviation from 90°; negative = vertical | ✔ both conventions shown separately |
 | 11 | Pog – N perp | −8…−6 / −4…0 / −2…+2 (9 yrs / ♀ / ♂) | same ranges, by facial size (small / medium / large) | size categories, lecture age/sex in brackets |
-| 12 | U1 – A vertical | 4–5 mm | **4–6 mm** (independent of age) | 4–6 mm main, 4–5 mm as lecture |
+| 12 | U1 – A vertical | 4–5 mm | **4–6 mm** (independent of age) | 4–6 mm (V2: measured to the facial surface, three positions shown) |
 | 13 | L1 – A-Pog | 1–3 mm | +1…+3 mm | ✔ |
 | 14 | Upper incisor exposure | ≈ 2–3 mm | 2–3 mm at rest; clinical examination preferred | ✔ |
 | 15 | Lower incisor vertical | no target | relate tip to functional occlusal plane; decision from LAFH vs Co–A | ✔ no number shown |
-| 16 | Upper pharynx | > 10 mm (slide) | Ann Arbor ≈ 17.4 mm; ≤ 5 mm = possible impairment (ENT) | 15–20 mm (historical) + "> 10 mm is not a universal threshold" |
-| 17 | Lower pharynx | 11–14 mm; > 15 mm | text 10–12 mm (Table I ♀ 11.3 ± 3.3, ♂ 13.5 ± 4.3); > 15 mm → anterior tongue / tonsils | 11–14 mm (lecture) with the > 15 mm caveat |
+| 16 | Upper pharynx | > 10 mm (slide) | Ann Arbor ≈ 17.4 mm; ≤ 5 mm = possible impairment (ENT) | V2: Ann Arbor ≈ 17.4 mm, ≤ 5 mm only an indicator (ENT); "10 / 15 mm are not universal limits" |
+| 17 | Lower pharynx | 11–14 mm; > 15 mm | text 10–12 mm (Table I ♀ 11.3 ± 3.3, ♂ 13.5 ± 4.3); > 15 mm → anterior tongue / tonsils | V2: **10–12 mm (1984)**, > 15 mm → assess tongue posture / tonsils |
 | 18 | Nasolabial angle | 102° ± 8° | paper cites ≈ 110° (Scheideman) | 102° ± 8° labelled lecture; 110° mentioned |
 | 19 | Upper-lip cant | ♀ 14° ± 8°, ♂ 8° ± 8° | **not in the paper** | ♀ 14° ± 8° labelled lecture; ♂ value not verified → not shown |
 | 20 | Ages of samples | lecture-provided | consistent with the paper | ✔ |

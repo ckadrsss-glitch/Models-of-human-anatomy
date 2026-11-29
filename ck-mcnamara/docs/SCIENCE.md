@@ -3,7 +3,7 @@
 Primary source: **McNamara JA Jr. A method of cephalometric evaluation. Am J Orthod 1984;86(6):449–469.**
 doi:10.1016/S0002-9416(84)90352-X (PDF: media.dent.umich.edu/labs/mcnamara). All definitions below were checked
 against this paper. Values that come only from the supplied lecture slides are labelled **lecture** in the film and here.
-Discrepancies are listed in [VALIDATION.md](VALIDATION.md).
+Discrepancies are listed in [VALIDATION.md](VALIDATION.md); the V2 page-referenced report is [SCIENTIFIC_VALIDATION.md](SCIENTIFIC_VALIDATION.md).
 
 ## 1. Definitions used in the film (1984 paper)
 

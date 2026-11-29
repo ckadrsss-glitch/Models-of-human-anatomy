@@ -255,8 +255,8 @@
    "FHdeg": 0
   }
  },
- "passed": 37,
- "total": 37,
+ "passed": 45,
+ "total": 45,
  "checks": [
   {
    "name": "FH horizontal (Po.y = Or.y) in film space",
@@ -397,14 +397,28 @@
    "detail": 101.37629239584238
   },
   {
-   "name": "REF upper pharynx within 15–20 mm (historical)",
+   "name": "REF upper pharynx near Ann Arbor adult mean 17.4 mm (±3; McNamara 1984 p. 463)",
    "pass": true,
    "detail": 17.372418645124483
   },
   {
-   "name": "REF lower pharynx ≤ 15 mm",
+   "name": "REF lower pharynx below the 15–16 mm concern level (paper: mean 10–12 mm, p. 463/468)",
    "pass": true,
    "detail": 14.88146978091872
+  },
+  {
+   "name": "upper pharynx measured on the anterior half of the soft palate, lower at tongue ∩ mandibular border",
+   "pass": true,
+   "detail": [
+    [
+     -57.20708006259653,
+     -75.85371114146326
+    ],
+    [
+     -58.98974652967627,
+     -100.88430700819099
+    ]
+   ]
   },
   {
    "name": "V55 Co–Gn exactly constant (rigid rotation)",
@@ -422,6 +436,16 @@
    "detail": 0
   },
   {
+   "name": "V55 mandible not stretched or shortened (max pairwise change of 388 bone-fixed contour points)",
+   "pass": true,
+   "detail": 5.861977570020827e-14
+  },
+  {
+   "name": "V55 bone point at the REF pogonion moves on an arc about the condylar centre",
+   "pass": true,
+   "detail": 122.09651944227659
+  },
+  {
    "name": "V85 Co–Gn exactly constant (rigid rotation)",
    "pass": true,
    "detail": 130.0000225131931
@@ -437,14 +461,24 @@
    "detail": 0
   },
   {
-   "name": "V85: chin moves posteriorly (CW rotation)",
+   "name": "V85 mandible not stretched or shortened (max pairwise change of 388 bone-fixed contour points)",
    "pass": true,
-   "detail": -13.34254762895765
+   "detail": 7.105427357601002e-14
   },
   {
-   "name": "V55: chin moves anteriorly (CCW rotation)",
+   "name": "V85 bone point at the REF pogonion moves on an arc about the condylar centre",
+   "pass": true,
+   "detail": 122.09651944227662
+  },
+  {
+   "name": "V55: chin moves up and forward (CCW rotation)",
    "pass": true,
    "detail": 11.897725421907655
+  },
+  {
+   "name": "V85: chin moves down and back (CW rotation)",
+   "pass": true,
+   "detail": -13.34254762895765
   },
   {
    "name": "Co–Gn constant during the whole animated rotation (every 0.05 s)",
@@ -488,6 +522,27 @@
    "detail": [
     0.3459432127443307,
     0.3459432127443307
+   ]
+  },
+  {
+   "name": "LAFH measured ANS → Menton (not Gn / Pog)",
+   "pass": true,
+   "detail": [
+    69.9999606550236,
+    69.9999606550236
+   ]
+  },
+  {
+   "name": "narration: no overlapping clips, all inside the film",
+   "pass": true,
+   "detail": 20
+  },
+  {
+   "name": "A·B·C overlay inside the climax, before the payoff",
+   "pass": true,
+   "detail": [
+    67.55499999999999,
+    72.55
    ]
   }
  ]

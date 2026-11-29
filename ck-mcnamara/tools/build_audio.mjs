@@ -7,7 +7,7 @@
 // usage: node tools/build_audio.mjs        outputs: assets/audio/{music,voiceover,mix}.m4a, build/*.wav
 import fs from 'fs';
 import { execFileSync } from 'child_process';
-import { T, DURATION, VERT_KEYS, MAX_KEYS, U1_KEYS, L1_KEYS, V16_KEYS, PAYOFF, OUTRO_T0 } from '../src/timeline.js';
+import { T, DURATION, VERT_KEYS, MAX_KEYS, U1_KEYS, L1_KEYS, V16_KEYS, PAYOFF, OVERLAY, OUTRO_T0 } from '../src/timeline.js';
 import { VOICE } from '../src/voice.js';
 const U = (t) => t, SUF = '', EN_TEMPO_ACTIVE = 1;
 const SR = 48000, DUR = DURATION, N = Math.round(SR * DUR);
@@ -16,17 +16,17 @@ let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7ffffff
 const sm = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const env = (t, a, b, fi, fo) => Math.max(0, Math.min(1, (t - a) / fi, (b - t) / fo));
 const CH = [
-  [0, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],          // Dm9
-  [15.4, [58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]]],     // B♭maj7
-  [29.7, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],       // Dm9 — position ≠ size
-  [32.9, [87.31, [1, 1.5, 2, 2.52, 3.0, 4.5]]],      // Fmaj9
-  [53.0, [98.0, [1, 1.5, 2, 2.4, 3.0, 4.5]]],        // Gm9 — climax
-  [64.6, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],       // Dm9
-  [76.4, [58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]]],     // B♭maj7 — dentition
-  [101.8, [87.31, [1, 1.5, 2, 2.52, 3.0, 4.5]]],     // Fmaj9 — airway
-  [108.4, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],      // Dm9 — conclusion
+  [0, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],          // Dm9 — hook
+  [20.4, [58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]]],     // B♭maj7 — reference planes
+  [35.4, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],       // Dm9 — size ≠ position
+  [38.2, [87.31, [1, 1.5, 2, 2.52, 3.0, 4.5]]],      // Fmaj9
+  [58.5, [98.0, [1, 1.5, 2, 2.4, 3.0, 4.5]]],        // Gm9 — climax
+  [75.2, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],       // Dm9
+  [90.9, [58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]]],     // B♭maj7 — dentition
+  [120.1, [87.31, [1, 1.5, 2, 2.52, 3.0, 4.5]]],     // Fmaj9 — airway
+  [129.1, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],      // Dm9 — conclusion
 ];
-const thin = (t) => 1 - 0.8 * sm((t - 52.6) / 0.4) * (1 - sm((t - (T.int9 + 0.4)) / 0.4));   // breath before the climax
+const thin = (t) => 1 - 0.8 * sm((t - (T.int11 - 0.9)) / 0.4) * (1 - sm((t - (T.int11 + 0.9)) / 0.4));   // breath before the re-hook
 for (let ci = 0; ci < CH.length; ci++) {
   const t0 = U(CH[ci][0]), [root, iv] = CH[ci][1], t1 = ci + 1 < CH.length ? U(CH[ci + 1][0]) : DUR;
   const a0 = Math.max(0, t0 - 1.5), a1 = Math.min(DUR, t1 + 1.5);
@@ -55,7 +55,7 @@ for (let i = 0; i < N; i++) {
 }
 // ---- muted pulse under the vertical climax
 for (let n = 0; ; n++) {
-  const t0 = T.same10 + n * 0.3; if (t0 > PAYOFF[1]) break;
+  const t0 = T.same10 + n * 0.3; if (t0 > PAYOFF[1]) break; if (t0 > T.int11 - 1.0 && t0 < OVERLAY[0] + 0.4) continue;
   const f = (n % 8 < 4) ? 196.0 : 174.6, g = 0.012 * sm((t0 - T.same10) / 2) * (1 - sm((t0 - (PAYOFF[1] - 1.2)) / 1.2));
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + 0.26) * SR); i++) {
     const u = i / SR - t0, e = Math.min(1, u / 0.02) * Math.exp(-u * 10);
@@ -112,42 +112,44 @@ function impact(t0, gain) {      // soft low impact (sine drop) + bell
 }
 const ICH = [];
 // scene transitions
-[[5.3, 1.0, 0.3], [29.4, 0.9, 0.25], [44.5, 0.9, 0.28], [52.7, 1.0, 0.3], [PAYOFF[0] - 0.4, 0.9, 0.3], [PAYOFF[1] - 0.4, 0.9, 0.25], [76.2, 1.0, 0.28], [101.6, 1.0, 0.28], [108.2, 1.0, 0.28], [115.4, 1.0, 0.3]].forEach((w) => whoosh(...w));
-// 01 hook
-tick(0.05, 659.25, 0.05); chime(T.same + 0.5, 880, 0.045); chime(T.diff, 587.33, 0.06);
+[[7.0, 1.0, 0.28], [20.1, 0.9, 0.22], [26.1, 0.9, 0.22], [35.1, 0.9, 0.25], [47.8, 0.9, 0.28], [58.1, 1.0, 0.3], [PAYOFF[0] - 0.4, 0.9, 0.3], [PAYOFF[1] - 0.4, 0.9, 0.25],
+  [90.6, 1.0, 0.28], [119.8, 1.0, 0.28], [128.8, 1.0, 0.28], [141.6, 1.0, 0.3]].forEach((w) => whoosh(...w));
+// 01 triple hook (visible from frame 0)
+tick(0.05, 659.25, 0.05); sweep(0.35, 0.6, 500, 950, 0.012); chime(1.1, 880, 0.045); chime(1.7, 587.33, 0.06); tick(T.pron, 784, 0.025); tick(T.retro, 698.5, 0.025);
 // 02 title
 chime(T.mcn, 659.25, 0.05);
-// 03 soft tissue angles
+// 03 soft tissue
 sweep(T.nasolab, 0.6, 600, 1100, 0.012); chime(T.nasolab + 0.6, 783.99, 0.04); sweep(T.lip + 0.2, 0.6, 600, 1100, 0.012); chime(T.lip + 0.7, 739.99, 0.04);
+[T.inc3, T.nose3, T.thick3, T.pos3].forEach((t, k) => tick(t, 880 + k * 60, 0.026));
 // 04 reference planes
 [T.po, T.or, T.na].forEach((t, k) => tick(t, 1046.5 + k * 70, 0.035, -0.3 + k * 0.3));
 sweep(T.or + 0.15, 0.7, 450, 850, 0.01); sweep(T.perp, 0.8, 500, 950, 0.01); tick(T.perp + 0.6, 1318.5, 0.03);
 // 05 A–N perp
 tick(T.a5, 987.8, 0.035); chime(T.line5 + 0.2, 783.99, 0.045); MAX_KEYS.slice(1, 5).forEach(([t]) => tick(t, 784, 0.022));
-// 06 position ≠ size
-impact(T.pos6, 0.1); chime(T.size6 + 0.1, 880, 0.05);
+// 06 size ≠ position
+impact(T.size6, 0.1); chime(T.pos6 + 0.1, 880, 0.05);
 // 07 effective lengths, differential
 [T.co7, T.a7, T.co7b, T.gn7].forEach((t, k) => tick(t, 987.8 - k * 50, 0.035));
-sweep(T.a7, 0.7, 450, 800, 0.01); sweep(T.co7b, 0.8, 450, 850, 0.01); chime(T.sub8 + 0.2, 783.99, 0.06); chime(T.prop8, 659.25, 0.04);
-// 08–09 chart + table
-[46.4, 47.15, 47.9].forEach((t, k) => chime(t, [523.25, 659.25, 783.99][k], 0.04)); tick(49.3, 880, 0.025); tick(50.3, 987.8, 0.025);
-// 10 climax: rotations, payoff
-riser(T.now9 + 0.2, T.same10, 0.035);
+sweep(T.a7, 0.7, 450, 800, 0.01); sweep(T.co7b, 0.8, 450, 850, 0.01); chime(T.sub8 + 0.2, 783.99, 0.06);
+// 08–09 examples + composite table
+[48.4, 49.2, 50.0].forEach((t, k) => chime(t, [523.25, 659.25, 783.99][k], 0.04)); [T.len9, T.lafh9, T.size9].forEach((t) => tick(t - 0.15, 880, 0.028));
+// 10 climax: rotations, re-hook, A·B·C, payoff
 VERT_KEYS.slice(1, 4).forEach(([t]) => tick(t, 659.25, 0.03));
 sweep(T.inc10, 1.2, 300, 650, 0.012); sweep(T.dec10, 1.2, 650, 300, 0.012);
-impact(PAYOFF[0] + 0.1, 0.14); chime(62.45, 739.99, 0.05);
+riser(T.int11 - 0.2, T.not11, 0.03); impact(T.not11, 0.12); chime(T.chg11, 739.99, 0.05);
+impact(PAYOFF[0] + 0.1, 0.12);
 // 11–12
-[T.ans11, T.mp11, T.axis11, T.pog12].forEach((t, k) => { tick(t, 880 + k * 60, 0.032); sweep(t + 0.1, 0.6, 500, 900, 0.008); });
+[T.ans12, T.mp12, T.axis12, T.pog13].forEach((t, k) => { tick(t, 880 + k * 60, 0.032); sweep(t + 0.1, 0.6, 500, 900, 0.008); }); tick(T.neg13, 587.33, 0.03);
 // 13–15 dentition
-tick(T.teeth13, 1046.5, 0.035); chime(T.val14, 783.99, 0.045); U1_KEYS.slice(1, 5).forEach(([t]) => tick(t, 784, 0.02));
-chime(T.val15, 739.99, 0.045); L1_KEYS.slice(1, 3).forEach(([t]) => tick(t, 784, 0.02));
-[T.exp16, T.ob16, T.op16].forEach((t, k) => tick(t, 880 + k * 80, 0.03)); V16_KEYS.slice(1, 6).forEach(([t]) => tick(t, 700, 0.015));
+tick(91.0, 1046.5, 0.035); chime(T.val14, 783.99, 0.045); U1_KEYS.slice(1, 5).forEach(([t]) => tick(t, 784, 0.02)); impact(T.tooth15, 0.07);
+chime(T.val16, 739.99, 0.045); L1_KEYS.slice(1, 3).forEach(([t]) => tick(t, 784, 0.02)); tick(T.shift16, 587.33, 0.03);
+[T.exp17, T.ob17, T.op17].forEach((t, k) => tick(t, 880 + k * 80, 0.03)); V16_KEYS.slice(1, 6).forEach(([t]) => tick(t, 700, 0.015));
 // 16 airway
-chime(T.up17, 659.25, 0.04); chime(T.lo17, 587.33, 0.04); tick(105.9, 440, 0.04);
-// 17 summary, 18 question
-[108.6, 109.72, 110.84, 111.96, 113.08].forEach((t, k) => tick(t, 659.25 + k * 90, 0.03));
-impact(T.norm18, 0.08);
-[0, 0.4, 0.8, 1.2].forEach((d) => tick(T.trg19 + d, 1174.7, 0.03));
+chime(T.up18, 659.25, 0.04); chime(T.lo18 + 1.0, 587.33, 0.04); impact(T.d2_18, 0.07);
+// 17 conclusion, 18 question
+[T.size19, T.pos19, T.vert19, T.comp19].forEach((t, k) => tick(t, 659.25 + k * 90, 0.03));
+impact(T.plan19, 0.08);
+[0, 0.3, 0.6, 0.9].forEach((d) => tick(T.next20 + d, 1174.7, 0.03));
 // outro: soft D-major-add9 swell under the logo
 for (let i = Math.floor((OUTRO_T0 + 0.4) * SR); i < N; i++) {
   const t = i / SR, g = sm((t - OUTRO_T0 - 0.4) / 0.8) * (1 - sm((t - (DUR - 1.6)) / 1.4)) * 0.05;

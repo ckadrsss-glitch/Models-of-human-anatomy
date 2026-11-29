@@ -21,9 +21,9 @@ export const BRAND = {
   height: 1920,
   font: 'Montserrat, system-ui, sans-serif',
   colors: {
-    bgCenter: '#18263b',   // graphite-blue centre (V2: lighter than V1 #0a1730)
-    bgMid: '#111c2d',
-    bgEdge: '#090f1a',     // edges
+    bgCenter: '#21334d',   // graphite-blue centre (McNamara V2 final: lighter again, still premium-dark)
+    bgMid: '#182740',
+    bgEdge: '#0e1828',     // edges
     glow: 'rgba(110,160,230,0.09)', // soft cool glow behind the subject
     text: '#ffffff',
     accent: '#2de2d0',     // turquoise

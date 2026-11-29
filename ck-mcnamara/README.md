@@ -1,18 +1,19 @@
-# CK BIOMECHANICS — McNamara Analysis
+# CK BIOMECHANICS — McNamara Analysis · V2 FINAL EDITION
 
-Образовательная 3D-анимация (Three.js / WebGL) · **123.5 с · 1080 × 1920 · 30 fps** · русская озвучка
+Образовательная 3D-анимация (Three.js / WebGL) · **149 с · 1080 × 1920 · 30 fps** · русская озвучка
 ElevenLabs «Принц Нури». Первоисточник: McNamara JA Jr. *A method of cephalometric evaluation.* Am J Orthod 1984;86(6):449–469.
 
 | | |
 |---|---|
-| INSTAGRAM (< 25 МБ) | `export/CK_BIOMECHANICS_McNAMARA_INSTAGRAM.mp4` — H.264 2-pass + AAC |
-| MASTER | `export/CK_BIOMECHANICS_McNAMARA_MASTER.mp4` — H.264 CRF 12 + AAC 320 kbit/s |
+| INSTAGRAM (< 25 МБ) | `export/CK_BIOMECHANICS_McNAMARA_V2_INSTAGRAM.mp4` — H.264 2-pass, yuv420p, faststart + AAC 128 kbit/s |
+| MASTER | `export/CK_BIOMECHANICS_McNAMARA_V2_MASTER.mp4` — H.264 CRF 12 + AAC 320 kbit/s |
 | Обложка Reels | `export/CK_BIOMECHANICS_McNAMARA_COVER.png` (.jpg) |
-| Озвучка | `assets/audio/voiceover.m4a` (дорожка), `assets/voice/m01…m19.mp3` (реплики), `assets/audio/mix.m4a` (финальный микс), субтитры `docs/voiceover_ru.srt` (не вшиты) |
+| Озвучка | `assets/audio/voiceover.m4a` (дорожка), `assets/voice2/n*.mp3` (новые реплики V2) + `assets/voice/m*.mp3` (сохранённые), порядок — `src/voice.js` (`tools/v2/build_voice.mjs`), `assets/audio/mix.m4a` (финальный микс), субтитры `docs/voiceover_ru.srt` (не вшиты) |
 | Нормативные данные | `data/mcnamara_norms.json`, `data/lecture_composite_26.csv`, `data/mcnamara1984_tableV.csv`, `data/lecture_vs_1984.csv` |
+| Научная валидация V2 (со страницами статьи) | [docs/SCIENTIFIC_VALIDATION.md](docs/SCIENTIFIC_VALIDATION.md) |
 | Научный референс | [docs/SCIENCE.md](docs/SCIENCE.md) |
 | Отчёт о расхождениях лекция ↔ 1984 | [docs/VALIDATION.md](docs/VALIDATION.md) |
-| Численная проверка (37 проверок) | [docs/QA_REPORT.json](docs/QA_REPORT.json) — `node tools/qa.mjs` |
+| Численная проверка (45 проверок) | [docs/QA_REPORT.json](docs/QA_REPORT.json) — `node tools/qa.mjs` |
 | Сценарий с таймкодами | [docs/SCRIPT.md](docs/SCRIPT.md) |
 | Исходный проект | `index.html` + `src/` (редактируемый плеер) |
 

@@ -1,0 +1,1895 @@
+{
+ "impa": {
+  "initial": 106.6,
+  "planned": 97.6,
+  "Go": [
+   14.81,
+   -75.69
+  ],
+  "Me": [
+   77.31,
+   -104.56
+  ]
+ },
+ "date": "2026-11-30T05:32:03.884Z",
+ "passed": 180,
+ "total": 180,
+ "space": {
+  "m4": {
+   "1": {
+    "E": 4,
+    "W": 6.96,
+    "D": 2,
+    "R": 3.76,
+    "Rinc": 3.46,
+    "M": 0.96,
+    "sum": 6.72
+   },
+   "2": {
+    "E": 4,
+    "W": 6.96,
+    "D": 2,
+    "R": 3.76,
+    "Rinc": 3.46,
+    "M": 0.96,
+    "sum": 6.72
+   },
+   "3": {
+    "E": 4,
+    "W": 7.72,
+    "D": 2,
+    "R": 4.38,
+    "Rinc": 4.54,
+    "M": 1.08,
+    "sum": 7.46
+   },
+   "4": {
+    "E": 4,
+    "W": 7.72,
+    "D": 2,
+    "R": 4.38,
+    "Rinc": 4.54,
+    "M": 1.08,
+    "sum": 7.46
+   }
+  },
+  "m5": {
+   "1": {
+    "E": 5,
+    "W": 6.68,
+    "D": 2,
+    "R": 1.15,
+    "Rinc": 0.27,
+    "M": 3.44,
+    "sum": 6.59
+   },
+   "2": {
+    "E": 5,
+    "W": 6.68,
+    "D": 2,
+    "R": 1.15,
+    "Rinc": 0.27,
+    "M": 3.44,
+    "sum": 6.59
+   },
+   "3": {
+    "E": 5,
+    "W": 7.32,
+    "D": 2,
+    "R": 1.33,
+    "Rinc": 0.51,
+    "M": 4,
+    "sum": 7.33
+   },
+   "4": {
+    "E": 5,
+    "W": 7.32,
+    "D": 2,
+    "R": 1.33,
+    "Rinc": 0.51,
+    "M": 4,
+    "sum": 7.33
+   }
+  },
+  "g44": {
+   "1": {
+    "E": 4,
+    "W": 6.96,
+    "D": 2,
+    "R": 4,
+    "Rinc": 3.71,
+    "M": 0.72,
+    "sum": 6.72
+   },
+   "2": {
+    "E": 4,
+    "W": 6.96,
+    "D": 2,
+    "R": 4,
+    "Rinc": 3.71,
+    "M": 0.72,
+    "sum": 6.72
+   },
+   "3": {
+    "E": 4,
+    "W": 7.72,
+    "D": 2,
+    "R": 4.65,
+    "Rinc": 4.87,
+    "M": 0.8,
+    "sum": 7.45
+   },
+   "4": {
+    "E": 4,
+    "W": 7.72,
+    "D": 2,
+    "R": 4.65,
+    "Rinc": 4.87,
+    "M": 0.8,
+    "sum": 7.45
+   }
+  },
+  "g45": {
+   "1": {
+    "E": 4,
+    "W": 6.96,
+    "D": 2,
+    "R": 4,
+    "Rinc": 3.71,
+    "M": 0.72,
+    "sum": 6.72
+   },
+   "2": {
+    "E": 4,
+    "W": 6.96,
+    "D": 2,
+    "R": 4,
+    "Rinc": 3.71,
+    "M": 0.72,
+    "sum": 6.72
+   },
+   "3": {
+    "E": 5,
+    "W": 7.32,
+    "D": 2,
+    "R": 1.33,
+    "Rinc": 0.51,
+    "M": 4,
+    "sum": 7.33
+   },
+   "4": {
+    "E": 5,
+    "W": 7.32,
+    "D": 2,
+    "R": 1.33,
+    "Rinc": 0.51,
+    "M": 4,
+    "sum": 7.33
+   }
+  },
+  "g54": {
+   "1": {
+    "E": 5,
+    "W": 6.68,
+    "D": 2,
+    "R": 1.15,
+    "Rinc": 0.27,
+    "M": 3.44,
+    "sum": 6.59
+   },
+   "2": {
+    "E": 5,
+    "W": 6.68,
+    "D": 2,
+    "R": 1.15,
+    "Rinc": 0.27,
+    "M": 3.44,
+    "sum": 6.59
+   },
+   "3": {
+    "E": 4,
+    "W": 7.72,
+    "D": 2,
+    "R": 4.65,
+    "Rinc": 4.87,
+    "M": 0.8,
+    "sum": 7.45
+   },
+   "4": {
+    "E": 4,
+    "W": 7.72,
+    "D": 2,
+    "R": 4.65,
+    "Rinc": 4.87,
+    "M": 0.8,
+    "sum": 7.45
+   }
+  },
+  "g55": {
+   "1": {
+    "E": 5,
+    "W": 6.68,
+    "D": 2,
+    "R": 0.91,
+    "Rinc": 0.02,
+    "M": 3.64,
+    "sum": 6.55
+   },
+   "2": {
+    "E": 5,
+    "W": 6.68,
+    "D": 2,
+    "R": 0.91,
+    "Rinc": 0.02,
+    "M": 3.64,
+    "sum": 6.55
+   },
+   "3": {
+    "E": 5,
+    "W": 7.32,
+    "D": 2,
+    "R": 1.07,
+    "Rinc": 0.21,
+    "M": 4.28,
+    "sum": 7.35
+   },
+   "4": {
+    "E": 5,
+    "W": 7.32,
+    "D": 2,
+    "R": 1.07,
+    "Rinc": 0.21,
+    "M": 4.28,
+    "sum": 7.35
+   }
+  }
+ },
+ "penetration": {
+  "m4": {
+   "worst": 0.184,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.11807580174927115,
+     0.016486705843675512
+    ]
+   }
+  },
+  "m5": {
+   "worst": 0.222,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.39358600583090386,
+     0.14420152872524036
+    ]
+   }
+  },
+  "g44": {
+   "worst": 0.184,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.11807580174927115,
+     0.016486705843675512
+    ]
+   }
+  },
+  "g45": {
+   "worst": 0.184,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.11807580174927115,
+     0.016486705843675512
+    ]
+   }
+  },
+  "g54": {
+   "worst": 0.222,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.39358600583090386,
+     0.14420152872524036
+    ]
+   }
+  },
+  "g55": {
+   "worst": 0.221,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.39358600583090386,
+     0.14420152872524036
+    ]
+   }
+  }
+ },
+ "skull": {
+  "lips": {
+   "worst": 0,
+   "where": null
+  },
+  "vert": {
+   "worst": 0,
+   "where": null
+  },
+  "impa": {
+   "worst": 0.219,
+   "where": {
+    "pair": [
+     "32",
+     "33"
+    ],
+    "u": 1
+   }
+  }
+ },
+ "distribution": {
+  "m4": {
+   "upper": {
+    "R": 3.7599140098685564,
+    "M": 0.9600000000000004,
+    "avail": 4.960000000000002,
+    "Rinc": 3.4561731948939003
+   },
+   "lower": {
+    "R": 4.375236412650271,
+    "M": 1.0800000000000005,
+    "avail": 5.720000000000002,
+    "Rinc": 4.541618295680299
+   }
+  },
+  "m5": {
+   "upper": {
+    "R": 1.1497061310154486,
+    "M": 3.4400000000000004,
+    "avail": 4.6800000000000015,
+    "Rinc": 0.2703151714808567
+   },
+   "lower": {
+    "R": 1.3312669067841814,
+    "M": 4.000000000000001,
+    "avail": 5.320000000000002,
+    "Rinc": 0.5081073814593753
+   }
+  },
+  "g44": {
+   "upper": {
+    "R": 3.99536322659502,
+    "M": 0.7200000000000002,
+    "avail": 4.960000000000002,
+    "Rinc": 3.7110157227797655
+   },
+   "lower": {
+    "R": 4.652414316151955,
+    "M": 0.8000000000000003,
+    "avail": 5.720000000000002,
+    "Rinc": 4.8693594012514945
+   }
+  },
+  "g45": {
+   "upper": {
+    "R": 3.99536322659502,
+    "M": 0.7200000000000002,
+    "avail": 4.960000000000002,
+    "Rinc": 3.7110157227797655
+   },
+   "lower": {
+    "R": 1.3312669067841814,
+    "M": 4.000000000000001,
+    "avail": 5.320000000000002,
+    "Rinc": 0.5081073814593753
+   }
+  },
+  "g54": {
+   "upper": {
+    "R": 1.1497061310154486,
+    "M": 3.4400000000000004,
+    "avail": 4.6800000000000015,
+    "Rinc": 0.2703151714808567
+   },
+   "lower": {
+    "R": 4.652414316151955,
+    "M": 0.8000000000000003,
+    "avail": 5.720000000000002,
+    "Rinc": 4.8693594012514945
+   }
+  },
+  "g55": {
+   "upper": {
+    "R": 0.9139204029169342,
+    "M": 3.6400000000000006,
+    "avail": 4.6800000000000015,
+    "Rinc": 0.024282439010658463
+   },
+   "lower": {
+    "R": 1.0703585700856901,
+    "M": 4.280000000000001,
+    "avail": 5.320000000000002,
+    "Rinc": 0.20867440738128742
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "28 permanent teeth (no third molars)",
+   "pass": true,
+   "n": 28
+  },
+  {
+   "name": "FDI numbering 11–17, 21–27, 31–37, 41–47",
+   "pass": true
+  },
+  {
+   "name": "side of 11",
+   "pass": true,
+   "x": -4.0243
+  },
+  {
+   "name": "side of 12",
+   "pass": true,
+   "x": -10.7954
+  },
+  {
+   "name": "side of 13",
+   "pass": true,
+   "x": -16.5941
+  },
+  {
+   "name": "side of 14",
+   "pass": true,
+   "x": -19.5699
+  },
+  {
+   "name": "side of 15",
+   "pass": true,
+   "x": -22.6647
+  },
+  {
+   "name": "side of 16",
+   "pass": true,
+   "x": -24.4583
+  },
+  {
+   "name": "side of 17",
+   "pass": true,
+   "x": -24.5416
+  },
+  {
+   "name": "side of 21",
+   "pass": true,
+   "x": 4.0243
+  },
+  {
+   "name": "side of 22",
+   "pass": true,
+   "x": 10.7954
+  },
+  {
+   "name": "side of 23",
+   "pass": true,
+   "x": 16.5941
+  },
+  {
+   "name": "side of 24",
+   "pass": true,
+   "x": 19.5699
+  },
+  {
+   "name": "side of 25",
+   "pass": true,
+   "x": 22.6647
+  },
+  {
+   "name": "side of 26",
+   "pass": true,
+   "x": 24.4583
+  },
+  {
+   "name": "side of 27",
+   "pass": true,
+   "x": 24.5416
+  },
+  {
+   "name": "side of 31",
+   "pass": true,
+   "x": 2.6338
+  },
+  {
+   "name": "side of 32",
+   "pass": true,
+   "x": 7.323
+  },
+  {
+   "name": "side of 33",
+   "pass": true,
+   "x": 12.6618
+  },
+  {
+   "name": "side of 34",
+   "pass": true,
+   "x": 16.7612
+  },
+  {
+   "name": "side of 35",
+   "pass": true,
+   "x": 20.117
+  },
+  {
+   "name": "side of 36",
+   "pass": true,
+   "x": 23.2779
+  },
+  {
+   "name": "side of 37",
+   "pass": true,
+   "x": 26.4345
+  },
+  {
+   "name": "side of 41",
+   "pass": true,
+   "x": -2.6338
+  },
+  {
+   "name": "side of 42",
+   "pass": true,
+   "x": -7.323
+  },
+  {
+   "name": "side of 43",
+   "pass": true,
+   "x": -12.6618
+  },
+  {
+   "name": "side of 44",
+   "pass": true,
+   "x": -16.7612
+  },
+  {
+   "name": "side of 45",
+   "pass": true,
+   "x": -20.117
+  },
+  {
+   "name": "side of 46",
+   "pass": true,
+   "x": -23.2779
+  },
+  {
+   "name": "side of 47",
+   "pass": true,
+   "x": -26.4345
+  },
+  {
+   "name": "premolar order q1: 3 → 4 → 5 → 6 (anterior → posterior)",
+   "pass": true
+  },
+  {
+   "name": "premolar order q2: 3 → 4 → 5 → 6 (anterior → posterior)",
+   "pass": true
+  },
+  {
+   "name": "premolar order q3: 3 → 4 → 5 → 6 (anterior → posterior)",
+   "pass": true
+  },
+  {
+   "name": "premolar order q4: 3 → 4 → 5 → 6 (anterior → posterior)",
+   "pass": true
+  },
+  {
+   "name": "extraction pattern g44",
+   "pass": true,
+   "got": [
+    "14",
+    "24",
+    "34",
+    "44"
+   ]
+  },
+  {
+   "name": "extraction pattern g45",
+   "pass": true,
+   "got": [
+    "14",
+    "24",
+    "35",
+    "45"
+   ]
+  },
+  {
+   "name": "extraction pattern g54",
+   "pass": true,
+   "got": [
+    "15",
+    "25",
+    "34",
+    "44"
+   ]
+  },
+  {
+   "name": "extraction pattern g55",
+   "pass": true,
+   "got": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ]
+  },
+  {
+   "name": "extraction pattern m4",
+   "pass": true,
+   "got": [
+    "14",
+    "24",
+    "34",
+    "44"
+   ]
+  },
+  {
+   "name": "extraction pattern m5",
+   "pass": true,
+   "got": [
+    "15",
+    "25",
+    "35",
+    "45"
+   ]
+  },
+  {
+   "name": "m4 q1: effective extraction space ≈ crown width of 14",
+   "pass": true,
+   "space": 6.96,
+   "width": 7.259
+  },
+  {
+   "name": "m4 q1: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 3.76,
+   "Rinc": 3.46,
+   "M": 0.96,
+   "sum": 6.72
+  },
+  {
+   "name": "m4 q1: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 3.76,
+   "Rinc": 3.46,
+   "M": 0.96,
+   "sum": 6.72
+  },
+  {
+   "name": "m4 q1: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 3.76,
+   "Rinc": 3.46,
+   "M": 0.96,
+   "sum": 6.72
+  },
+  {
+   "name": "m4 q1: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.006
+  },
+  {
+   "name": "m4 q2: effective extraction space ≈ crown width of 24",
+   "pass": true,
+   "space": 6.96,
+   "width": 7.259
+  },
+  {
+   "name": "m4 q2: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 3.76,
+   "Rinc": 3.46,
+   "M": 0.96,
+   "sum": 6.72
+  },
+  {
+   "name": "m4 q2: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 3.76,
+   "Rinc": 3.46,
+   "M": 0.96,
+   "sum": 6.72
+  },
+  {
+   "name": "m4 q2: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 3.76,
+   "Rinc": 3.46,
+   "M": 0.96,
+   "sum": 6.72
+  },
+  {
+   "name": "m4 q2: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.006
+  },
+  {
+   "name": "m4 q3: effective extraction space ≈ crown width of 34",
+   "pass": true,
+   "space": 7.72,
+   "width": 8.371
+  },
+  {
+   "name": "m4 q3: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.38,
+   "Rinc": 4.54,
+   "M": 1.08,
+   "sum": 7.46
+  },
+  {
+   "name": "m4 q3: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.38,
+   "Rinc": 4.54,
+   "M": 1.08,
+   "sum": 7.46
+  },
+  {
+   "name": "m4 q3: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.38,
+   "Rinc": 4.54,
+   "M": 1.08,
+   "sum": 7.46
+  },
+  {
+   "name": "m4 q3: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.047
+  },
+  {
+   "name": "m4 q4: effective extraction space ≈ crown width of 44",
+   "pass": true,
+   "space": 7.72,
+   "width": 8.371
+  },
+  {
+   "name": "m4 q4: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.38,
+   "Rinc": 4.54,
+   "M": 1.08,
+   "sum": 7.46
+  },
+  {
+   "name": "m4 q4: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.38,
+   "Rinc": 4.54,
+   "M": 1.08,
+   "sum": 7.46
+  },
+  {
+   "name": "m4 q4: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.38,
+   "Rinc": 4.54,
+   "M": 1.08,
+   "sum": 7.46
+  },
+  {
+   "name": "m4 q4: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.047
+  },
+  {
+   "name": "m5 q1: effective extraction space ≈ crown width of 15",
+   "pass": true,
+   "space": 6.68,
+   "width": 7.204
+  },
+  {
+   "name": "m5 q1: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "m5 q1: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "m5 q1: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "m5 q1: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.016
+  },
+  {
+   "name": "m5 q2: effective extraction space ≈ crown width of 25",
+   "pass": true,
+   "space": 6.68,
+   "width": 7.204
+  },
+  {
+   "name": "m5 q2: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "m5 q2: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "m5 q2: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "m5 q2: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.016
+  },
+  {
+   "name": "m5 q3: effective extraction space ≈ crown width of 35",
+   "pass": true,
+   "space": 7.32,
+   "width": 8.327
+  },
+  {
+   "name": "m5 q3: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "m5 q3: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "m5 q3: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "m5 q3: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.18
+  },
+  {
+   "name": "m5 q4: effective extraction space ≈ crown width of 45",
+   "pass": true,
+   "space": 7.32,
+   "width": 8.327
+  },
+  {
+   "name": "m5 q4: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "m5 q4: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "m5 q4: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "m5 q4: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.18
+  },
+  {
+   "name": "g44 q1: effective extraction space ≈ crown width of 14",
+   "pass": true,
+   "space": 6.96,
+   "width": 7.259
+  },
+  {
+   "name": "g44 q1: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g44 q1: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g44 q1: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g44 q1: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.004
+  },
+  {
+   "name": "g44 q2: effective extraction space ≈ crown width of 24",
+   "pass": true,
+   "space": 6.96,
+   "width": 7.259
+  },
+  {
+   "name": "g44 q2: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g44 q2: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g44 q2: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g44 q2: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.004
+  },
+  {
+   "name": "g44 q3: effective extraction space ≈ crown width of 34",
+   "pass": true,
+   "space": 7.72,
+   "width": 8.371
+  },
+  {
+   "name": "g44 q3: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g44 q3: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g44 q3: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g44 q3: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.035
+  },
+  {
+   "name": "g44 q4: effective extraction space ≈ crown width of 44",
+   "pass": true,
+   "space": 7.72,
+   "width": 8.371
+  },
+  {
+   "name": "g44 q4: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g44 q4: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g44 q4: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g44 q4: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.035
+  },
+  {
+   "name": "g45 q1: effective extraction space ≈ crown width of 14",
+   "pass": true,
+   "space": 6.96,
+   "width": 7.259
+  },
+  {
+   "name": "g45 q1: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g45 q1: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g45 q1: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g45 q1: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.004
+  },
+  {
+   "name": "g45 q2: effective extraction space ≈ crown width of 24",
+   "pass": true,
+   "space": 6.96,
+   "width": 7.259
+  },
+  {
+   "name": "g45 q2: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g45 q2: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g45 q2: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 6.96,
+   "D": 2,
+   "R": 4,
+   "Rinc": 3.71,
+   "M": 0.72,
+   "sum": 6.72
+  },
+  {
+   "name": "g45 q2: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.004
+  },
+  {
+   "name": "g45 q3: effective extraction space ≈ crown width of 35",
+   "pass": true,
+   "space": 7.32,
+   "width": 8.327
+  },
+  {
+   "name": "g45 q3: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "g45 q3: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "g45 q3: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "g45 q3: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.18
+  },
+  {
+   "name": "g45 q4: effective extraction space ≈ crown width of 45",
+   "pass": true,
+   "space": 7.32,
+   "width": 8.327
+  },
+  {
+   "name": "g45 q4: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "g45 q4: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "g45 q4: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.33,
+   "Rinc": 0.51,
+   "M": 4,
+   "sum": 7.33
+  },
+  {
+   "name": "g45 q4: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.18
+  },
+  {
+   "name": "g54 q1: effective extraction space ≈ crown width of 15",
+   "pass": true,
+   "space": 6.68,
+   "width": 7.204
+  },
+  {
+   "name": "g54 q1: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "g54 q1: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "g54 q1: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "g54 q1: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.016
+  },
+  {
+   "name": "g54 q2: effective extraction space ≈ crown width of 25",
+   "pass": true,
+   "space": 6.68,
+   "width": 7.204
+  },
+  {
+   "name": "g54 q2: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "g54 q2: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "g54 q2: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 1.15,
+   "Rinc": 0.27,
+   "M": 3.44,
+   "sum": 6.59
+  },
+  {
+   "name": "g54 q2: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.016
+  },
+  {
+   "name": "g54 q3: effective extraction space ≈ crown width of 34",
+   "pass": true,
+   "space": 7.72,
+   "width": 8.371
+  },
+  {
+   "name": "g54 q3: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g54 q3: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g54 q3: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g54 q3: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.035
+  },
+  {
+   "name": "g54 q4: effective extraction space ≈ crown width of 44",
+   "pass": true,
+   "space": 7.72,
+   "width": 8.371
+  },
+  {
+   "name": "g54 q4: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g54 q4: retraction-dominant (R > 2M)",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g54 q4: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 4,
+   "W": 7.72,
+   "D": 2,
+   "R": 4.65,
+   "Rinc": 4.87,
+   "M": 0.8,
+   "sum": 7.45
+  },
+  {
+   "name": "g54 q4: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.035
+  },
+  {
+   "name": "g55 q1: effective extraction space ≈ crown width of 15",
+   "pass": true,
+   "space": 6.68,
+   "width": 7.204
+  },
+  {
+   "name": "g55 q1: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 0.91,
+   "Rinc": 0.02,
+   "M": 3.64,
+   "sum": 6.55
+  },
+  {
+   "name": "g55 q1: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 0.91,
+   "Rinc": 0.02,
+   "M": 3.64,
+   "sum": 6.55
+  },
+  {
+   "name": "g55 q1: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 0.91,
+   "Rinc": 0.02,
+   "M": 3.64,
+   "sum": 6.55
+  },
+  {
+   "name": "g55 q1: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.016
+  },
+  {
+   "name": "g55 q2: effective extraction space ≈ crown width of 25",
+   "pass": true,
+   "space": 6.68,
+   "width": 7.204
+  },
+  {
+   "name": "g55 q2: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 0.91,
+   "Rinc": 0.02,
+   "M": 3.64,
+   "sum": 6.55
+  },
+  {
+   "name": "g55 q2: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 0.91,
+   "Rinc": 0.02,
+   "M": 3.64,
+   "sum": 6.55
+  },
+  {
+   "name": "g55 q2: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 6.68,
+   "D": 2,
+   "R": 0.91,
+   "Rinc": 0.02,
+   "M": 3.64,
+   "sum": 6.55
+  },
+  {
+   "name": "g55 q2: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.016
+  },
+  {
+   "name": "g55 q3: effective extraction space ≈ crown width of 35",
+   "pass": true,
+   "space": 7.32,
+   "width": 8.327
+  },
+  {
+   "name": "g55 q3: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.07,
+   "Rinc": 0.21,
+   "M": 4.28,
+   "sum": 7.35
+  },
+  {
+   "name": "g55 q3: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.07,
+   "Rinc": 0.21,
+   "M": 4.28,
+   "sum": 7.35
+  },
+  {
+   "name": "g55 q3: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.07,
+   "Rinc": 0.21,
+   "M": 4.28,
+   "sum": 7.35
+  },
+  {
+   "name": "g55 q3: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.193
+  },
+  {
+   "name": "g55 q4: effective extraction space ≈ crown width of 45",
+   "pass": true,
+   "space": 7.32,
+   "width": 8.327
+  },
+  {
+   "name": "g55 q4: D + R + M ≈ W_E (space fully used)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.07,
+   "Rinc": 0.21,
+   "M": 4.28,
+   "sum": 7.35
+  },
+  {
+   "name": "g55 q4: mesialisation-dominant (M > 2R)",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.07,
+   "Rinc": 0.21,
+   "M": 4.28,
+   "sum": 7.35
+  },
+  {
+   "name": "g55 q4: M ≥ 0 and R ≥ 0",
+   "pass": true,
+   "E": 5,
+   "W": 7.32,
+   "D": 2,
+   "R": 1.07,
+   "Rinc": 0.21,
+   "M": 4.28,
+   "sum": 7.35
+  },
+  {
+   "name": "g55 q4: no automatic vertical movement of the first molar (|Δy| < 0.35 mm, tipping only)",
+   "pass": true,
+   "dy": -0.193
+  },
+  {
+   "name": "m4: left/right symmetric plan",
+   "pass": true
+  },
+  {
+   "name": "m5: left/right symmetric plan",
+   "pass": true
+  },
+  {
+   "name": "g44: left/right symmetric plan",
+   "pass": true
+  },
+  {
+   "name": "g45: left/right symmetric plan",
+   "pass": true
+  },
+  {
+   "name": "g54: left/right symmetric plan",
+   "pass": true
+  },
+  {
+   "name": "g55: left/right symmetric plan",
+   "pass": true
+  },
+  {
+   "name": "identical initial anatomy in every model",
+   "pass": true
+  },
+  {
+   "name": "baseline (source mesh) contact overlaps recorded",
+   "pass": true,
+   "worst": 0.792
+  },
+  {
+   "name": "m4: no new tooth–tooth collision along the treatment path (8 stages) (max extra penetration vs source < 0.25 mm)",
+   "pass": true,
+   "worst": 0.184,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.11807580174927115,
+     0.016486705843675512
+    ]
+   }
+  },
+  {
+   "name": "m5: no new tooth–tooth collision along the treatment path (8 stages) (max extra penetration vs source < 0.25 mm)",
+   "pass": true,
+   "worst": 0.222,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.39358600583090386,
+     0.14420152872524036
+    ]
+   }
+  },
+  {
+   "name": "g44: no new tooth–tooth collision along the treatment path (8 stages) (max extra penetration vs source < 0.25 mm)",
+   "pass": true,
+   "worst": 0.184,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.11807580174927115,
+     0.016486705843675512
+    ]
+   }
+  },
+  {
+   "name": "g45: no new tooth–tooth collision along the treatment path (8 stages) (max extra penetration vs source < 0.25 mm)",
+   "pass": true,
+   "worst": 0.184,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.11807580174927115,
+     0.016486705843675512
+    ]
+   }
+  },
+  {
+   "name": "g54: no new tooth–tooth collision along the treatment path (8 stages) (max extra penetration vs source < 0.25 mm)",
+   "pass": true,
+   "worst": 0.222,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.39358600583090386,
+     0.14420152872524036
+    ]
+   }
+  },
+  {
+   "name": "g55: no new tooth–tooth collision along the treatment path (8 stages) (max extra penetration vs source < 0.25 mm)",
+   "pass": true,
+   "worst": 0.221,
+   "where": {
+    "pair": [
+     "11",
+     "12"
+    ],
+    "stage": [
+     0.39358600583090386,
+     0.14420152872524036
+    ]
+   }
+  },
+  {
+   "name": "skull lips: no new collision incl. antagonists (max extra penetration < 0.25 mm)",
+   "pass": true,
+   "worst": 0,
+   "where": null
+  },
+  {
+   "name": "skull vert: no new collision incl. antagonists (max extra penetration < 0.25 mm)",
+   "pass": true,
+   "worst": 0,
+   "where": null
+  },
+  {
+   "name": "skull impa: no new collision incl. antagonists (max extra penetration < 0.25 mm)",
+   "pass": true,
+   "worst": 0.219,
+   "where": {
+    "pair": [
+     "32",
+     "33"
+    ],
+    "u": 1
+   }
+  },
+  {
+   "name": "IMPA = angle between the lower incisor long axis and the mandibular plane (Go–Me), measured on the posterior side",
+   "pass": true,
+   "initial": 106.6,
+   "planned": 97.6,
+   "Go": [
+    14.81,
+    -75.69
+   ],
+   "Me": [
+    77.31,
+    -104.56
+   ]
+  },
+  {
+   "name": "IMPA scene: elevated IMPA at start, reduced by the planned lower incisor retraction",
+   "pass": true,
+   "initial": 106.6,
+   "planned": 97.6,
+   "Go": [
+    14.81,
+    -75.69
+   ],
+   "Me": [
+    77.31,
+    -104.56
+   ]
+  },
+  {
+   "name": "IMPA scene: no number / threshold drawn (text check)",
+   "pass": true
+  }
+ ]
+}

@@ -12,7 +12,8 @@ import { loadSkullGeometry, createSkull } from './skull.js';
 import { ceph, airway, dist } from './morph.js';
 import { BRAND, backgroundCanvas, drawOutro, drawTopLabel } from './brand.js';
 import { stateAt, sceneAt, T, ST, CAM, PAYOFF, OVERLAY, VERT_KEYS, U1_KEYS, L1_KEYS, V16_KEYS, MAX_KEYS, OUTRO_T0, DURATION, FPS, clamp01, smooth, easeOut, easeInOut, win, ramp, lerp, lineEnd } from './timeline.js';
-import { VOICE } from './voice.js';
+import { LANG, VOICE_OUT, DURATION_OUT, warp, unwarp } from './lang.js';
+import { tr } from './i18n.js';
 import { drawKeywords, KCOL } from './kinetic.js';
 import { TABLE_V, EXAMPLES } from './data.js';
 
@@ -29,7 +30,7 @@ const sgi = (x) => (Math.round(x) > 0 ? '+' : Math.round(x) < 0 ? '−' : '') + 
 
 export class Film {
   constructor() {
-    this.duration = DURATION; this.fps = FPS;
+    this.duration = DURATION_OUT; this.fps = FPS;
     this.out = document.createElement('canvas'); this.out.width = W; this.out.height = H;
     this.ctx = this.out.getContext('2d');
     this.subtitles = false;
@@ -75,8 +76,10 @@ export class Film {
 
   renderFrame(i) { return this.renderTime(i / FPS); }
 
-  renderTime(t) {
-    t = Math.min(Math.max(t, 0), DURATION - 1e-6);
+  renderTime(tOut) {
+    tOut = Math.min(Math.max(tOut, 0), DURATION_OUT - 1e-6);
+    this.tOut = tOut;
+    const t = Math.min(warp(tOut), DURATION - 1e-6);   // language layer: output clock → animation clock
     this.t = t;
     const st = this.state = stateAt(t);
     const { k, cz, cy } = st.cam;
@@ -132,6 +135,7 @@ export class Film {
 
   text(x, str, px, py, { size = 40, weight = 700, color = '#fff', alpha = 1, spacing = 0, align = 'center', baseline = 'middle', shadow = true, maxW = 0 } = {}) {
     if (alpha <= 0.003) return;
+    str = tr(str); if (!str) return;
     x.save();
     x.globalAlpha = Math.min(1, alpha); x.fillStyle = color;
     x.font = `${weight} ${size}px ${F}`; x.textAlign = align; x.textBaseline = baseline;
@@ -141,7 +145,7 @@ export class Film {
     x.fillText(str, align === 'center' ? px + spacing / 2 : (align === 'right' ? px + spacing : px), py);
     x.restore();
   }
-  tw(str, size, weight = 700, spacing = 0) { const x = this.ctx; x.save(); x.font = `${weight} ${size}px ${F}`; if ('letterSpacing' in x) x.letterSpacing = `${spacing}px`; const w = x.measureText(str).width; x.restore(); return w; }
+  tw(str, size, weight = 700, spacing = 0) { str = tr(str); const x = this.ctx; x.save(); x.font = `${weight} ${size}px ${F}`; if ('letterSpacing' in x) x.letterSpacing = `${spacing}px`; const w = x.measureText(str).width; x.restore(); return w; }
 
   line(x, a, b, { color = '#fff', width = 3, alpha = 1, dash = null, extendA = 0, extendB = 0, progress = 1, under = true, glow = 0 } = {}) {
     if (alpha <= 0.003 || progress <= 0) return;
@@ -939,8 +943,8 @@ export class Film {
 
   // ---------------------------------------------------------------- optional subtitles (off in the exports)
   drawSubtitle(x) {
-    const t = this.t;
-    for (const v of VOICE) {
+    const t = this.tOut;
+    for (const v of VOICE_OUT) {
       if (t < v.start || t > v.start + v.dur + 0.2) continue;
       const a = Math.min(smooth((t - v.start) / 0.2), smooth((v.start + v.dur + 0.2 - t) / 0.2));
       x.save(); x.font = `600 30px ${F}`;
@@ -957,7 +961,7 @@ export class Film {
 
   /** Reels cover: the two hook profiles (same Co–Gn 130 mm, different chin projection) + titles */
   renderCover() {
-    this.renderTime(5.6);
+    this.renderTime(unwarp(5.6));
     const x = this.ctx;
     x.drawImage(backgroundCanvas(), 0, 0);
     const st = this.state, cam = this.camera, r = this.renderer;

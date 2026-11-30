@@ -1,0 +1,79 @@
+1
+00:00:00,250 --> 00:00:07,900
+Two lower jaws of the same length. So why does one patient's chin look prominent, and the other's retrognathic?
+
+2
+00:00:08,280 --> 00:00:11,650
+The McNamara analysis helps answer this question.
+
+3
+00:00:12,000 --> 00:00:25,090
+We start with the soft tissues: the nasolabial angle and the upper lip cant. They depend not only on the incisors, but also on nose shape, lip thickness and lip position.
+
+4
+00:00:25,520 --> 00:00:32,940
+Next, we draw the Frankfort horizontal through Porion and Orbitale. From Nasion, we drop a perpendicular.
+
+5
+00:00:33,480 --> 00:00:43,040
+The position of point A relative to this line shows the sagittal position of the maxilla. Plus is forward, minus is backward.
+
+6
+00:00:43,500 --> 00:00:46,500
+But size and position are not the same thing.
+
+7
+00:00:46,980 --> 00:00:55,760
+We measure the effective midface length from Condylion to point A, and mandibular length from Condylion to Gnathion.
+
+8
+00:00:56,080 --> 00:01:01,170
+Subtract one from the other, and we assess how proportional the jaws are.
+
+9
+00:01:03,490 --> 00:01:08,770
+Expected mandibular length and lower face height depend on midface size.
+
+10
+00:01:09,960 --> 00:01:18,350
+Even with the same mandibular length, an increase in lower face height can move the chin backward, and a decrease, forward.
+
+11
+00:01:18,800 --> 00:01:26,820
+But here's the most interesting part: the mandible did not get any shorter. What changed is only its spatial orientation.
+
+12
+00:01:29,220 --> 00:01:36,930
+That's why we assess A-N-S to Menton, the mandibular plane angle, and the facial axis.
+
+13
+00:01:37,430 --> 00:01:45,920
+Then we locate Pogonion relative to the Nasion perpendicular. A negative value on its own does not mean micrognathia.
+
+14
+00:01:46,570 --> 00:01:55,530
+Upper incisors are assessed relative to a perpendicular through point A. The classic reference is four to six millimeters.
+
+15
+00:01:55,860 --> 00:02:00,170
+Tooth position and jaw position are different diagnostic parameters.
+
+16
+00:02:00,750 --> 00:02:10,620
+Lower incisors are measured relative to the A to Pogonion line: one to three millimeters. But that line itself moves with the jaws.
+
+17
+00:02:11,130 --> 00:02:18,050
+The vertical position of the incisors is assessed by tooth exposure, overbite and the occlusal plane.
+
+18
+00:02:18,850 --> 00:02:27,210
+We also assess the upper and lower pharyngeal airway. But a two-dimensional assessment is not a diagnosis of obstruction.
+
+19
+00:02:28,790 --> 00:02:46,840
+McNamara helps us understand not only the size of the jaws, but also their spatial position, vertical proportions and dentoalveolar compensation. Because the right treatment plan doesn't start with numbers. It starts with understanding what lies behind them.
+
+20
+00:02:47,340 --> 00:02:51,050
+Which cephalometric analysis should we break down next?

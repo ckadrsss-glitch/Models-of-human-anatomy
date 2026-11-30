@@ -7,10 +7,10 @@
 // usage: node tools/build_audio.mjs        outputs: assets/audio/{music,voiceover,mix}.m4a, build/*.wav
 import fs from 'fs';
 import { execFileSync } from 'child_process';
-import { T, DURATION, VERT_KEYS, MAX_KEYS, U1_KEYS, L1_KEYS, V16_KEYS, PAYOFF, OVERLAY, OUTRO_T0 } from '../src/timeline.js';
-import { VOICE } from '../src/voice.js';
-const U = (t) => t, SUF = '', EN_TEMPO_ACTIVE = 1;
-const SR = 48000, DUR = DURATION, N = Math.round(SR * DUR);
+import { T, VERT_KEYS, MAX_KEYS, U1_KEYS, L1_KEYS, V16_KEYS, PAYOFF, OVERLAY, OUTRO_T0 } from '../src/timeline.js';
+import { LANG, VOICE_OUT as VOICE, DURATION_OUT, unwarp as U } from '../src/lang.js';   // FILM_LANG=en → English VO + output clock
+const SUF = LANG === 'en' ? '_en' : '', EN_TEMPO_ACTIVE = 1;
+const SR = 48000, DUR = DURATION_OUT, N = Math.round(SR * DUR);
 const L = new Float32Array(N), R = new Float32Array(N);
 let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
 const sm = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
@@ -26,7 +26,7 @@ const CH = [
   [120.1, [87.31, [1, 1.5, 2, 2.52, 3.0, 4.5]]],     // Fmaj9 — airway
   [129.1, [73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]]],      // Dm9 — conclusion
 ];
-const thin = (t) => 1 - 0.8 * sm((t - (T.int11 - 0.9)) / 0.4) * (1 - sm((t - (T.int11 + 0.9)) / 0.4));   // breath before the re-hook
+const thin = (t) => 1 - 0.8 * sm((t - (U(T.int11) - 0.9)) / 0.4) * (1 - sm((t - (U(T.int11) + 0.9)) / 0.4));   // breath before the re-hook
 for (let ci = 0; ci < CH.length; ci++) {
   const t0 = U(CH[ci][0]), [root, iv] = CH[ci][1], t1 = ci + 1 < CH.length ? U(CH[ci + 1][0]) : DUR;
   const a0 = Math.max(0, t0 - 1.5), a1 = Math.min(DUR, t1 + 1.5);
@@ -55,8 +55,8 @@ for (let i = 0; i < N; i++) {
 }
 // ---- muted pulse under the vertical climax
 for (let n = 0; ; n++) {
-  const t0 = T.same10 + n * 0.3; if (t0 > PAYOFF[1]) break; if (t0 > T.int11 - 1.0 && t0 < OVERLAY[0] + 0.4) continue;
-  const f = (n % 8 < 4) ? 196.0 : 174.6, g = 0.012 * sm((t0 - T.same10) / 2) * (1 - sm((t0 - (PAYOFF[1] - 1.2)) / 1.2));
+  const ta = T.same10 + n * 0.3; if (ta > PAYOFF[1]) break; if (ta > T.int11 - 1.0 && ta < OVERLAY[0] + 0.4) continue;
+  const t0 = U(ta), f = (n % 8 < 4) ? 196.0 : 174.6, g = 0.012 * sm((ta - T.same10) / 2) * (1 - sm((ta - (PAYOFF[1] - 1.2)) / 1.2));
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + 0.26) * SR); i++) {
     const u = i / SR - t0, e = Math.min(1, u / 0.02) * Math.exp(-u * 10);
     const s = Math.sin(2 * Math.PI * f * u) * e * g; L[i] += s * 0.9; R[i] += s;
@@ -151,8 +151,9 @@ chime(T.up18, 659.25, 0.04); chime(T.lo18 + 1.0, 587.33, 0.04); impact(T.d2_18, 
 impact(T.plan19, 0.08);
 [0, 0.3, 0.6, 0.9].forEach((d) => tick(T.next20 + d, 1174.7, 0.03));
 // outro: soft D-major-add9 swell under the logo
-for (let i = Math.floor((OUTRO_T0 + 0.4) * SR); i < N; i++) {
-  const t = i / SR, g = sm((t - OUTRO_T0 - 0.4) / 0.8) * (1 - sm((t - (DUR - 1.6)) / 1.4)) * 0.05;
+const OT0 = U(OUTRO_T0);
+for (let i = Math.floor((OT0 + 0.4) * SR); i < N; i++) {
+  const t = i / SR, g = sm((t - OT0 - 0.4) / 0.8) * (1 - sm((t - (DUR - 1.6)) / 1.4)) * 0.05;
   let s = 0; [146.83, 220, 293.66, 369.99, 440].forEach((f, k) => { s += Math.sin(2 * Math.PI * f * t + k) * (k ? 0.6 : 1); });
   L[i] += s * g; R[i] += s * g * 0.96;
 }

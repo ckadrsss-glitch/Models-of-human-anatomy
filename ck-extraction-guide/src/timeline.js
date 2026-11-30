@@ -2,11 +2,16 @@
 //  Timeline of «FIRST vs SECOND PREMOLAR EXTRACTIONS» (61 s, 30 fps). Every frame is a pure function of t.
 //  All kinetic words and animation events are tied to the actual narration words (src/voice.js, ElevenLabs Scribe).
 // ============================================================================
-import { w } from './voice.js';
+import { w, DURATION_OUT, ANIM_END, KIM, toOut, toAnim } from './voice.js';
+export { toOut, toAnim };
 
+// The film is authored in ANIMATION time (V1 timeline + the Kim block inserted at 44.0 s); the video and the audio run in
+// OUTPUT time. src/voice.js → WARP maps one onto the other with an anchor on every narration word.
 export const FPS = 30;
-export const DURATION = 61.0;
-export const OUTRO_T0 = 58.6;
+export const DURATION = DURATION_OUT;          // output duration (video, audio, player)
+export const ANIM_DURATION = ANIM_END;
+export const KLEN = KIM[1] - KIM[0];           // 20.6 s of animation time
+export const OUTRO_T0 = 58.6 + KLEN;           // animation time
 
 export const clamp01 = (x) => Math.min(1, Math.max(0, x));
 export const smooth = (x) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
@@ -24,13 +29,16 @@ export const SC = {
   guide: [13.7, 26.0],
   midhook: [26.0, 28.6],
   factors: [28.6, 44.0],
-  resolve: [44.0, 53.6],
-  sheet: [53.6, OUTRO_T0],
-  outro: [OUTRO_T0, DURATION],
+  kim: [KIM[0], KIM[1]],
+  resolve: [44.0 + KLEN, 53.6 + KLEN],
+  sheet: [53.6 + KLEN, OUTRO_T0],
+  outro: [OUTRO_T0, ANIM_END],
 };
+// Kim's-analysis block (animation time)
+export const KIMT = { c1: [KIM[0], KIM[0] + 8.9], c2: [KIM[0] + 8.9, KIM[0] + 15.8], fin: [KIM[0] + 15.8, KIM[1]] };
 export const SCENE_LIST = [
-  ['01 Hook', 0], ['02 Principle', 5.2], ['03 Guide', 13.7], ['04 Class?', 26.0], ['05 Factors', 28.6], ['06 Resolution', 44.0], ['07 Guide card', 53.6], ['Outro', OUTRO_T0],
-];
+  ['01 Hook', 0], ['02 Principle', 5.2], ['03 Guide', 13.7], ['04 Class?', 26.0], ['05 Factors', 28.6], ['05D Kim · Class III', KIM[0]], ['06 Resolution', 44.0 + KLEN], ['07 Guide card', 53.6 + KLEN], ['Outro', OUTRO_T0],
+].map(([n, t]) => [n, toOut(t)]);   // output time (player buttons)
 
 // ------------------------------------------------------------------ word anchors (absolute film time)
 export const WD = {
@@ -44,6 +52,10 @@ export const WD = {
   lips: w('v5a', 'протрузию')[0], cons4: w('v5a', 'четвёртые')[0],
   molars: w('v5b', 'мезиализация')[0], vert: w('v5b', 'вертикали')[0], cons5: w('v5b', 'пятые')[0],
   impa: w('v5c', 'impa')[0], retrLow: w('v5c', 'ретракции')[0], lower4: w('v5c', 'четвёртые')[0],
+  k1class: w('k1', 'третьем')[0], k1hor: w('k1', 'горизонтальном')[0], k1caution: w('k1', 'осторожно')[0], k1extr: w('k1', 'удалению')[0],
+  k1profile: w('k1', 'профиль')[0], k1depth: w('k1', 'глубину')[0], k1limits: w('k1', 'пределы')[0],
+  k2vert: w('k2', 'вертикальном')[0], k2severe: w('k2', 'тяжёлом')[0], k2skel: w('k2', 'скелетном')[0], k2must: w('k2', 'обязательно')[0], k2surg: w('k2', 'ортогнатическую')[0],
+  k3only: w('k3', 'только')[0], k3cf: w('k3', 'cf')[0], k3each: w('k3', 'каждый')[0], k3sep: w('k3', 'отдельно')[0],
   remember: w('v6', 'запомните')[0], notJust: w('v6', 'просто')[0], tooth: w('v6', 'зуб')[0], how: w('v6', 'как')[0],
   space: w('v6', 'пространство')[0], biomech: w('v6', 'биомеханика')[0], defines: w('v6', 'определяет')[0],
 };

@@ -11,9 +11,36 @@
    -104.56
   ]
  },
- "date": "2026-11-30T05:32:03.884Z",
- "passed": 180,
- "total": 180,
+ "kim": {
+  "c1": {
+   "worst": 0.029,
+   "where": {
+    "pair": [
+     "31",
+     "32"
+    ],
+    "u": 0
+   }
+  },
+  "c2": {
+   "worst": 0.01,
+   "where": {
+    "pair": [
+     "31",
+     "32"
+    ],
+    "u": 0
+   }
+  },
+  "ratios": {
+   "neutralSkull": 67.1,
+   "case1": 70,
+   "case2": 52.5
+  }
+ },
+ "date": "2026-11-30T07:33:13.442Z",
+ "passed": 186,
+ "total": 186,
  "space": {
   "m4": {
    "1": {
@@ -1858,6 +1885,57 @@
     ],
     "u": 1
    }
+  },
+  {
+   "name": "Kim c1: Class III skull without tooth collision (forward mandible, compensation, risk animation)",
+   "pass": true,
+   "worst": 0.029,
+   "where": {
+    "pair": [
+     "31",
+     "32"
+    ],
+    "u": 0
+   }
+  },
+  {
+   "name": "Kim c2: Class III skull without tooth collision (forward mandible, compensation, risk animation)",
+   "pass": true,
+   "worst": 0.01,
+   "where": {
+    "pair": [
+     "31",
+     "32"
+    ],
+    "u": 0
+   }
+  },
+  {
+   "name": "Kim case 1 is horizontal (Jarabak ratio > 67 %), case 2 markedly vertical (< 56 %)",
+   "pass": true,
+   "neutralSkull": 67.1,
+   "case1": 70,
+   "case2": 52.5
+  },
+  {
+   "name": "Kim case 2 has a longer lower face than case 1 (Me lower)",
+   "pass": true,
+   "me1": [
+    83.25697084978,
+    -103.44900606573614
+   ],
+   "me2": [
+    71.2204055739993,
+    -119.81797672387907
+   ]
+  },
+  {
+   "name": "Kim's analysis presented as one part of the diagnosis, not a standalone criterion (disclaimer present)",
+   "pass": true
+  },
+  {
+   "name": "Kim indicators shown as directions only (no numeric thresholds)",
+   "pass": true
   },
   {
    "name": "IMPA = angle between the lower incisor long axis and the mandibular plane (Go–Me), measured on the posterior side",

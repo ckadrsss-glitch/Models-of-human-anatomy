@@ -119,7 +119,7 @@ roughnessFactor = clamp(roughnessFactor + uTex*0.12*(vnoise(vObj*1.7)-0.5), 0.05
 
 export function createSkull(geometry, opts = {}) {
   const uniforms = {
-    uV: { value: 0 }, uR: { value: 0 }, uBoneA: { value: 1 },
+    uV: { value: 0 }, uR: { value: 0 }, uM: { value: 0 }, uC: { value: 0 }, uBoneA: { value: 1 },
   };
   const mats = makeMaterials(uniforms);
   const mesh = new THREE.Mesh(geometry, mats);
@@ -127,7 +127,7 @@ export function createSkull(geometry, opts = {}) {
   const group = new THREE.Group(); group.add(mesh);
   return {
     group, mesh, uniforms, mats,
-    set(v, r = 0) { uniforms.uV.value = v; uniforms.uR.value = r; },
+    set(v, r = 0, M = 0, C = 0) { uniforms.uV.value = v; uniforms.uR.value = r; uniforms.uM.value = M; uniforms.uC.value = C; },
     setVisible(on) { group.visible = on; },
   };
 }

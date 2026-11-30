@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { initModel, poseAt, stageOf, applyPose, MODELS, extracted, plan, distribution, D_CROWD, V, crowdPose } from '../src/model.js';
-import { SKULL_POSES, skullToothPose } from '../src/skullpose.js';
+import { SKULL_POSES, skullToothPose, KIM_STATES, kimToothPose } from '../src/skullpose.js';
 import { ceph } from '../src/morph.js';
 let impaInfo = null;
 
@@ -150,6 +150,39 @@ for (const [k, st] of Object.entries(SKULL_POSES)) {
   ok(`skull ${k}: no new collision incl. antagonists (max extra penetration < ${LIM} mm)`, worst < LIM, skullPen[k]);
 }
 
+// ---------------------------------------------------------------- Kim's-analysis skulls (Class III): forward mandible (M) + slight opening (r) + compensation
+const kimPen = {};
+{
+  const Co = [9.0, -27.0];
+  for (const [key, S] of Object.entries(KIM_STATES)) {
+    let worst = 0, where = null;
+    for (const u of [0, 0.5, 1]) {
+      const P = {};
+      for (const f of fdis) {
+        const t = BY[f], P0 = kimToothPose(t, key, u);
+        P[f] = { pose: P0, lower: !t.upper };
+      }
+      const xf = (f) => (p) => { let q = applyPose(P[f].pose, p); if (P[f].lower) { q = [q[0], q[1], q[2] + S.M]; const a = S.r * Math.PI / 180, dz = q[2] - Co[0], dy = q[1] - Co[1]; q = [q[0], Co[1] - dz * Math.sin(a) + dy * Math.cos(a), Co[0] + dz * Math.cos(a) + dy * Math.sin(a)]; } return q; };
+      const vx = (f, step) => { const [, vb, nv] = rng[f]; const out = [], nrm = []; for (let i = 0; i < nv; i += step) { const p = [POS[(vb + i) * 3], POS[(vb + i) * 3 + 1], POS[(vb + i) * 3 + 2]], n = [NOR[(vb + i) * 3] / 127, NOR[(vb + i) * 3 + 1] / 127, NOR[(vb + i) * 3 + 2] / 127]; const T = xf(f); out.push(T(p)); nrm.push(V.norm(V.sub(T(V.add(p, n)), T(p)))); } return { p: out, n: nrm }; };
+      const pairs = [...NEIGH]; for (const q of [1, 2]) for (let k1 = 1; k1 <= 7; k1++) for (let k2 = 1; k2 <= 7; k2++) { const ql = q === 1 ? 4 : 3; if (Math.abs(k1 - k2) <= 2) pairs.push([`${q}${k1}`, `${ql}${k2}`]); }
+      for (const [fa, fb] of pairs) {
+        if (u > 0 && (S.hide.includes(fa) || S.hide.includes(fb))) continue;
+        const d = Math.max(penetration(vx(fa, 2), grid(vx(fb, 1))), penetration(vx(fb, 2), grid(vx(fa, 1)))) - (BASE[fa + '-' + fb] || 0);
+        if (d > worst) { worst = d; where = { pair: [fa, fb], u }; }
+      }
+    }
+    kimPen[key] = { worst: +worst.toFixed(3), where };
+    ok(`Kim ${key}: Class III skull without tooth collision (forward mandible, compensation, risk animation)`, worst < LIM, kimPen[key]);
+  }
+  const c1 = ceph(KIM_STATES.c1.v, KIM_STATES.c1.r, KIM_STATES.c1.M, KIM_STATES.c1.C), c2 = ceph(KIM_STATES.c2.v, KIM_STATES.c2.r, KIM_STATES.c2.M, KIM_STATES.c2.C), c0 = ceph(0);
+  kimPen.ratios = { neutralSkull: +c0.ratio.toFixed(1), case1: +c1.ratio.toFixed(1), case2: +c2.ratio.toFixed(1) };
+  ok('Kim case 1 is horizontal (Jarabak ratio > 67 %), case 2 markedly vertical (< 56 %)', c1.ratio > 67 && c2.ratio < 56, kimPen.ratios);
+  ok('Kim case 2 has a longer lower face than case 1 (Me lower)', c2.Me[1] < c1.Me[1] - 8, { me1: c1.Me, me2: c2.Me });
+  const film = fs.readFileSync(path.join(ROOT, 'src/film.js'), 'utf8');
+  ok("Kim's analysis presented as one part of the diagnosis, not a standalone criterion (disclaimer present)", /not a standalone criterion/i.test(film));
+  ok('Kim indicators shown as directions only (no numeric thresholds)', !/(ODI|APDI|CF)[^'"\n]{0,6}\d{2,3}/.test(film));
+}
+
 // ---------------------------------------------------------------- IMPA construction (lateral skull, neutral pattern)
 {
   const c = ceph(0);
@@ -166,7 +199,7 @@ for (const [k, st] of Object.entries(SKULL_POSES)) {
   ok('IMPA scene: elevated IMPA at start, reduced by the planned lower incisor retraction', i0 - i1 >= 5, impaInfo);
   ok('IMPA scene: no number / threshold drawn (text check)', !fs.readFileSync(path.join(ROOT, 'src/film.js'), 'utf8').match(/IMPA[^'"]*\d+\s*°/));
 }
-const report = { impa: impaInfo, date: new Date().toISOString(), passed: checks.length - fails, total: checks.length, space, penetration: pen, skull: skullPen, distribution: Object.fromEntries(Object.keys(MODELS).map((k) => [k, distribution(MODELS[k])])), checks };
+const report = { impa: impaInfo, kim: kimPen, date: new Date().toISOString(), passed: checks.length - fails, total: checks.length, space, penetration: pen, skull: skullPen, distribution: Object.fromEntries(Object.keys(MODELS).map((k) => [k, distribution(MODELS[k])])), checks };
 fs.writeFileSync(path.join(ROOT, 'docs/QA_REPORT.json'), JSON.stringify(report, null, 1));
 console.log(`QA ${checks.length - fails}/${checks.length}`);
 console.log(JSON.stringify(space.m4[1]), JSON.stringify(space.m5[1]));

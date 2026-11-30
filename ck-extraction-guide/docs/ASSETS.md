@@ -9,5 +9,5 @@
 | three.js | `vendor/` | MIT |
 | Montserrat, Inter | `assets/fonts/` | SIL OFL 1.1 |
 | Логотип, концовка CK BIOMECHANICS | бренд-кит `src/brand.js` (графитовый вариант фона по брифу) | собственность владельца бренда |
-| Озвучка | ElevenLabs, голос «Принц Нури» (`gJEfHTTiifXEDmO687lC`), `eleven_multilingual_v2`, 6 дублей `assets/voice/raw1–raw6.mp3` | по условиям ElevenLabs (аккаунт владельца проекта) |
+| Озвучка | ElevenLabs, голос «Принц Нури» (`gJEfHTTiifXEDmO687lC`), `eleven_multilingual_v2`, 9 дублей `assets/voice/raw1–raw9.mp3` (V2: raw7–raw9 — блок Kim's analysis) | по условиям ElevenLabs (аккаунт владельца проекта) |
 | Музыка и саунд-дизайн | процедурно (`tools/build_audio.mjs`), без сторонних семплов | свободно |

@@ -6,9 +6,10 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BRAND, backgroundCanvas, drawOutro } from './brand.js';
-import { DURATION, FPS, OUTRO_T0, SC, WD, GUIDE, GUIDE_LEN, FAC, clamp01, smooth, smoother, lerp, ramp, win, easeOutBack } from './timeline.js';
+import { DURATION, ANIM_DURATION, FPS, OUTRO_T0, SC, WD, GUIDE, GUIDE_LEN, FAC, KIMT, KLEN, toAnim, clamp01, smooth, smoother, lerp, ramp, win, easeOutBack } from './timeline.js';
 import { MODELS, poseAt, stageOf, applyPose, plan, distribution, V, tooth } from './model.js';
-import { SKULL_POSES, skullToothPose } from './skullpose.js';
+import { SKULL_POSES, skullToothPose, KIM_STATES, kimToothPose } from './skullpose.js';
+import { CONTOURS } from './contours.js';
 import { loadDentition, Dentition, COL } from './dentition.js';
 import { loadSkullGeometry, createSkull } from './skull.js';
 import { ceph, PATTERNS, warp2 } from './morph.js';
@@ -81,7 +82,7 @@ export class Film {
       document.fonts.load(`500 30px ${F}`), document.fonts.load('500 28px Inter'),
     ]);
     this._ceph = new Map();
-    for (const t of [0.5, 8, 15, 27, 30, 35, 40, 47, 55]) this.renderTime(t);   // compile programs once
+    for (const t of [0.5, 8, 15, 23, 27, 31, 38, 45, 52, 58, 64]) this.renderTime(t);   // compile programs once
   }
 
   cephOf(v) { const k = v.toFixed(4); if (!this._ceph.has(k)) this._ceph.set(k, ceph(v)); return this._ceph.get(k); }
@@ -90,8 +91,10 @@ export class Film {
   renderFrame(i) { return this.renderTime(i / FPS); }
   grab(type = 'image/jpeg', q = 0.95) { return this.out.toDataURL(type, q); }
 
-  renderTime(t) {
-    t = Math.min(Math.max(t, 0), DURATION - 1e-6);
+  /** tOut = output (video) time → animation time through the narration warp */
+  renderTime(tOut) {
+    tOut = Math.min(Math.max(tOut, 0), DURATION - 1e-6);
+    let t = Math.min(Math.max(toAnim(tOut), 0), ANIM_DURATION - 1e-6);
     this.t = t;
     const x = this.ctx;
     x.globalAlpha = 1; x.drawImage(backgroundCanvas(), 0, 0);
@@ -101,6 +104,7 @@ export class Film {
     if (t < SC.principle[1]) this.sceneDual(t, x);
     else if (t < SC.guide[1]) this.sceneGuide(t, x);
     else if (t < SC.factors[1]) this.sceneSkull(t, x);
+    else if (t < SC.kim[1]) this.sceneKim(t, x);
     else if (t < SC.resolve[1]) this.sceneDual(t, x);
     else this.sceneSheet(t, x);
     this.drawTop(x, 1 - ramp(t, OUTRO_T0, OUTRO_T0 + 0.6));
@@ -154,8 +158,8 @@ export class Film {
     }
     if (inRes) {
       // resolution: both models again from the same start — removal, then closure side by side
-      eA = eB = ramp(t, 44.6, 45.3); redA = redB = 1 - eA;
-      uA = uB = smoother((t - 45.4) / 3.4); gA = gB = ramp(t, 45.5, 46.0);
+      eA = eB = ramp(t, SC.resolve[0] + 0.6, SC.resolve[0] + 1.3); redA = redB = 1 - eA;
+      uA = uB = smoother((t - (SC.resolve[0] + 1.4)) / 3.4); gA = gB = ramp(t, SC.resolve[0] + 1.5, SC.resolve[0] + 2.0);
     }
     const open = 3.2;
     const camT = [-11, -73.5, 70.5];
@@ -287,7 +291,7 @@ export class Film {
       this.text(x, 'Distribution depends on anchorage & mechanics — not on the extracted tooth alone', W / 2, 1650, { size: 23, weight: 600, color: '#d7dee8', alpha: aN });
     }
     if (s.inRes) {
-      const aM = ramp(t, 45.3, 45.8) * (1 - ramp(t, SC.resolve[1] - 0.45, SC.resolve[1]));
+      const aM = ramp(t, SC.resolve[0] + 1.3, SC.resolve[0] + 1.8) * (1 - ramp(t, SC.resolve[1] - 0.45, SC.resolve[1]));
       this.modelMarks(x, A, pA, MODELS.m4, s.uA, s.gA, aM, { showVec: aM });
       this.modelMarks(x, B, pB, MODELS.m5, s.uB, s.gB, aM, { showVec: aM });
       // space distribution bars
@@ -507,25 +511,32 @@ export class Film {
     this.renderPanel('skull', cam, PANEL.full, [sk.group, S.root]);
     const a3 = ramp(t, SC.midhook[0], SC.midhook[0] + 0.22) * (1 - ramp(t, SC.factors[1] - 0.3, SC.factors[1]));
     this.composite(x, a3);
+    this.ensureShade();
     if (!this._shade) { const c = document.createElement('canvas'); c.width = W; c.height = 470; const g = c.getContext('2d').createLinearGradient(0, 0, 0, 470);
       g.addColorStop(0, 'rgba(11,13,16,0.92)'); g.addColorStop(0.6, 'rgba(11,13,16,0.6)'); g.addColorStop(1, 'rgba(11,13,16,0)'); const cx = c.getContext('2d'); cx.fillStyle = g; cx.fillRect(0, 0, W, 470); this._shade = c; }
     x.save(); x.globalAlpha = a3; x.drawImage(this._shade, 0, 0); x.restore();
     this.skullOverlay(x, t, { st, u, v, a: a3 });
   }
 
+  ensureShade() {
+    if (this._shade) return;
+    const c = document.createElement('canvas'); c.width = W; c.height = 470; const g = c.getContext('2d').createLinearGradient(0, 0, 0, 470);
+    g.addColorStop(0, 'rgba(11,13,16,0.92)'); g.addColorStop(0.6, 'rgba(11,13,16,0.6)'); g.addColorStop(1, 'rgba(11,13,16,0)');
+    const cx = c.getContext('2d'); cx.fillStyle = g; cx.fillRect(0, 0, W, 470); this._shade = c;
+  }
   sk(p) { const { k, cz, cy } = this.skCam; return [W / 2 + (p[0] - cz) * k, H / 2 - (p[1] - cy) * k]; }
 
   /** illustrative soft-tissue profile (z, y in mm), lips adjustable */
-  profilePts(ul = 0, ll = 0, v = 0) {
+  profilePts(ul = 0, ll = 0, v = 0, r = 0, M = 0, C = 0) {
     // [z, y, lip weight: 1 = upper lip, 2 = lower lip]
     const P = [
       [93, 18], [91.5, 4], [95, -8], [101, -19], [108, -29], [112, -34], [110.5, -38.5], [104, -43.5], [100, -47],
       [101, -52, 1, 0.45], [105, -58, 1, 0.85], [108, -63.5, 1, 1], [106.5, -69, 1, 0.9], [103, -72.5, 3, 1],
       [105.5, -76, 2, 0.9], [107, -81.5, 2, 1], [104.5, -87.5, 2, 0.6], [98.5, -93, 2, 0.15], [99.5, -99], [100.5, -105], [98, -111], [92, -116], [80, -119], [66, -120],
     ].map(([z, y, k, wgt]) => [z + (k === 1 ? ul * wgt : k === 2 ? ll * wgt : k === 3 ? (ul + ll) / 2 : 0), y]);
-    if (Math.abs(v) < 1e-4) return P;
+    if (Math.abs(v) < 1e-4 && !r && !M && !C) return P;
     // the soft tissue of the lower face follows the mandibular morphology (same warp as the bone)
-    return P.map((p) => (p[1] < -72 ? (() => { const q = warp2([p[0] - 10, p[1]], 1, v); return [q[0] + 10, q[1]]; })() : p));
+    return P.map((p) => (p[1] < -72 ? (() => { const b = [p[0] - 10, p[1]]; const q = warp2(b, 1, v, r, b, M, C); return [q[0] + 10, q[1]]; })() : p));
   }
   drawProfile(x, pts, { a = 1, fill = true, dash = false, col = 'rgba(255,214,196,0.95)' } = {}) {
     if (a < 0.01) return;
@@ -669,6 +680,195 @@ export class Film {
   }
   warpSk(w, part, v) { if (Math.abs(v) < 1e-4) return w; const q = warp2([w[2], w[1]], part, v); return [w[0], q[1], q[0]]; }
 
+  // ================================================================== scene 05D — Kim's analysis · Class III (two cases)
+  sceneKim(t, x) {
+    const S = this.dent.S, sk = this.skull;
+    const inC1 = t < KIMT.c1[1], inFin = t >= KIMT.c2[1];
+    const key = inC1 ? 'c1' : 'c2', st = KIM_STATES[key];
+    const u = inC1 ? smoother((t - (WD.k1extr + 0.35)) / 2.6) : smoother((t - (WD.k2skel - 0.1)) / 2.4);
+    const k = inC1 ? 5.5 : 5.1, cz = inC1 ? 68 : 66, cy = inC1 ? -58 : -64;
+    this.skCam = { k, cz, cy };
+    const cam = this.ortho;
+    cam.left = -W / 2 / k; cam.right = W / 2 / k; cam.top = H / 2 / k; cam.bottom = -H / 2 / k;
+    cam.position.set(-1500, cy, cz); cam.up.set(0, 1, 0); cam.lookAt(0, cy, cz); cam.updateProjectionMatrix();
+    sk.set(st.v, st.r, st.M, st.C);
+    sk.uniforms.uBoneA.value = 1;
+    const ext = inC1 ? ramp(t, WD.k1extr + 0.25, WD.k1extr + 0.85) : 0;
+    const red = inC1 ? ramp(t, WD.k1extr - 0.45, WD.k1extr - 0.1) * (1 - ext) * (0.8 + 0.2 * Math.sin(t * 6)) : 0;
+    S.set({ poseFn: (tt) => kimToothPose(tt, key, u), hide: new Set(st.hide), redSet: new Set(st.red), ext, red, ghost: 0,
+      v: st.v, r: st.r, M: st.M, C: st.C, brackets: 0, dim: 0.22 });
+    for (const f in S.teeth) if (S.teeth[f].ghost) S.teeth[f].ghost.visible = false;
+    this.renderPanel('skull', cam, PANEL.full, [sk.group, S.root]);
+    this.ensureShade();
+    // dips: from 05C, between the cases; the closing card dims the skull
+    const dip = (a, b) => 1 - Math.min(ramp(t, a - 0.25, a), 1 - ramp(t, b, b + 0.25));
+    let a3 = ramp(t, KIMT.c1[0], KIMT.c1[0] + 0.25) * dip(KIMT.c1[1], KIMT.c1[1]);
+    if (inFin) a3 = lerp(1, 0.28, ramp(t, KIMT.fin[0], KIMT.fin[0] + 0.5));
+    a3 *= 1 - ramp(t, SC.kim[1] - 0.3, SC.kim[1]);
+    this.composite(x, a3);
+    x.save(); x.globalAlpha = Math.min(1, a3 * 1.2); x.drawImage(this._shade, 0, 0); x.restore();
+    this.kimOverlay(x, t, { key, st, u, a: a3, inC1, inFin });
+  }
+
+  /** skull-frame tooth point after pose + warp → screen */
+  kimPt(f, p, st) {
+    const w = this.dent.S.world(f, p), part = tooth(f).upper ? 2 : 3;
+    const q = warp2([w[2], w[1]], part, st.v, st.r, [w[2], w[1]], st.M, st.C);
+    return this.sk(q);
+  }
+
+  /** drawn arrow glyph: dir '↑' | '↓' | '↕' */
+  glyph(x, dir, cx, cy, s, col, a = 1) {
+    if (a < 0.01) return;
+    x.save(); x.globalAlpha = Math.min(1, a); x.fillStyle = col; x.strokeStyle = col; x.lineWidth = s * 0.16; x.lineCap = 'round';
+    const head = (y, up) => { x.beginPath(); x.moveTo(cx, y); x.lineTo(cx - s * 0.32, y + (up ? 1 : -1) * s * 0.36); x.lineTo(cx + s * 0.32, y + (up ? 1 : -1) * s * 0.36); x.closePath(); x.fill(); };
+    const top = cy - s * 0.5, bot = cy + s * 0.5;
+    x.beginPath(); x.moveTo(cx, dir === '↓' ? top : top + s * 0.3); x.lineTo(cx, dir === '↑' ? bot : bot - s * 0.3); x.stroke();
+    if (dir !== '↓') head(top, true);
+    if (dir !== '↑') head(bot, false);
+    x.restore();
+  }
+  chip(x, label, arrow, col, px, py, a, sub = null) {
+    if (a < 0.01) return;
+    x.save(); x.globalAlpha = Math.min(1, a);
+    x.font = `800 30px ${F}`; x.textBaseline = 'middle'; x.textAlign = 'left';
+    const w1 = x.measureText(label).width + 14, w2 = 26;
+    const w = w1 + w2 + 40, h = 58;
+    x.fillStyle = 'rgba(14,16,20,0.82)'; this.rr(x, px - w / 2, py - h / 2, w, h, 16); x.fill();
+    x.strokeStyle = col; x.lineWidth = 2.5; this.rr(x, px - w / 2, py - h / 2, w, h, 16); x.stroke();
+    x.fillStyle = '#ffffff'; x.fillText(label, px - w / 2 + 20, py + 1);
+    x.restore();
+    this.glyph(x, arrow, px - w / 2 + 20 + w1 + 12, py, 32, col, a);
+    if (sub) this.text(x, sub, px, py + 46, { size: 18, weight: 600, color: '#cfd6e0', alpha: a });
+  }
+
+  kimOverlay(x, t, s) {
+    const { st, a } = s;
+    const cS = this.cephOf2(st);
+    if (!s.inFin) {
+      // soft-tissue profile follows the Class III morphology; case 1 risk: lower lip retrudes (dashed = before)
+      const ll = s.inC1 ? -2.2 * s.u : 0;
+      if (s.inC1 && s.u > 0.02) this.drawProfile(x, this.profilePts(0, 0, st.v, st.r, st.M, st.C), { a: a * 0.8, fill: false, dash: true, col: 'rgba(255,214,196,0.6)' });
+      this.drawProfile(x, this.profilePts(0, ll, st.v, st.r, st.M, st.C), { a });
+      // mandibular plane
+      const go = this.sk(cS.Go), me = this.sk(cS.Me), dx = me[0] - go[0], dy = me[1] - go[1];
+      this.line(x, [go[0] - dx * 0.2, go[1] - dy * 0.2], [me[0] + dx * 0.18, me[1] + dy * 0.18], s.inC1 ? '#ffffff' : COL.amber, a * 0.75, 3);
+    }
+    const hdr = (l1, t0, t1) => {
+      const aa = win(t, t0, t1, 0.25, 0.25) * a;
+      this.text(x, "KIM'S ANALYSIS · CLASS III", W / 2, 272, { size: 22, weight: 700, color: BRAND.colors.accent, alpha: aa, spacing: 3 });
+      this.text(x, l1, W / 2, 318, { size: 40, weight: 800, color: '#ffffff', alpha: aa, spacing: 1 });
+      this.text(x, 'one part of the diagnosis · not a standalone criterion', W / 2, 360, { size: 20, weight: 600, color: '#cfd6e0', alpha: aa });
+    };
+    if (s.inC1) {
+      hdr('CASE 1 · CLASS III + HORIZONTAL', KIMT.c1[0] + 0.1, KIMT.c1[1]);
+      const ca = (tw) => win(t, tw, KIMT.c1[1], 0.2, 0.25) * a;
+      this.chip(x, 'ODI', '↑', COL.amber, W / 2 - 250, 440, ca(WD.k1class - 0.1));
+      this.chip(x, 'APDI', '↑', '#ffffff', W / 2, 440, ca(WD.k1class + 0.15));
+      this.chip(x, 'CF', '↑', BRAND.colors.accent, W / 2 + 250, 440, ca(WD.k1class + 0.4));
+      // prominent chin
+      const pg = this.sk(this.profilePts(0, 0, st.v, st.r, st.M, st.C)[19]);
+      const cA = ca(WD.k1hor + 0.2);
+      this.arrow(x, [pg[0] + 150, pg[1] + 40], [pg[0] + 26, pg[1] + 6], { color: '#ffffff', width: 4, alpha: cA, head: 16 });
+      this.text(x, 'PROMINENT', pg[0] + 160, pg[1] + 30, { size: 20, weight: 800, color: '#ffffff', alpha: cA, align: 'left' });
+      this.text(x, 'CHIN', pg[0] + 160, pg[1] + 54, { size: 20, weight: 800, color: '#ffffff', alpha: cA, align: 'left' });
+      // the extraction in question (34 / 44) and the risks it would add
+      this.pill(x, 'IF 34 · 44 ARE EXTRACTED', W / 2, 1300, { color: COL.red, alpha: win(t, WD.k1extr - 0.4, KIMT.c1[1], 0.2, 0.25) * a, size: 22 });
+      const ui = this.kimPt('11', tooth('11').tip, st), li = this.kimPt('41', tooth('41').tip, st);
+      const oA = ca(WD.k1depth - 0.1);
+      const bx = Math.max(ui[0], li[0]) + 34;
+      this.bracketV(x, bx, ui[1] - 26, li[1] + 6, COL.amber, oA);
+      this.text(x, 'OVERBITE ↑', bx + 16, (ui[1] + li[1]) / 2 - 10, { size: 22, weight: 800, color: COL.amber, alpha: oA, align: 'left' });
+      const rA = ca(WD.k1extr + 0.6) * (1 - 0.5 * ramp(t, WD.k1depth, WD.k1depth + 0.4));
+      this.arrow(x, [li[0] + 30, li[1] + 46], [li[0] - 36, li[1] + 46], { color: COL.blue, width: 5, alpha: rA, head: 18 });
+      this.kinetic(x, 'EXTRACTION — CAUTION', W / 2, 1395, { size: 56, color: COL.amber, a: ca(WD.k1caution - 0.08), pop: ramp(t, WD.k1caution - 0.08, WD.k1caution + 0.25), plate: true });
+      const item = (txt, col, y, tw) => this.text(x, txt, W / 2, y, { size: 24, weight: 700, color: col, alpha: ca(tw) });
+      item('Profile: lips retrude · chin looks more prominent', '#ffd9c6', 1470, WD.k1profile - 0.1);
+      item('Excessive incisor retraction · bite deepening', COL.amber, 1508, WD.k1depth - 0.1);
+      item('Check the limits of compensation', '#ffffff', 1546, WD.k1limits - 0.1);
+    } else if (!s.inFin) {
+      hdr('CASE 2 · SEVERE CLASS III + VERTICAL', KIMT.c2[0] + 0.1, KIMT.c2[1]);
+      const ca = (tw) => win(t, tw, KIMT.c2[1], 0.2, 0.25) * a;
+      this.chip(x, 'ODI', '↓', COL.amber, W / 2 - 250, 440, ca(KIMT.c2[0] + 0.3));
+      this.chip(x, 'APDI', '↑', '#ffffff', W / 2, 440, ca(KIMT.c2[0] + 0.55));
+      this.chip(x, 'CF', '↕', BRAND.colors.accent, W / 2 + 250, 440, ca(KIMT.c2[0] + 0.8), 'variable');
+      // long lower face
+      const ans = this.sk([92, -46]), mey = this.sk([0, cS.Me[1]]), bxp = this.sk([119, 0])[0];
+      const hA = ca(WD.k2vert - 0.1);
+      this.bracketV(x, bxp, ans[1], mey[1], COL.amber, hA);
+      this.text(x, 'LAFH ↑', bxp + 16, (ans[1] + mey[1]) / 2, { size: 24, weight: 800, color: COL.amber, alpha: hA, align: 'left' });
+      // sagittal discrepancy: lower incisors ahead of the upper incisors (reverse overjet)
+      const ui = this.kimPt('11', tooth('11').tip, st), li = this.kimPt('41', tooth('41').tip, st);
+      const dA = ca(WD.k2severe - 0.1);
+      const yy = (ui[1] + li[1]) / 2 + 70;
+      this.line(x, [ui[0], ui[1]], [ui[0], yy + 10], COL.red, dA * 0.7, 2, [4, 4]);
+      this.line(x, [li[0], li[1]], [li[0], yy + 10], COL.red, dA * 0.7, 2, [4, 4]);
+      this.arrow(x, [(ui[0] + li[0]) / 2, yy], [Math.min(ui[0], li[0]) - 2, yy], { color: COL.red, width: 4, alpha: dA, head: 14 });
+      this.arrow(x, [(ui[0] + li[0]) / 2, yy], [Math.max(ui[0], li[0]) + 2, yy], { color: COL.red, width: 4, alpha: dA, head: 14 });
+      const lp = [250, yy - 40];
+      this.line(x, [lp[0] + 120, lp[1]], [Math.min(ui[0], li[0]) - 6, yy], COL.red, dA * 0.8, 2, [4, 5]);
+      this.pill(x, 'SAGITTAL DISCREPANCY', lp[0], lp[1], { color: COL.red, alpha: dA, size: 20 });
+      // limit of orthodontic (dental) compensation
+      const gA = ca(WD.k2skel - 0.2);
+      const gx = 240, gw = 600, gy = 1490, lim = 0.58, fill = 0.32 + 0.6 * s.u;
+      x.save(); x.globalAlpha = gA;
+      x.fillStyle = 'rgba(14,16,20,0.8)'; this.rr(x, gx - 6, gy - 6, gw + 12, 30, 9); x.fill();
+      x.fillStyle = COL.green; this.rr(x, gx, gy, Math.min(fill, lim) * gw, 18, 5); x.fill();
+      if (fill > lim) { x.fillStyle = COL.red; this.rr(x, gx + lim * gw, gy, (fill - lim) * gw, 18, 5); x.fill(); }
+      x.fillStyle = '#ffffff'; x.fillRect(gx + lim * gw - 2, gy - 14, 4, 46);
+      x.restore();
+      this.text(x, 'DENTAL COMPENSATION', gx, gy - 28, { size: 20, weight: 800, color: '#ffffff', alpha: gA, align: 'left' });
+      this.text(x, 'LIMIT', gx + lim * gw, gy + 46, { size: 19, weight: 800, color: '#ffffff', alpha: gA });
+      // surgical option (outline of a mandibular set-back) — to be evaluated, not a prescription
+      const sA = ca(WD.k2surg - 0.35);
+      if (sA > 0.01) {
+        const Mt = 1.2;
+        const cont = CONTOURS.mandible.post.concat(CONTOURS.mandible.inf.slice().reverse()).filter((p, i) => i % 2 === 0);
+        const pts = cont.map((p) => this.sk(warp2(p, 1, st.v, st.r, p, Mt, st.C)));
+        x.save(); x.globalAlpha = sA * 0.85; x.strokeStyle = '#ffffff'; x.lineWidth = 3; x.setLineDash([9, 7]);
+        x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.stroke(); x.restore();
+        const me0 = this.sk(cS.Me);
+        this.arrow(x, [me0[0] + 10, me0[1] + 40], [me0[0] - 34, me0[1] + 40], { color: '#ffffff', width: 4, alpha: sA, head: 16 });
+        this.text(x, 'SURGICAL OPTION — EVALUATE', W / 2, 1585, { size: 21, weight: 800, color: '#ffffff', alpha: sA, spacing: 1 });
+      }
+      const kA = ca(WD.k2surg - 0.1), pop = ramp(t, WD.k2surg - 0.1, WD.k2surg + 0.25);
+      this.kinetic(x, 'CONSIDER', W / 2, 1300, { size: 54, color: '#ffffff', a: kA, pop, plate: true });
+      this.kinetic(x, 'ORTHOGNATHIC SURGERY', W / 2, 1378, { size: 54, color: COL.red, a: kA, pop: ramp(t, WD.k2surg + 0.05, WD.k2surg + 0.4), plate: true });
+    } else {
+      // closing card: CF is a sum — read every indicator
+      const aC = ramp(t, KIMT.fin[0], KIMT.fin[0] + 0.4) * (1 - ramp(t, SC.kim[1] - 0.3, SC.kim[1]));
+      const y0 = 420, cx = 90, cw = W - 180, ch = 640;
+      x.save(); x.globalAlpha = aC;
+      x.fillStyle = 'rgba(30,34,41,0.94)'; this.rr(x, cx, y0, cw, ch, 30); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; this.rr(x, cx, y0, cw, ch, 30); x.stroke(); x.restore();
+      this.text(x, "KIM'S ANALYSIS", W / 2, y0 + 70, { size: 46, weight: 800, color: '#ffffff', alpha: aC, spacing: 3 });
+      this.text(x, 'CF = ODI + APDI', W / 2, y0 + 122, { size: 26, weight: 700, color: BRAND.colors.accent, alpha: aC, spacing: 2 });
+      const cols = [W / 2 + 40, W / 2 + 190, W / 2 + 330];
+      const hi = ramp(t, WD.k3each - 0.1, WD.k3each + 0.25), lo = ramp(t, WD.k3only - 0.1, WD.k3only + 0.25);
+      const colA = [aC * (0.75 + 0.25 * hi), aC * (0.75 + 0.25 * hi), aC * (1 - 0.55 * lo * (1 - 0.6 * hi))];
+      ['ODI', 'APDI', 'CF'].forEach((h, i) => this.text(x, h, cols[i], y0 + 200, { size: 28, weight: 800, color: i === 0 ? COL.amber : i === 2 ? BRAND.colors.accent : '#ffffff', alpha: colA[i] }));
+      const rows = [['CASE 1', 'Class III + horizontal', ['↑', '↑', '↑']], ['CASE 2', 'severe Class III + vertical', ['↓', '↑', '↕']]];
+      rows.forEach(([c, d, arr], r) => {
+        const yy = y0 + 300 + r * 130;
+        this.text(x, c, cx + 50, yy - 14, { size: 30, weight: 800, color: '#ffffff', alpha: aC, align: 'left' });
+        this.text(x, d, cx + 50, yy + 22, { size: 21, weight: 600, color: '#cfd6e0', alpha: aC, align: 'left' });
+        arr.forEach((s2, i) => this.glyph(x, s2, cols[i], yy, 50, i === 0 ? COL.amber : i === 2 ? BRAND.colors.accent : '#ffffff', colA[i]));
+      });
+      // highlight the separate indicators
+      if (hi > 0.01) {
+        x.save(); x.globalAlpha = aC * hi; x.strokeStyle = BRAND.colors.accent; x.lineWidth = 3;
+        for (const c of cols.slice(0, 2)) { this.rr(x, c - 62, y0 + 165, 124, 400, 18); x.stroke(); }
+        x.restore();
+      }
+      this.text(x, 'variable', cols[2], y0 + 300 + 130 + 44, { size: 18, weight: 600, color: '#cfd6e0', alpha: aC });
+      this.kinetic(x, 'NOT ONLY CF', W / 2, 1180, { size: 58, color: '#ffffff', a: win(t, WD.k3only - 0.1, SC.kim[1], 0.2, 0.3), pop: ramp(t, WD.k3only - 0.1, WD.k3only + 0.25), plate: true });
+      this.kinetic(x, 'EACH INDICATOR', W / 2, 1290, { size: 62, color: BRAND.colors.accent, a: win(t, WD.k3each - 0.1, SC.kim[1], 0.2, 0.3), pop: ramp(t, WD.k3each - 0.1, WD.k3each + 0.25), plate: true });
+      this.text(x, "Kim's analysis is one part of the diagnosis —", W / 2, 1400, { size: 22, weight: 600, color: '#dfe6ef', alpha: aC });
+      this.text(x, 'not a standalone criterion for extraction or surgery.', W / 2, 1432, { size: 22, weight: 600, color: '#dfe6ef', alpha: aC });
+    }
+  }
+  cephOf2(st) { const k = [st.v, st.r, st.M, st.C].map((v) => v.toFixed(3)).join('|'); this._ceph2 = this._ceph2 || new Map(); if (!this._ceph2.has(k)) this._ceph2.set(k, ceph(st.v, st.r, st.M, st.C)); return this._ceph2.get(k); }
+
   // ================================================================== scene 07 — saveable guide card
   sceneSheet(t, x) {
     const a = ramp(t, SC.sheet[0], SC.sheet[0] + 0.45);
@@ -681,7 +881,7 @@ export class Film {
     x.fillStyle = g; this.rr(x, cx, y0, cw, 1290, 34); x.fill();
     x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; this.rr(x, cx, y0, cw, 1290, 34); x.stroke();
     x.restore();
-    const row = (k) => ramp(t, SC.sheet[0] + 0.25 + k * 0.12, SC.sheet[0] + 0.55 + k * 0.12) * a;
+    const row = (k) => ramp(t, SC.sheet[0] + 0.2 + k * 0.1, SC.sheet[0] + 0.5 + k * 0.1) * a;
     this.text(x, 'EXTRACTION', W / 2, y0 + 92, { size: 60, weight: 800, color: '#ffffff', alpha: row(0), spacing: 3 });
     this.text(x, 'CLINICAL GUIDE', W / 2, y0 + 160, { size: 44, weight: 700, color: BRAND.colors.accent, alpha: row(0), spacing: 6 });
     // table
@@ -711,8 +911,18 @@ export class Film {
       this.text(x, a1, tx0, yy, { size: 29, weight: 600, color: '#ffffff', alpha: al, align: 'left' });
       this.text(x, '→ ' + b1, tx1, yy, { size: 29, weight: 800, color: col, alpha: al, align: 'right' });
     });
-    this.text(x, 'Clinical guide, not a universal protocol.', W / 2, y0 + 1215, { size: 27, weight: 600, color: '#dfe6ef', alpha: row(10) });
-    this.text(x, 'SAVE  ·  SHARE', W / 2, y0 + 1330, { size: 22, weight: 700, color: '#aeb8c6', alpha: row(11) * (1 - ramp(t, OUTRO_T0, OUTRO_T0 + 0.3)), spacing: 4 });
+    // Class III (Kim's analysis as one part of the diagnosis)
+    const ky = cy0 + 78 + 3 * 78 + 4;
+    x.save(); x.globalAlpha = row(9) * 0.9; x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(tx0, ky - 26); x.lineTo(tx1, ky - 26); x.stroke(); x.restore();
+    this.text(x, "SKELETAL CLASS III · KIM'S ANALYSIS AS PART OF DIAGNOSIS", tx0, ky + 14, { size: 20, weight: 700, color: '#aeb8c6', alpha: row(9), align: 'left', spacing: 1 });
+    [['Class III + horizontal pattern', 'Extraction: caution', COL.amber], ['Severe Class III + vertical', 'Consider surgery', COL.red]].forEach(([a1, b1, col], k) => {
+      const yy = ky + 72 + k * 70, al = row(10 + k);
+      this.text(x, a1, tx0, yy, { size: 29, weight: 600, color: '#ffffff', alpha: al, align: 'left' });
+      this.text(x, '→ ' + b1, tx1, yy, { size: 29, weight: 800, color: col, alpha: al, align: 'right' });
+    });
+    this.text(x, 'Clinical guide, not a universal protocol.', W / 2, y0 + 1235, { size: 27, weight: 600, color: '#dfe6ef', alpha: row(12) });
+    this.text(x, 'SAVE  ·  SHARE', W / 2, y0 + 1330, { size: 22, weight: 700, color: '#aeb8c6', alpha: row(13) * (1 - ramp(t, OUTRO_T0, OUTRO_T0 + 0.3)), spacing: 4 });
   }
 
   // ================================================================== 2D primitives

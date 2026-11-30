@@ -46,7 +46,7 @@ export function toothMaterial({ warp = false, part = 2 } = {}) {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3,
     envMapIntensity: 0.6, transparent: false });
   const u = { uTint: { value: new THREE.Color(COL.red) }, uTintAmt: { value: 0 }, uGlow: { value: new THREE.Color(COL.blue) }, uGlowAmt: { value: 0 },
-    uEdge: { value: 0.18 }, uDim: { value: 0 }, uAlpha: { value: 1 }, uPart: { value: part }, uV: { value: 0 }, uR: { value: 0 } };
+    uEdge: { value: 0.18 }, uDim: { value: 0 }, uAlpha: { value: 1 }, uPart: { value: part }, uV: { value: 0 }, uR: { value: 0 }, uM: { value: 0 }, uC: { value: 0 } };
   m.userData.u = u;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
@@ -201,7 +201,7 @@ export class Dentition {
       u.uDim.value = o.dim || 0;
       u.uGlowAmt.value = o.glow && o.glow[f] ? o.glow[f] : 0;
       if (o.glowColor) u.uGlow.value.set(o.glowColor);
-      if (this.warp) { u.uV.value = o.v || 0; u.uR.value = 0; }
+      if (this.warp) { u.uV.value = o.v || 0; u.uR.value = o.r || 0; u.uM.value = o.M || 0; u.uC.value = o.C || 0; }
       if (T.br) T.br.visible = !isEx && brA > 0.01;
       if (T.ghost) {
         // ghost at the INITIAL (crowded) position, only for teeth that move noticeably

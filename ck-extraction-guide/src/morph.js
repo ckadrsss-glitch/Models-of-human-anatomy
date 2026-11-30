@@ -63,9 +63,12 @@ function lowerRigid(p, v, r) {
 }
 
 /** warp a point; part: 0 cranium(+maxilla) 1 mandible 2 upper tooth 3 lower tooth; wp = weight position */
-export function warp2(p, part, v, r = 0, wp = p) {
+export function warp2(p, part, v, r = 0, wp = p, M = 0, C = 0) {
   if (part === 1 || part === 3) {
     let q = [p[0], p[1]];
+    // Class III morphology (extraction film): longer mandibular body (advance M, condyle stays in the fossa) and a
+    // more prominent chin (C, symphysis region only)
+    q[0] += M * wBody(wp) + C * sstep(66, 80, wp[0]) * sstep(-82, -96, wp[1]);
     // local morphology: symphysis height / shape, antegonial notch
     const wsym = sstep(60, 74, wp[0]) * sstep(-84, -99, wp[1]);
     q[0] += -0.7 * v * wsym; q[1] += -K.sym * v * wsym;
@@ -121,9 +124,9 @@ function lineX(a, da, b, db) {
  *  Go     — constructed gonion: the bisector of the angle between the ramus tangent (through Ar)
  *           and the mandibular tangent (lower border) meets the mandibular contour
  */
-export function ceph(v, r = 0) {
-  const post = CONTOURS.mandible.post.map((p) => warp2(p, 1, v, r));
-  const inf = CONTOURS.mandible.inf.map((p) => warp2(p, 1, v, r));
+export function ceph(v, r = 0, M = 0, C = 0) {
+  const post = CONTOURS.mandible.post.map((p) => warp2(p, 1, v, r, p, M, C));
+  const inf = CONTOURS.mandible.inf.map((p) => warp2(p, 1, v, r, p, M, C));
   const base = CONTOURS.base.inf;
   const { S, N } = LM;
   // Ar
@@ -208,7 +211,7 @@ export const PATTERNS = [
 const f = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 const v2 = (a) => `vec2(${f(a[0])}, ${f(a[1])})`;
 export const WARP_GLSL = /* glsl */`
-uniform float uV; uniform float uR;
+uniform float uV; uniform float uR; uniform float uM; uniform float uC;
 vec2 rotCW(vec2 p, vec2 c, float deg){ float a = radians(deg); float cs = cos(a), sn = sin(a);
   vec2 d = p - c; return vec2(c.x + d.x*cs + d.y*sn, c.y - d.x*sn + d.y*cs); }
 vec2 lowerRigid(vec2 p, float v){
@@ -224,6 +227,7 @@ vec3 warpPoint(vec3 P, float part, vec3 anc, float rig){
   vec2 q;
   if (part > 0.5 && part < 1.5 || part > 2.5) {
     q = p;
+    q.x += uM*smoothstep(20.0, 38.0, wp.x) + uC*smoothstep(66.0, 80.0, wp.x)*smoothstep(-82.0, -96.0, wp.y);
     float wsym = smoothstep(60.0, 74.0, wp.x)*smoothstep(-84.0, -99.0, wp.y);
     q += vec2(-0.7, -${f(K.sym)})*v*wsym;
     float ng = exp(-(pow((wp.x-34.0)/9.0, 2.0) + pow((wp.y+89.0)/5.0, 2.0)));

@@ -8,8 +8,10 @@
 // usage: node tools/build_audio.mjs → assets/audio/{music,sfx,voiceover,mix}.m4a
 import fs from 'fs';
 import { execFileSync } from 'child_process';
-import { VOICE } from '../src/voice.js';
-import { DURATION, OUTRO_T0, SC, WD, GUIDE, FAC } from '../src/timeline.js';
+import { VOICE_OUT as VOICE } from '../src/voice.js';
+import { DURATION, OUTRO_T0, SC, WD, GUIDE, FAC, KIMT, KLEN, toOut, toAnim } from '../src/timeline.js';
+// event times are written in ANIMATION time and converted to output time (O) where the sound is placed
+const O = toOut;
 
 process.chdir(new URL('..', import.meta.url).pathname);
 const SR = 48000, N = Math.round(SR * DURATION);
@@ -30,14 +32,17 @@ const chords = [
   [26.0, 73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]],       // Dm9    class is not enough
   [32.8, 58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]],     // B♭maj7
   [37.9, 55.0, [1, 1.5, 2, 2.67, 3.0, 3.56]],      // A7sus
-  [44.0, 49.0, [1, 1.5, 2, 2.4, 3.0, 4.5]],        // Gm9    resolution
-  [49.5, 58.27, [1, 1.5, 2, 2.52, 3.0, 4.5]],      // B♭maj9
-  [53.6, 73.42, [1, 1.5, 2, 2.25, 3.0, 4.0]],      // D add9 guide card + outro
-];
+  [44.0, 73.42, [1, 1.2, 1.5, 2, 2.4, 3.0]],       // Dm(add9) Kim case 1 — caution
+  [52.9, 55.0, [1, 1.5, 2, 2.67, 3.0, 3.56]],      // A7sus  case 2 — surgery
+  [59.8, 58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]],     // B♭maj7 each indicator
+  [44.0 + KLEN, 49.0, [1, 1.5, 2, 2.4, 3.0, 4.5]],        // Gm9    resolution
+  [49.5 + KLEN, 58.27, [1, 1.5, 2, 2.52, 3.0, 4.5]],      // B♭maj9
+  [53.6 + KLEN, 73.42, [1, 1.5, 2, 2.25, 3.0, 4.0]],      // D add9 guide card + outro
+].map(([t, r, v]) => [O(t), r, v]);
 const chordAt = (t) => { let i = 0; while (i < chords.length - 1 && t >= chords[i + 1][0]) i++; return i; };
 const HOLD = [25.75, 26.9];
-const energy = (t) => 0.7 + 0.15 * sm((t - 5) / 2) + 0.15 * sm((t - 13.7) / 2) - 0.5 * (sm((t - HOLD[0]) / 0.3) - sm((t - HOLD[1]) / 1.0))
-  + 0.1 * sm((t - 44) / 2) - 0.3 * sm((t - 53.6) / 1.5);
+const energy = (tOut) => { const t = toAnim(tOut); return 0.7 + 0.15 * sm((t - 5) / 2) + 0.15 * sm((t - 13.7) / 2) - 0.5 * (sm((t - HOLD[0]) / 0.3) - sm((t - HOLD[1]) / 1.0))
+  - 0.08 * sm((t - 44) / 1) + 0.18 * sm((t - 52.9) / 1) - 0.1 * sm((t - 59.8) / 1) + 0.1 * sm((t - 44 - KLEN) / 2) - 0.3 * sm((t - 53.6 - KLEN) / 1.5); };
 for (let i = 0; i < N; i++) {
   const t = i / SR, ci = chordAt(t), [, root, vo] = chords[ci];
   const nxt = chords[Math.min(ci + 1, chords.length - 1)];
@@ -64,9 +69,10 @@ function pluck(t0, f, d, gain, pan = 0) {
   }
 }
 const arp = [0, 2, 1, 3, 2, 4, 1, 3];
-for (let t = 0.05; t < OUTRO_T0; t += beat / 2) {
-  if (t > HOLD[0] && t < HOLD[1]) continue;
-  if (t > 53.6 && Math.round((t - 0.05) / (beat / 2)) % 2) continue;
+for (let t = 0.05; t < O(OUTRO_T0); t += beat / 2) {
+  const ta = toAnim(t);
+  if (ta > HOLD[0] && ta < HOLD[1]) continue;
+  if (ta > 53.6 + KLEN && Math.round((t - 0.05) / (beat / 2)) % 2) continue;
   const k = Math.round((t - 0.05) / (beat / 2));
   const [, root, vo] = chords[chordAt(t)];
   const f = root * 4 * vo[arp[k % 8] % vo.length] / (vo[arp[k % 8] % vo.length] > 3 ? 2 : 1);
@@ -78,7 +84,7 @@ function sub(t0, f, gain) {
     add(ML, MR, i, Math.sin(2 * Math.PI * f * u) * e * gain);
   }
 }
-for (let t = 5.2; t < 53.6; t += beat * 2) { if (t > HOLD[0] - 0.3 && t < HOLD[1]) continue; sub(t, chords[chordAt(t)][1], 0.08); }
+for (let t = O(5.2); t < O(53.6 + KLEN); t += beat * 2) { const ta = toAnim(t); if (ta > HOLD[0] - 0.3 && ta < HOLD[1]) continue; sub(t, chords[chordAt(t)][1], 0.08); }
 function riser(t1, d, gain) {
   let y = 0;
   for (let i = Math.floor((t1 - d) * SR); i < Math.min(N, t1 * SR); i++) {
@@ -87,10 +93,10 @@ function riser(t1, d, gain) {
     add(ML, MR, i, y * gain * u * u, y * gain * u * u * 0.9);
   }
 }
-riser(HOLD[0] + 0.2, 1.5, 0.12); riser(44.0, 1.2, 0.08); riser(53.6, 1.0, 0.07);
+riser(O(HOLD[0] + 0.2), 1.5, 0.12); riser(O(52.9), 1.0, 0.07); riser(O(SC.resolve[0]), 1.2, 0.08); riser(O(SC.sheet[0]), 1.0, 0.07);
 
 // ------------------------------------------------------------------ sound design
-function whoosh(t0, d, gain) {
+function whoosh(t0, d, gain) { t0 = O(t0);
   let y1 = 0, y2 = 0;
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + d) * SR); i++) {
     const u = (i / SR - t0) / d, e = Math.sin(Math.PI * u) ** 2, c = 0.004 + 0.05 * u;
@@ -99,7 +105,7 @@ function whoosh(t0, d, gain) {
   }
 }
 /** metallic ping: inharmonic partials of a thin bar */
-function ping(t0, f, gain, decay = 9) {
+function ping(t0, f, gain, decay = 9) { t0 = O(t0);
   const parts = [[1, 1], [2.756, 0.5], [5.404, 0.28], [8.933, 0.12]];
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + 1.2) * SR); i++) {
     const u = i / SR - t0, a = Math.min(1, u * 2000);
@@ -108,7 +114,7 @@ function ping(t0, f, gain, decay = 9) {
   }
 }
 /** wire creak while bending: band-passed noise with a slowly gliding resonance */
-function creak(t0, d, gain, f0 = 1800) {
+function creak(t0, d, gain, f0 = 1800) { t0 = O(t0);
   let bp1 = 0, bp2 = 0;
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + d) * SR); i++) {
     const u = (i / SR - t0) / d, f = f0 * (1 + 0.25 * Math.sin(u * 7)), w = 2 * Math.PI * f / SR, q = 0.035;
@@ -117,25 +123,25 @@ function creak(t0, d, gain, f0 = 1800) {
     add(XL, XR, i, bp2 * gain * Math.sin(Math.PI * u) * 0.6, bp2 * gain * Math.sin(Math.PI * u) * 0.6);
   }
 }
-function click(t0, gain, f = 3200) {
+function click(t0, gain, f = 3200) { t0 = O(t0);
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + 0.06) * SR); i++) {
     const u = i / SR - t0, e = Math.exp(-u * 160);
     add(XL, XR, i, (rnd() * 0.6 + Math.sin(2 * Math.PI * f * u)) * e * gain);
   }
 }
-function thud(t0, gain) {
+function thud(t0, gain) { t0 = O(t0);
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + 0.9) * SR); i++) {
     const u = i / SR - t0, f = 72 * Math.exp(-u * 3), e = Math.exp(-u * 5) * Math.min(1, u * 400);
     add(XL, XR, i, Math.sin(2 * Math.PI * f * u) * e * gain);
   }
 }
-function tone(t0, f, d, gain, decay = 6) {
+function tone(t0, f, d, gain, decay = 6) { t0 = O(t0);
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + d) * SR); i++) {
     const u = i / SR - t0, e = Math.exp(-u * decay) * Math.min(1, u * 300);
     add(XL, XR, i, (Math.sin(2 * Math.PI * f * u) + 0.25 * Math.sin(4 * Math.PI * f * u)) * e * gain);
   }
 }
-function tension(t0, d, gain) {                 // activation: a soft rising sine "spring" tone
+function tension(t0, d, gain) { t0 = O(t0);                 // activation: a soft rising sine "spring" tone
   for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + d) * SR); i++) {
     const u = (i / SR - t0) / d, f = 220 + 260 * u * u, e = Math.sin(Math.PI * Math.min(1, u * 1.1)) * 0.9;
     add(XL, XR, i, Math.sin(2 * Math.PI * f * (i / SR - t0)) * e * gain);
@@ -143,12 +149,12 @@ function tension(t0, d, gain) {                 // activation: a soft rising sin
 }
 
 
-function glide(t0, d, f0, f1, gain) { for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + d) * SR); i++) { const u = (i / SR - t0) / d, f = f0 * Math.pow(f1 / f0, u), e = Math.sin(Math.PI * u) * gain; add(XL, XR, i, Math.sin(2 * Math.PI * f * (i / SR - t0)) * e); } }
+function glide(t0, d, f0, f1, gain) { t0 = O(t0); for (let i = Math.floor(t0 * SR); i < Math.min(N, (t0 + d) * SR); i++) { const u = (i / SR - t0) / d, f = f0 * Math.pow(f1 / f0, u), e = Math.sin(Math.PI * u) * gain; add(XL, XR, i, Math.sin(2 * Math.PI * f * (i / SR - t0)) * e); } }
 /** extraction: soft click + metallic ping + short airy lift */
 function pop(t0, g = 1) { click(t0, 0.12 * g, 2600); ping(t0 + 0.01, 1850, 0.035 * g, 10); whoosh(t0, 0.45, 0.12 * g); }
 whoosh(0.0, 0.6, 0.4); thud(0.02, 0.12); tone(0.05, 293.66, 1.2, 0.016, 2.5);
 [[5.15, 0.8, 0.3], [13.6, 0.9, 0.32], [16.6, 0.7, 0.24], [19.6, 0.7, 0.24], [22.6, 0.7, 0.24], [25.9, 1.0, 0.45], [28.55, 0.8, 0.3], [32.75, 0.8, 0.3],
- [37.85, 0.8, 0.3], [43.95, 0.9, 0.34], [53.5, 1.0, 0.3], [OUTRO_T0 - 0.1, 1.3, 0.14]].forEach(([t, d, g]) => whoosh(t, d, g));
+ [37.85, 0.8, 0.3], [43.95, 0.9, 0.36], [KIMT.c1[1] - 0.1, 0.9, 0.32], [KIMT.fin[0] - 0.1, 0.8, 0.26], [SC.resolve[0] - 0.05, 0.9, 0.34], [SC.sheet[0] - 0.1, 1.0, 0.3], [OUTRO_T0 - 0.1, 1.3, 0.14]].forEach(([t, d, g]) => whoosh(t, d, g));
 // hook keywords
 tone(WD.fours, 880, 0.5, 0.014, 9); tone(WD.fives, 987.77, 0.5, 0.014, 9); tone(WD.same - 0.03, 1318.5, 0.3, 0.008, 14); tone(WD.different - 0.03, 1318.5, 0.3, 0.008, 14);
 // principle: extractions, vectors, closure glides
@@ -164,11 +170,19 @@ pop(WD.lips + 0.15, 0.8); glide(WD.lips + 0.5, 1.9, 520, 400, 0.007); tone(WD.co
 pop(WD.molars + 0.15, 0.8); glide(WD.molars + 0.3, 2.2, 400, 520, 0.007); tone(WD.vert - 0.04, 659.25, 0.6, 0.012, 6); tone(WD.cons5 - 0.04, 1174.66, 0.4, 0.013, 10);
 pop(WD.impa + 0.15, 0.8); tone(WD.impa - 0.04, 1318.5, 0.4, 0.01, 10); glide(WD.retrLow + 0.1, 2.0, 520, 400, 0.007); tone(WD.lower4 - 0.04, 1174.66, 0.4, 0.013, 10);
 // resolution
-pop(44.65, 0.9); glide(45.4, 3.4, 440, 440 * 1.12, 0.007);
+// Kim's analysis · Class III
+for (const tw of [WD.k1class - 0.1, WD.k1class + 0.15, WD.k1class + 0.4, KIMT.c2[0] + 0.3, KIMT.c2[0] + 0.55, KIMT.c2[0] + 0.8]) tone(tw, 1318.5, 0.3, 0.008, 14);
+tone(WD.k1caution - 0.05, 220, 1.4, 0.026, 2.4); tone(WD.k1caution - 0.03, 233.08, 1.3, 0.016, 2.6); thud(WD.k1caution - 0.05, 0.12);
+pop(WD.k1extr + 0.25, 0.8); glide(WD.k1extr + 0.4, 2.4, 480, 380, 0.007); tone(WD.k1depth - 0.04, 659.25, 0.5, 0.01, 8);
+tone(WD.k2vert - 0.04, 587.33, 0.5, 0.01, 8); tone(WD.k2severe - 0.04, 466.16, 0.6, 0.012, 6); glide(WD.k2skel - 0.1, 2.4, 400, 560, 0.007);
+thud(WD.k2surg - 0.08, 0.2); tone(WD.k2surg - 0.06, 146.83, 1.8, 0.03, 2); tone(WD.k2surg, 440, 1.6, 0.018, 2.2);
+tone(WD.k3only - 0.04, 1567.98, 0.3, 0.01, 12); tone(WD.k3each - 0.04, 880, 1.4, 0.018, 2.4); tone(WD.k3each, 1318.5, 1.2, 0.012, 2.6);
+// resolution
+pop(SC.resolve[0] + 0.65, 0.9); glide(SC.resolve[0] + 1.4, 3.4, 440, 440 * 1.12, 0.007);
 tone(WD.notJust - 0.04, 1567.98, 0.3, 0.01, 12); tone(WD.space - 0.6, 1567.98, 0.3, 0.01, 12);
 tone(WD.biomech - 0.03, 587.33, 2.2, 0.022, 1.6); tone(WD.biomech, 880, 2.0, 0.016, 1.8);
 // guide card: rows tick
-for (let k = 0; k < 11; k++) tone(53.85 + k * 0.12, 1760 + (k % 3) * 220, 0.18, 0.004, 18);
+for (let k = 0; k < 13; k++) tone(SC.sheet[0] + 0.25 + k * 0.1, 1760 + (k % 3) * 220, 0.18, 0.004, 18);
 // outro (logo)
 tone(OUTRO_T0 + 0.55, 440, 2.4, 0.05, 1.6); tone(OUTRO_T0 + 0.57, 659.25, 2.4, 0.04, 1.6); tone(OUTRO_T0 + 1.15, 880, 1.8, 0.035, 1.8);
 

@@ -10,8 +10,9 @@
 import json, os, subprocess
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VD = os.path.join(ROOT, 'assets', 'voice')
-W = json.load(open(os.path.join(ROOT, 'docs', 'scribe_words.json')))
+LANG = os.environ.get('FILM_LANG', 'ru')            # ru (default) | en — same voice, same animation timeline
+VD = os.path.join(ROOT, 'assets', 'voice' if LANG == 'ru' else 'voice_en')
+W = json.load(open(os.path.join(ROOT, 'docs', 'scribe_words.json' if LANG == 'ru' else 'scribe_words_en.json')))
 SR = 48000
 T_ANIM, T_OUT = 1.07, 1.12
 GAP_K = 0.72                               # output gaps = listed gap × GAP_K
@@ -34,6 +35,31 @@ SEG = [
   ('k3', 'raw9', 0, 4.45, 60.00, 0.40, 'Именно поэтому важно смотреть не только на CF, но и на каждый показатель отдельно.'),
   ('v6', 'raw6', 0, 9.98, 44.20 + KLEN, 0.42, 'Но запомните главное. Мы выбираем не просто зуб для удаления. Мы выбираем, как использовать полученное пространство. Именно это определяет наша биомеханика.'),
 ]
+# English narration: the same segments and the same ANIMATION windows (taken from the Russian table above), English takes
+EN = {   # id: (raw, from, to, text)
+  'v1': ('raw1', 0, 4.92, 'Fours or fives? The same space deficit. But completely different treatment goals.'),
+  'v2a': ('raw2', 0, 2.95, 'If you mainly need anterior retraction, consider the fours.'),
+  'v2b': ('raw2', 2.95, 7.05, 'If you mainly need mesialization of the posterior segment, the fives.'),
+  'v3a': ('raw3', 0, 2.50, 'Bimaxillary protrusion: four, four.'),
+  'v3b': ('raw3', 2.50, 5.32, 'Class Two camouflage: four, five.'),
+  'v3c': ('raw3', 5.32, 7.67, 'Class Three: five, four.'),
+  'v3d': ('raw3', 7.67, 11.32, 'Minimal anterior retraction: five, five.'),
+  'v4': ('raw4', 0, 1.66, "But the class isn't everything."),
+  'v5a': ('raw5', 0, 3.13, 'Need to reduce lip protrusion? Consider the fours.'),
+  'v5b': ('raw5', 3.13, 7.55, 'Need molar mesialization with vertical control? Consider the fives.'),
+  'v5c': ('raw5', 7.55, 14.25, 'High IMPA and lower incisor retraction needed? More often, the lower fours.'),
+  'k1': ('raw7', 0, 9.70, 'In Class Three with a horizontal pattern, be especially careful with premolar extractions. Assess the profile, the overbite depth, and the limits of compensation.'),
+  'k2': ('raw8', 0, 6.08, 'And with a pronounced vertical pattern and severe skeletal Class Three, always consider orthognathic surgery.'),
+  'k3': ('raw9', 0, 4.17, "That's why it's important to look not only at CF, but at each indicator separately."),
+  'v6': ('raw6', 0, 8.49, "But remember the key point. We're not just choosing a tooth to extract. We're choosing how to use the space we gain. And that is defined by our biomechanics."),
+}
+if LANG == 'en':
+    T_OUT = 1.06                          # English narration has more room: closer to natural speed
+    # (id, raw, from, to, animation start, gap, text, animation duration of the Russian segment)
+    SEG = [(sid, *EN[sid][:3], ast, gap, EN[sid][3], (b - a) / T_ANIM) for sid, raw, a, b, ast, gap, text in SEG]
+else:
+    SEG = [(sid, raw, a, b, ast, gap, text, (b - a) / T_ANIM) for sid, raw, a, b, ast, gap, text in SEG]
+
 SHEET_A, OUTRO_A, END_A = 53.6 + KLEN, 58.6 + KLEN, 61.0 + KLEN
 SHEET_GAP, SHEET_OUT, OUTRO_OUT = 0.12, 4.4, 2.3
 
@@ -74,7 +100,7 @@ def trim_pauses(x, words, a):
 
 voice, vout, warp = [], [], [(0.0, 0.0)]
 tcur = 0.0
-for sid, raw, a, b, ast, gap, text in SEG:
+for sid, raw, a, b, ast, gap, text, adur in SEG:
     words = [w for w in W[raw] if w[1] >= a - 1e-6 and w[1] < b]
     x = decode(os.path.join(VD, raw + '.mp3'), a, b)
     y, f, removed = trim_pauses(x, words, a)
@@ -86,13 +112,14 @@ for sid, raw, a, b, ast, gap, text in SEG:
     os.remove(tmp)
     dur = len(y) / SR / T_OUT
     ost = tcur + max(0.06, gap * GAP_K)
-    aw = [[w[0], round(ast + (w[1] - a) / T_ANIM, 3), round(ast + (w[2] - a) / T_ANIM, 3)] for w in words]
+    sa = adur / (b - a)                       # raw seconds → animation seconds (fits the authored animation window)
+    aw = [[w[0], round(ast + (w[1] - a) * sa, 3), round(ast + (w[2] - a) * sa, 3)] for w in words]
     ow = [[w[0], round(ost + f(w[1] - a) / T_OUT, 3), round(ost + f(w[2] - a) / T_OUT, 3)] for w in words]
-    voice.append(dict(id=sid, start=ast, dur=round((b - a) / T_ANIM, 3), text=text, words=aw))
-    vout.append(dict(id=sid, file=f'assets/voice/o_{sid}.wav', start=round(ost, 3), dur=round(dur, 3), words=ow))
+    voice.append(dict(id=sid, start=ast, dur=round(adur, 3), text=text, words=aw))
+    vout.append(dict(id=sid, file=os.path.relpath(dst, ROOT), start=round(ost, 3), dur=round(dur, 3), words=ow))
     warp.append((ast, ost))
     for wa, wo in zip(aw, ow): warp.append((wa[1], wo[1]))
-    warp.append((ast + (b - a) / T_ANIM, ost + dur))
+    warp.append((ast + adur, ost + dur))
     print(f'{sid:4s} anim {ast:6.2f}  out {ost:6.2f}–{ost + dur:6.2f}  (−{removed:.2f} s pauses)')
     tcur = ost + dur
 sheet_o = tcur + SHEET_GAP
@@ -122,4 +149,4 @@ js = ('// generated by tools/make_voice.py — narration «Принц Нури»
       '  const a = P[lo], b = P[hi]; return a[i1] + (b[i1] - a[i1]) * (x - a[i0]) / (b[i0] - a[i0]); }\n'
       'export const toOut = (ta) => interp(WARP, ta, 0, 1);\n'
       'export const toAnim = (to) => interp(WARP, to, 1, 0);\n')
-open(os.path.join(ROOT, 'src', 'voice.js'), 'w').write(js)
+open(os.path.join(ROOT, 'src', f'voice_{LANG}.js'), 'w').write(js)

@@ -14,7 +14,8 @@
 
 | | |
 |---|---|
-| Итоговое видео | `export/CK_BIOMECHANICS_EXTRACTION_CLINICAL_GUIDE_INSTAGRAM.mp4` |
+| Итоговое видео | `export/CK_BIOMECHANICS_EXTRACTION_CLINICAL_GUIDE_INSTAGRAM.mp4` (русская озвучка, 69,3 с) |
+| English version | `export/CK_BIOMECHANICS_EXTRACTION_CLINICAL_GUIDE_INSTAGRAM_EN.mp4` (English narration, same voice, 69.6 s) — [docs/SCRIPT_EN.md](docs/SCRIPT_EN.md), player `index.html?lang=en` |
 | Сценарий по таймкодам | [docs/SCRIPT.md](docs/SCRIPT.md) |
 | Научная модель, допущения, проверка | [docs/SCIENCE.md](docs/SCIENCE.md), [docs/QA_REPORT.json](docs/QA_REPORT.json) (186 проверок) |
 | Озвучка | `assets/voice/raw1…raw9.mp3` (дубли ElevenLabs), сегменты `o_*.wav`, тайминги слов `docs/scribe_words.json` → `src/voice.js` |
@@ -37,9 +38,11 @@ node tools/serve.cjs 8123        # → http://localhost:8123/   (или python3 
 pip install numpy scipy trimesh
 python3 -I tools/build_assets.py      # 28 зубов Z-Anatomy (11–17, 21–27, 31–37, 41–47) → assets/dentition.{json,bin}
 node tools/qa.mjs                     # 186 проверок: FDI, схемы удаления, баланс пространства, коллизии, вертикаль, IMPA, черепа III класса
-python3 tools/make_voice.py           # дубли → сегменты (паузы ≤ 0,18 с, темп ×1.12) + src/voice.js (WARP: время анимации → время видео)
+python3 tools/make_voice.py           # дубли → сегменты (паузы ≤ 0,18 с, темп ×1.12) + src/voice_ru.js (WARP: время анимации → время видео); src/voice.js выбирает язык
 node tools/build_audio.mjs            # музыка + саунд-дизайн + озвучка → микс −15 LUFS (assets/audio/mix.m4a)
 node tools/render.cjs build/frames 3  # headless Chromium (SwiftShader) → 2079 JPEG-кадров (докачивает недостающие)
+# English: FILM_LANG=en python3 tools/make_voice.py && FILM_LANG=en node tools/build_audio.mjs &&
+#          FILM_LANG=en node tools/render.cjs build/frames_en 3 && bash tools/encode.sh build/frames_en export/…_EN.mp4 assets/audio_en/mix.m4a
 bash tools/encode.sh build/frames     # 2-проходный H.264 + AAC → export/…INSTAGRAM.mp4 (проверка ≤ 25 МБ)
 node tools/stills.cjs docs/stills 3.5 15.6 …   # контрольные кадры
 ```

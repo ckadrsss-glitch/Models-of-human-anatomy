@@ -2,8 +2,8 @@
 //  Timeline of «FIRST vs SECOND PREMOLAR EXTRACTIONS» (61 s, 30 fps). Every frame is a pure function of t.
 //  All kinetic words and animation events are tied to the actual narration words (src/voice.js, ElevenLabs Scribe).
 // ============================================================================
-import { w, DURATION_OUT, ANIM_END, KIM, toOut, toAnim } from './voice.js';
-export { toOut, toAnim };
+import { w, DURATION_OUT, ANIM_END, KIM, toOut, toAnim, LANG } from './voice.js';
+export { toOut, toAnim, LANG };
 
 // The film is authored in ANIMATION time (V1 timeline + the Kim block inserted at 44.0 s); the video and the audio run in
 // OUTPUT time. src/voice.js → WARP maps one onto the other with an anchor on every narration word.
@@ -41,24 +41,26 @@ export const SCENE_LIST = [
 ].map(([n, t]) => [n, toOut(t)]);   // output time (player buttons)
 
 // ------------------------------------------------------------------ word anchors (absolute film time)
-export const WD = {
-  fours: w('v1', 'четвёртые')[0], fives: w('v1', 'пятые')[0], same: w('v1', 'одинаковый')[0], deficit: w('v1', 'дефицит')[0],
-  different: w('v1', 'разные')[0], goals: w('v1', 'цели')[0],
-  retr: w('v2a', 'ретракция')[0], fours2: w('v2a', 'четвёртые')[0],
-  mes: w('v2b', 'мезиализация')[0], seg: w('v2b', 'сегмента')[0], fives2: w('v2b', 'пятые')[0],
-  g44: w('v3a', 'четыре')[0], g45: w('v3b', 'четыре')[0], g54: w('v3c', 'пять')[0], g55: w('v3d', 'пять')[0],
-  bimax: w('v3a', 'бимаксиллярная')[0], camo2: w('v3b', 'камуфляж')[0], camo3: w('v3c', 'третьего')[0], minimal: w('v3d', 'минимальная')[0],
-  classWord: w('v4', 'класс')[0], notAll: w('v4', 'далеко')[0],
-  lips: w('v5a', 'протрузию')[0], cons4: w('v5a', 'четвёртые')[0],
-  molars: w('v5b', 'мезиализация')[0], vert: w('v5b', 'вертикали')[0], cons5: w('v5b', 'пятые')[0],
-  impa: w('v5c', 'impa')[0], retrLow: w('v5c', 'ретракции')[0], lower4: w('v5c', 'четвёртые')[0],
-  k1class: w('k1', 'третьем')[0], k1hor: w('k1', 'горизонтальном')[0], k1caution: w('k1', 'осторожно')[0], k1extr: w('k1', 'удалению')[0],
-  k1profile: w('k1', 'профиль')[0], k1depth: w('k1', 'глубину')[0], k1limits: w('k1', 'пределы')[0],
-  k2vert: w('k2', 'вертикальном')[0], k2severe: w('k2', 'тяжёлом')[0], k2skel: w('k2', 'скелетном')[0], k2must: w('k2', 'обязательно')[0], k2surg: w('k2', 'ортогнатическую')[0],
-  k3only: w('k3', 'только')[0], k3cf: w('k3', 'cf')[0], k3each: w('k3', 'каждый')[0], k3sep: w('k3', 'отдельно')[0],
-  remember: w('v6', 'запомните')[0], notJust: w('v6', 'просто')[0], tooth: w('v6', 'зуб')[0], how: w('v6', 'как')[0],
-  space: w('v6', 'пространство')[0], biomech: w('v6', 'биомеханика')[0], defines: w('v6', 'определяет')[0],
+// key: [segment, Russian stem, English stem] — the kinetic word appears on this spoken word
+const STEMS = {
+  fours: ['v1', 'четвёртые', 'fours'], fives: ['v1', 'пятые', 'fives'], same: ['v1', 'одинаковый', 'same'], deficit: ['v1', 'дефицит', 'deficit'],
+  different: ['v1', 'разные', 'different'], goals: ['v1', 'цели', 'goals'],
+  retr: ['v2a', 'ретракция', 'retraction'], fours2: ['v2a', 'четвёртые', 'fours'],
+  mes: ['v2b', 'мезиализация', 'mesialization'], seg: ['v2b', 'сегмента', 'segment'], fives2: ['v2b', 'пятые', 'fives'],
+  g44: ['v3a', 'четыре', 'four'], g45: ['v3b', 'четыре', 'four'], g54: ['v3c', 'пять', 'five'], g55: ['v3d', 'пять', 'five'],
+  bimax: ['v3a', 'бимаксиллярная', 'bimaxillary'], camo2: ['v3b', 'камуфляж', 'class'], camo3: ['v3c', 'третьего', 'class'], minimal: ['v3d', 'минимальная', 'minimal'],
+  classWord: ['v4', 'класс', 'class'], notAll: ['v4', 'далеко', 'isn'],
+  lips: ['v5a', 'протрузию', 'lip'], cons4: ['v5a', 'четвёртые', 'fours'],
+  molars: ['v5b', 'мезиализация', 'mesialization'], vert: ['v5b', 'вертикали', 'vertical'], cons5: ['v5b', 'пятые', 'fives'],
+  impa: ['v5c', 'impa', 'impa'], retrLow: ['v5c', 'ретракции', 'retraction'], lower4: ['v5c', 'четвёртые', 'fours'],
+  k1class: ['k1', 'третьем', 'class'], k1hor: ['k1', 'горизонтальном', 'horizontal'], k1caution: ['k1', 'осторожно', 'careful'], k1extr: ['k1', 'удалению', 'extractions'],
+  k1profile: ['k1', 'профиль', 'profile'], k1depth: ['k1', 'глубину', 'overbite'], k1limits: ['k1', 'пределы', 'limits'],
+  k2vert: ['k2', 'вертикальном', 'vertical'], k2severe: ['k2', 'тяжёлом', 'severe'], k2skel: ['k2', 'скелетном', 'skeletal'], k2must: ['k2', 'обязательно', 'always'], k2surg: ['k2', 'ортогнатическую', 'orthognathic'],
+  k3only: ['k3', 'только', 'only'], k3cf: ['k3', 'cf', 'c-f'], k3each: ['k3', 'каждый', 'each'], k3sep: ['k3', 'отдельно', 'separately'],
+  remember: ['v6', 'запомните', 'remember'], notJust: ['v6', 'просто', 'just'], tooth: ['v6', 'зуб', 'tooth'], how: ['v6', 'как', 'how'],
+  space: ['v6', 'пространство', 'space'], biomech: ['v6', 'биомеханика', 'biomechanics'], defines: ['v6', 'определяет', 'defined'],
 };
+export const WD = Object.fromEntries(Object.entries(STEMS).map(([k, [id, ru, en]]) => [k, w(id, LANG === 'en' ? en : ru)[0]]));
 
 // ------------------------------------------------------------------ scene 03: four schemes, 3.0 s each
 export const GUIDE = [

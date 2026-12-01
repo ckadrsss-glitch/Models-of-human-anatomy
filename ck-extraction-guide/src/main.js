@@ -1,12 +1,13 @@
 // Player (Play / Pause / Restart, scrubbing, scene buttons, sound) + headless render API (window.CK) for tools/render.cjs.
 import { Film } from './film.js';
-import { DURATION, FPS, SCENE_LIST } from './timeline.js';
+import { DURATION, FPS, SCENE_LIST, LANG } from './timeline.js';
 
 const q = new URLSearchParams(location.search);
 const RENDER = q.has('render');
 const film = new Film();
 const $ = (id) => document.getElementById(id);
 $('stage').appendChild(film.out);
+if (LANG === 'en') { $('audio').src = 'assets/audio_en/mix.m4a'; document.documentElement.lang = 'en'; }
 if (RENDER) document.body.classList.add('render');
 try { await film.init(); } catch (e) {
   console.error(e); const l = $('loading'); if (l) l.textContent = 'Не удалось загрузить 3D-сцену. Откройте проект через веб-сервер (см. README).'; throw e;

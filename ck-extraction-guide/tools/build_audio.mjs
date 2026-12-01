@@ -9,7 +9,8 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { VOICE_OUT as VOICE } from '../src/voice.js';
-import { DURATION, OUTRO_T0, SC, WD, GUIDE, FAC, KIMT, KLEN, toOut, toAnim } from '../src/timeline.js';
+import { DURATION, OUTRO_T0, SC, WD, GUIDE, FAC, KIMT, KLEN, toOut, toAnim, LANG } from '../src/timeline.js';
+const AD = LANG === 'en' ? 'assets/audio_en' : 'assets/audio', BD = LANG === 'en' ? 'build/en' : 'build';
 // event times are written in ANIMATION time and converted to output time (O) where the sound is placed
 const O = toOut;
 
@@ -195,18 +196,18 @@ function wav(path, Lc, Rc) {
   for (let i = 0; i < n; i++) { buf.writeInt16LE(Math.round(clamp(Lc[i], -1, 1) * 32000), 44 + i * 4); buf.writeInt16LE(Math.round(clamp(Rc[i], -1, 1) * 32000), 46 + i * 4); }
   fs.writeFileSync(path, buf);
 }
-fs.mkdirSync('build', { recursive: true }); fs.mkdirSync('assets/audio', { recursive: true });
-wav('build/music.wav', ML, MR); wav('build/sfx.wav', XL, XR);
+fs.mkdirSync(BD, { recursive: true }); fs.mkdirSync(AD, { recursive: true });
+wav(`${BD}/music.wav`, ML, MR); wav(`${BD}/sfx.wav`, XL, XR);
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
 const ins = VOICE.flatMap((v) => ['-i', v.file]);
 const chains = VOICE.map((v, i) => `[${i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(v.start * 1000)}|${Math.round(v.start * 1000)}[v${i}]`).join(';');
-ff([...ins, '-filter_complex', `${chains};${VOICE.map((_, i) => `[v${i}]`).join('')}amix=inputs=${VOICE.length}:normalize=0,apad,atrim=0:${DURATION}[vo]`, '-map', '[vo]', 'build/voiceover.wav']);
-ff(['-i', 'build/voiceover.wav', '-i', 'build/music.wav', '-i', 'build/sfx.wav', '-filter_complex',
+ff([...ins, '-filter_complex', `${chains};${VOICE.map((_, i) => `[v${i}]`).join('')}amix=inputs=${VOICE.length}:normalize=0,apad,atrim=0:${DURATION}[vo]`, '-map', '[vo]', `${BD}/voiceover.wav`]);
+ff(['-i', `${BD}/voiceover.wav`, '-i', `${BD}/music.wav`, '-i', `${BD}/sfx.wav`, '-filter_complex',
   `[0:a]loudnorm=I=-15:TP=-2:LRA=9,apad,atrim=0:${DURATION},asplit=2[vo][sc];` +
   '[1:a]loudnorm=I=-27:TP=-8:LRA=11[mu];[2:a]loudnorm=I=-24:TP=-5:LRA=14[fx];' +
   `[mu][fx]amix=inputs=2:normalize=0,apad,atrim=0:${DURATION}[bed];` +
   '[bed][sc]sidechaincompress=threshold=0.025:ratio=6:attack=12:release=380[duck];' +
   `[vo][duck]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=11,apad,atrim=0:${DURATION}[out]`,
-  '-map', '[out]', '-ar', '48000', 'build/mix.wav']);
-for (const n of ['music', 'sfx', 'voiceover', 'mix']) ff(['-i', `build/${n}.wav`, '-c:a', 'aac', '-b:a', '160k', `assets/audio/${n}.m4a`]);
-console.log('assets/audio/{music,sfx,voiceover,mix}.m4a');
+  '-map', '[out]', '-ar', '48000', `${BD}/mix.wav`]);
+for (const n of ['music', 'sfx', 'voiceover', 'mix']) ff(['-i', `${BD}/${n}.wav`, '-c:a', 'aac', '-b:a', '160k', `${AD}/${n}.m4a`]);
+console.log(`${AD}/{music,sfx,voiceover,mix}.m4a (${LANG})`);

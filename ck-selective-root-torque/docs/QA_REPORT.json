@@ -1,0 +1,358 @@
+{
+ "passed": 62,
+ "total": 62,
+ "tempo": 1.1,
+ "torquePlayNominalDeg": {
+  "tma": 7.2,
+  "ss": 12.5
+ },
+ "checks": [
+  {
+   "name": "SS is .017 × .025 in (0.432 × 0.635 mm)",
+   "pass": true,
+   "value": {
+    "w": 0.635,
+    "h": 0.4318
+   }
+  },
+  {
+   "name": "TMA is .019 × .025 in (0.483 × 0.635 mm)",
+   "pass": true,
+   "value": {
+    "w": 0.635,
+    "h": 0.4826
+   }
+  },
+  {
+   "name": "slot .022 in (0.559 mm)",
+   "pass": true,
+   "value": {
+    "h": 0.5588
+   }
+  },
+  {
+   "name": "torque play TMA .019×.025 in .022 (nominal, sharp edges) > 0",
+   "pass": true,
+   "value": "7.2° (real play larger: edge bevel, tolerances)"
+  },
+  {
+   "name": "third-order bend shown (22°, illustrative) exceeds the nominal play",
+   "pass": true,
+   "value": {
+    "bend": 22,
+    "play": 7.2
+   }
+  },
+  {
+   "name": "SS not in the 11 slot (min distance to the slot centre > 1 mm)",
+   "pass": true,
+   "value": 2.12
+  },
+  {
+   "name": "SS not in the 21 slot (min distance to the slot centre > 1 mm)",
+   "pass": true,
+   "value": 2.12
+  },
+  {
+   "name": "SS passes through the 12 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0.002
+  },
+  {
+   "name": "SS passes through the 13 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 14 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 15 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 22 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0.001
+  },
+  {
+   "name": "SS passes through the 23 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 24 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 25 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 16 main tube (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 26 main tube (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS bypass is incisal to the 11 slot by bracket half height + wire half height (+ ≤ 0.15 mm)",
+   "pass": true,
+   "value": 1.69
+  },
+  {
+   "name": "SS bypass is NOT at the incisal edge (≥ 2.5 mm above it)",
+   "pass": true,
+   "value": 2.52
+  },
+  {
+   "name": "SS rests on the enamel of 11 / 21: no gap, no penetration (START, build_assets)",
+   "pass": true,
+   "value": {
+    "start": 0.024,
+    "torque": -0.019
+   }
+  },
+  {
+   "name": "SS symmetric (mirror)",
+   "pass": true
+  },
+  {
+   "name": "cinch-back: gingival bend distal to both main tubes",
+   "pass": true
+  },
+  {
+   "name": "TMA ends in the 16 AUXILIARY tube (distinct from the main tube)",
+   "pass": true,
+   "value": 1.87
+  },
+  {
+   "name": "TMA ends in the 26 AUXILIARY tube (distinct from the main tube)",
+   "pass": true,
+   "value": 1.87
+  },
+  {
+   "name": "TMA (active) not in the 12 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.89
+  },
+  {
+   "name": "TMA (active) not in the 13 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.91
+  },
+  {
+   "name": "TMA (active) not in the 14 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.61
+  },
+  {
+   "name": "TMA (active) not in the 15 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.03
+  },
+  {
+   "name": "TMA (active) not in the 22 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.89
+  },
+  {
+   "name": "TMA (active) not in the 23 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.91
+  },
+  {
+   "name": "TMA (active) not in the 24 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.61
+  },
+  {
+   "name": "TMA (active) not in the 25 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.02
+  },
+  {
+   "name": "TMA active in the 11 slot (< 0.1 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "TMA passive apical to the 11 slot",
+   "pass": true
+  },
+  {
+   "name": "TMA active in the 21 slot (< 0.1 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "TMA passive apical to the 21 slot",
+   "pass": true
+  },
+  {
+   "name": "TMA ↔ SS never touch (both states, build_assets)",
+   "pass": true,
+   "value": {
+    "active": 1.241,
+    "passive": 1.251
+   }
+  },
+  {
+   "name": "wires do not touch the other teeth (build_assets)",
+   "pass": true,
+   "value": {
+    "ss": 0.04,
+    "tma": {
+     "active": 1.635,
+     "passive": 1.737
+    }
+   }
+  },
+  {
+   "name": "wires clear of the bone",
+   "pass": true,
+   "value": {
+    "ss": 9.68,
+    "tma": {
+     "active": 4.26,
+     "passive": 4.12
+    }
+   }
+  },
+  {
+   "name": "torque pose: apex moves PALATALLY (−z)",
+   "pass": true,
+   "value": [
+    0.39,
+    -1.46,
+    -2.62
+   ]
+  },
+  {
+   "name": "torque pose: crown at the stop practically stays (|Δ| < 0.25 mm)",
+   "pass": true,
+   "value": 0.2
+  },
+  {
+   "name": "torque pose: no significant crown protrusion (incisal edge Δz < 0.5 mm)",
+   "pass": true,
+   "value": 0.35
+  },
+  {
+   "name": "torque pose: apex movement ≫ crown movement (preferential root movement)",
+   "pass": true,
+   "value": {
+    "apex": -2.62,
+    "tip": 0.35
+   }
+  },
+  {
+   "name": "intrusive component small (not a predominant intrusion): |shift| < 0.3 mm",
+   "pass": true,
+   "value": 0.2
+  },
+  {
+   "name": "rigid rotation of the whole tooth (no root bending): pose = rotation + translation",
+   "pass": true
+  },
+  {
+   "name": "straight-wire scenario: crown tips LABIALLY (+z)",
+   "pass": true,
+   "value": 2.75
+  },
+  {
+   "name": "roots inside bone in every pose (build_assets, depth > 0)",
+   "pass": true,
+   "value": {
+    "start": 0.94,
+    "torque": 1.43,
+    "tip": 0.63
+   }
+  },
+  {
+   "name": "torque end pose: palatal bone remains behind the root (> 1 mm)",
+   "pass": true,
+   "value": {
+    "start": 4.7,
+    "torque": 6
+   }
+  },
+  {
+   "name": "the 21 pose is the mirror image of 11",
+   "pass": true
+  },
+  {
+   "name": "section normal = torque axis (rigid in-plane rotation)",
+   "pass": true,
+   "value": 1
+  },
+  {
+   "name": "moment arrow: counter-clockwise on screen (sagittal camera from the right) = palatal root torque",
+   "pass": true
+  },
+  {
+   "name": "negative θ about the axis moves the root side palatally in the section (−u)",
+   "pass": true
+  },
+  {
+   "name": "stop reaction acts palatally at the crown, crown tendency labially",
+   "pass": true
+  },
+  {
+   "name": "moment of the stop force about the CR opposes the TMA couple (shifts the centre of rotation to the crown)",
+   "pass": true,
+   "value": -16.92
+  },
+  {
+   "name": "the stop contact lies incisal (crown side) of the CR",
+   "pass": true,
+   "value": {
+    "contact": [
+     0.01,
+     -1.45
+    ],
+    "cr": [
+     -9.65,
+     15.47
+    ]
+   }
+  },
+  {
+   "name": "duration 60 s, 30 fps",
+   "pass": true
+  },
+  {
+   "name": "narration ends before the logo outro",
+   "pass": true,
+   "value": 56.69
+  },
+  {
+   "name": "voice lines do not overlap",
+   "pass": true
+  },
+  {
+   "name": "every keyword starts on a spoken word (event times from Scribe)",
+   "pass": true
+  },
+  {
+   "name": "MECHANICAL STOP glow starts on «механический»",
+   "pass": true
+  },
+  {
+   "name": "activation starts on «активируем»",
+   "pass": true
+  },
+  {
+   "name": "no subtitles: keyword typography only",
+   "pass": true
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Encode rendered frames + final mix into the Instagram Reels MP4: 1080×1920, 30 fps, H.264 High + AAC.
-# usage: bash tools/encode.sh [framesDir=build/frames] [out=export/CK_BIOMECHANICS_SELECTIVE_ROOT_TORQUE.mp4] [audio=assets/audio/mix.m4a]
+# usage: bash tools/encode.sh [framesDir=build/frames] [out=export/CK_BIOMECHANICS_ANTERIOR_TORQUING_ARCH_V2.mp4] [audio=assets/audio/mix.m4a]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-FR=${1:-build/frames}; OUT=${2:-export/CK_BIOMECHANICS_SELECTIVE_ROOT_TORQUE.mp4}; AU=${3:-assets/audio/mix.m4a}
+FR=${1:-build/frames}; OUT=${2:-export/CK_BIOMECHANICS_ANTERIOR_TORQUING_ARCH_V2.mp4}; AU=${3:-assets/audio/mix.m4a}
 VB=${VB:-3000k}
 mkdir -p "$(dirname "$OUT")" build
 ffmpeg -y -v error -framerate 30 -i "$FR/%05d.jpg" -c:v libx264 -preset slow -b:v $VB -profile:v high -level 4.1 -pix_fmt yuv420p \

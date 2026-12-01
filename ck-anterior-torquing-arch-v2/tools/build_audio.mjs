@@ -152,11 +152,12 @@ tone(W.stop3, 1567.98, 0.35, 0.016, 14); ping(W.stop3 + 0.02, 2100, 0.03, 10);
 ping(W.omega3, 1900, 0.03, 9); creak(W.fix3, 0.4, 0.035, 2300); click(W.fix3 + 0.4, 0.12, 3000); click(W.fix3 + 0.55, 0.09, 3200);
 thud(S.slideTry[0] + 0.5, 0.13); click(S.slideTry[0] + 0.52, 0.14, 2200);
 creak(S.tmaIn[0], S.tmaIn[1] - S.tmaIn[0], 0.03, 3300); click(S.tmaIn[1], 0.12, 2600);
-glide(S.act[0], S.act[1] - S.act[0], 520, 380, 0.012);
-tension(S.torq[0], S.torq[1] - S.torq[0], 0.022); click(S.torq[1], 0.16, 2800); ping(S.torq[1] + 0.01, 2300, 0.045, 12);
+click(S.torq[1], 0.12, 2800); ping(S.torq[1] + 0.01, 2300, 0.03, 12);
 click(S.lig[0] + 0.3, 0.12, 3000); click(S.lig[0] + 0.55, 0.12, 3100);
 glide(S.play[0] + 0.15, 0.7, 700, 760, 0.01); click(S.play[0] + 0.86, 0.18, 3400); ping(S.play[0] + 0.87, 2500, 0.04, 12);
-glide(S.chkOut[0], S.chkOut[1] - S.chkOut[0], 440, 660, 0.014); tension(S.chkIn[0], S.chkIn[1] - S.chkIn[0], 0.022); click(S.chkIn[1], 0.15, 2800);
+glide(S.ins[0], S.ins[1] - S.ins[0], 620, 520, 0.012); click(S.ins[1], 0.12, 3000);
+tension(S.act[0], S.act[1] - S.act[0], 0.022); click(S.act[1], 0.16, 2800); ping(S.act[1] + 0.01, 2200, 0.045, 12); click(S.act[1] + 0.06, 0.12, 3100);
+ping(37.45, 1900, 0.03, 10);
 [S.forces, S.forces + 0.5, S.forces + 1.0, S.forces + 1.6, S.forces + 2.2].forEach((t) => { tone(t, 1567.98, 0.35, 0.013, 14); whoosh(t - 0.05, 0.3, 0.08); });
 tone(S.forces + 1.0, 587.33, 1.6, 0.024, 2.2); tone(S.forces + 1.02, 880, 1.4, 0.018, 2.4);
 tone(W.most6, 880, 0.8, 0.02, 5);
@@ -186,7 +187,7 @@ ff(['-i', 'build/voiceover.wav', '-i', 'build/music.wav', '-i', 'build/sfx.wav',
   '[1:a]loudnorm=I=-27:TP=-8:LRA=11[mu];[2:a]loudnorm=I=-24:TP=-5:LRA=14[fx];' +
   `[mu][fx]amix=inputs=2:normalize=0,apad,atrim=0:${DURATION}[bed];` +
   '[bed][sc]sidechaincompress=threshold=0.025:ratio=6:attack=12:release=380[duck];' +
-  `[vo][duck]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=11,apad,atrim=0:${DURATION}[out]`,
+  `[vo][duck]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled,apad,atrim=0:${DURATION}[out]`,
   '-map', '[out]', '-ar', '48000', 'build/mix.wav']);
 for (const n of ['music', 'sfx', 'voiceover', 'mix']) ff(['-i', `build/${n}.wav`, '-c:a', 'aac', '-b:a', '160k', `assets/audio/${n}.m4a`]);
 console.log('assets/audio/{music,sfx,voiceover,mix}.m4a');

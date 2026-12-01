@@ -1,0 +1,490 @@
+{
+ "passed": 82,
+ "total": 82,
+ "tempo": 1,
+ "torquePlayNominalDeg": {
+  "tma": 12.5,
+  "ss": 7.2
+ },
+ "checks": [
+  {
+   "name": "V2: main archwire SS .019 × .025 in",
+   "pass": true,
+   "value": {
+    "w": 0.635,
+    "h": 0.4826
+   }
+  },
+  {
+   "name": "V2: torquing arch TMA .017 × .025 in",
+   "pass": true,
+   "value": {
+    "w": 0.635,
+    "h": 0.4318
+   }
+  },
+  {
+   "name": "slot .022 in (0.559 mm)",
+   "pass": true,
+   "value": {
+    "h": 0.5588
+   }
+  },
+  {
+   "name": "torque play TMA .017×.025 in .022 (nominal, sharp edges) > 0",
+   "pass": true,
+   "value": "12.5° (real play larger: edge bevel, tolerances)"
+  },
+  {
+   "name": "third-order bend shown (30°, illustrative) exceeds the nominal play",
+   "pass": true,
+   "value": {
+    "bend": 30,
+    "play": 12.5
+   }
+  },
+  {
+   "name": "SS not in the 11 slot (min distance to the slot centre > 1 mm)",
+   "pass": true,
+   "value": 2.33
+  },
+  {
+   "name": "SS not in the 21 slot (min distance to the slot centre > 1 mm)",
+   "pass": true,
+   "value": 2.33
+  },
+  {
+   "name": "SS passes through the 12 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0.001
+  },
+  {
+   "name": "SS passes through the 13 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 14 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 15 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 22 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0.001
+  },
+  {
+   "name": "SS passes through the 23 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 24 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 25 slot (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 16 main tube (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS passes through the 26 main tube (< 0.12 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "SS bypass right under the 11 bracket base (incisal to the slot by pad half height + wire half height + ≤ 0.15 mm)",
+   "pass": true,
+   "value": 1.71
+  },
+  {
+   "name": "SS bypass is NOT at the incisal edge (≥ 2.5 mm above it)",
+   "pass": true,
+   "value": 3.17
+  },
+  {
+   "name": "SS rests on the enamel of 11 / 21: no gap, no penetration (START, build_assets)",
+   "pass": true,
+   "value": {
+    "start": -0.009,
+    "torque": -0.004
+   }
+  },
+  {
+   "name": "SS symmetric (mirror)",
+   "pass": true
+  },
+  {
+   "name": "cinch-back: gingival bend distal to both main tubes",
+   "pass": true
+  },
+  {
+   "name": "omega loop (left) is part of the SS wire, directly mesial to the main tube (2.5–6 mm from the tube centre)",
+   "pass": true,
+   "value": 4.38
+  },
+  {
+   "name": "omega loop (left) compact: height 2–3.5 mm",
+   "pass": true,
+   "value": 2.75
+  },
+  {
+   "name": "omega (left) tied back to the molar tube (ligature through the eye and around the tube)",
+   "pass": true,
+   "value": {
+    "nearEye": 0.32,
+    "nearTube": 0.9
+   }
+  },
+  {
+   "name": "omega loop (right) is part of the SS wire, directly mesial to the main tube (2.5–6 mm from the tube centre)",
+   "pass": true,
+   "value": 4.38
+  },
+  {
+   "name": "omega loop (right) compact: height 2–3.5 mm",
+   "pass": true,
+   "value": 2.75
+  },
+  {
+   "name": "omega (right) tied back to the molar tube (ligature through the eye and around the tube)",
+   "pass": true,
+   "value": {
+    "nearEye": 0.32,
+    "nearTube": 0.9
+   }
+  },
+  {
+   "name": "V2.1: TMA does NOT enter the 16 molar tube (min distance to the tube centre > 4 mm)",
+   "pass": true,
+   "value": 11.16
+  },
+  {
+   "name": "V2.1: 16-side TMA arm ends in an open hook on the MAIN SS archwire (hook centre on the SS polyline)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "V2.1: TMA does NOT enter the 26 molar tube (min distance to the tube centre > 4 mm)",
+   "pass": true,
+   "value": 11.18
+  },
+  {
+   "name": "V2.1: 26-side TMA arm ends in an open hook on the MAIN SS archwire (hook centre on the SS polyline)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "hook bears on the SS (centre distance − (SS h/2 + TMA w/2) ≈ 0, |·| < 0.06 mm)",
+   "pass": true,
+   "value": 0.03
+  },
+  {
+   "name": "lever arm in the model ≈ lecture reference (d = 25 ± 1.5 mm, sagittal, incisor slot → hook)",
+   "pass": true,
+   "value": 25.1
+  },
+  {
+   "name": "TMA clear of the 12–15 / 22–25 brackets in every state",
+   "pass": true,
+   "value": {
+    "active": 1.043,
+    "passive": 1.483
+   }
+  },
+  {
+   "name": "TMA (active) not in the 12 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.01
+  },
+  {
+   "name": "TMA (active) not in the 13 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.22
+  },
+  {
+   "name": "TMA (active) not in the 14 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.13
+  },
+  {
+   "name": "TMA (active) not in the 15 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3
+  },
+  {
+   "name": "TMA (active) not in the 22 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.01
+  },
+  {
+   "name": "TMA (active) not in the 23 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.22
+  },
+  {
+   "name": "TMA (active) not in the 24 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.13
+  },
+  {
+   "name": "TMA (active) not in the 25 slot (> 1.5 mm)",
+   "pass": true,
+   "value": 3.01
+  },
+  {
+   "name": "TMA active in the 11 slot (< 0.1 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "TMA before insertion apical to the 11 slot",
+   "pass": true
+  },
+  {
+   "name": "TMA active in the 21 slot (< 0.1 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "TMA before insertion apical to the 21 slot",
+   "pass": true
+  },
+  {
+   "name": "TMA ↔ SS never touch (both states, build_assets)",
+   "pass": true,
+   "value": {
+    "active": 1.692,
+    "passive": 1.692,
+    "pre": 3.214
+   }
+  },
+  {
+   "name": "wires do not touch the other teeth (build_assets)",
+   "pass": true,
+   "value": {
+    "ss": 0.113,
+    "tma": {
+     "active": 1.352,
+     "passive": 1.78
+    }
+   }
+  },
+  {
+   "name": "wires clear of the bone",
+   "pass": true,
+   "value": {
+    "ss": 4.31,
+    "tma": {
+     "active": 5.15,
+     "passive": 2.58,
+     "pre": 1.6
+    }
+   }
+  },
+  {
+   "name": "torque pose: apex moves PALATALLY (−z)",
+   "pass": true,
+   "value": [
+    0.69,
+    -1.94,
+    -5.23
+   ]
+  },
+  {
+   "name": "torque pose: crown at the stop practically stays (|Δ| < 0.25 mm)",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "name": "torque pose: no significant crown protrusion (incisal edge, below the stop, Δz < 1.0 mm; crown at the stop ≈ 0)",
+   "pass": true,
+   "value": 0.8
+  },
+  {
+   "name": "torque pose: apex movement ≫ crown movement (preferential root movement)",
+   "pass": true,
+   "value": {
+    "apex": -5.23,
+    "tip": 0.8
+   }
+  },
+  {
+   "name": "no intrusion / extrusion imposed on 11 / 21 (vertical shift = 0; torque is the main effect)",
+   "pass": true,
+   "value": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "START: 11 retroinclined (long axis ≤ 12° from the occlusal-plane normal; crown palatal, root labial)",
+   "pass": true,
+   "value": 8.6
+  },
+  {
+   "name": "TARGET: long axis normalised by palatal root torque (inclination increases by 10–20°)",
+   "pass": true,
+   "value": {
+    "start": 8.6,
+    "target": 21.5
+   }
+  },
+  {
+   "name": "START: apex close to the labial cortex (thin plate, 10th percentile < 1.6 mm)",
+   "pass": true,
+   "value": [
+    1.2,
+    1.9
+   ]
+  },
+  {
+   "name": "11 does not collide with 12 / 21 (START and target)",
+   "pass": true,
+   "value": {
+    "to12": {
+     "start": 0.24,
+     "torque": 0.22,
+     "tip": 1.96
+    },
+    "to21": {
+     "start": 0.16,
+     "torque": 0.19
+    }
+   }
+  },
+  {
+   "name": "free arms (anterior engaged): anterior segment identical, arm ends GINGIVAL to their hooked position",
+   "pass": true,
+   "value": 4.5
+  },
+  {
+   "name": "before insertion the anterior segment lies apical to the 11 / 21 slots",
+   "pass": true,
+   "value": 1.8
+  },
+  {
+   "name": "equilibrium (one-couple: couple at the slots, single force at the hook): M_F = −F·d < 0 balances the palatal-root M_C: −M_C = M_F",
+   "pass": true,
+   "value": {
+    "d": 22.2,
+    "MF": -22.2
+   }
+  },
+  {
+   "name": "lecture example arithmetic: 50 gf × 25 mm = 1250 gf·mm; × 2 = 2500 gf·mm ≈ 24.5 N·mm",
+   "pass": true
+  },
+  {
+   "name": "rigid rotation of the whole tooth (no root bending): pose = rotation + translation",
+   "pass": true
+  },
+  {
+   "name": "straight-wire scenario: crown tips LABIALLY (+z)",
+   "pass": true,
+   "value": 3.44
+  },
+  {
+   "name": "roots inside bone in every pose (build_assets, depth > 0)",
+   "pass": true,
+   "value": {
+    "start": 0.94,
+    "torque": 1.63,
+    "tip": 0.68
+   }
+  },
+  {
+   "name": "torque end pose: palatal bone remains behind the root (> 1 mm)",
+   "pass": true,
+   "value": {
+    "start": 6.38,
+    "torque": 3.7
+   }
+  },
+  {
+   "name": "the 21 pose is the mirror image of 11",
+   "pass": true
+  },
+  {
+   "name": "section normal = torque axis (rigid in-plane rotation)",
+   "pass": true,
+   "value": 1
+  },
+  {
+   "name": "moment arrow: counter-clockwise on screen (sagittal camera from the right) = palatal root torque",
+   "pass": true
+  },
+  {
+   "name": "negative θ about the axis moves the root side palatally in the section (−u)",
+   "pass": true
+  },
+  {
+   "name": "stop reaction acts palatally at the crown, crown tendency labially",
+   "pass": true
+  },
+  {
+   "name": "moment of the stop force about the CR opposes the TMA couple (shifts the centre of rotation to the crown)",
+   "pass": true,
+   "value": -17.87
+  },
+  {
+   "name": "the stop contact lies incisal (crown side) of the CR",
+   "pass": true,
+   "value": {
+    "contact": [
+     -0.3,
+     -1.77
+    ],
+    "cr": [
+     -5.24,
+     16.1
+    ]
+   }
+  },
+  {
+   "name": "duration 60 s, 30 fps",
+   "pass": true
+  },
+  {
+   "name": "narration ends before the logo outro",
+   "pass": true,
+   "value": 57.62
+  },
+  {
+   "name": "voice lines do not overlap",
+   "pass": true
+  },
+  {
+   "name": "every keyword starts on a spoken word (event times from Scribe)",
+   "pass": true
+  },
+  {
+   "name": "MECHANICAL STOP glow starts on «механический»",
+   "pass": true
+  },
+  {
+   "name": "omega close-up starts on «Омега-петли»",
+   "pass": true
+  },
+  {
+   "name": "stop reaction appears on «ограничивает»",
+   "pass": true
+  },
+  {
+   "name": "no subtitles: keyword typography only",
+   "pass": true
+  }
+ ]
+}

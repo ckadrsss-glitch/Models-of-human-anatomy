@@ -1,0 +1,75 @@
+{
+ "tempo": 1.0,
+ "lines": [
+  {
+   "file": "e01",
+   "end": 2.97,
+   "start": 0.1,
+   "text": "Afraid of pushing the roots through the labial cortical plate?",
+   "dur": 2.972
+  },
+  {
+   "file": "e02",
+   "end": 4.78,
+   "start": 3.8,
+   "text": "The incisors are retroclined, and their roots already sit right against the labial cortical plate.",
+   "dur": 4.783
+  },
+  {
+   "file": "e03",
+   "end": 3.02,
+   "start": 9.35,
+   "text": "How do you correct torque without unwanted crown protrusion?",
+   "dur": 3.019
+  },
+  {
+   "file": "e04",
+   "end": 1.58,
+   "start": 16.1,
+   "text": "We use two-arch mechanics.",
+   "dur": 1.579
+  },
+  {
+   "file": "e05",
+   "end": 7.89,
+   "start": 17.85,
+   "text": "The main steel archwire bypasses the central incisor brackets from below, creating a mechanical stop. Omega loops and tie-backs stabilize the system.",
+   "dur": 7.895
+  },
+  {
+   "file": "e06",
+   "end": 6.92,
+   "start": 28.5,
+   "text": "The second wire is active, made of TMA. Its long cantilever arms build the required system of forces and moments.",
+   "dur": 6.92
+  },
+  {
+   "file": "e07",
+   "end": 2.18,
+   "start": 42.2,
+   "text": "But the most interesting part comes next.",
+   "dur": 2.183
+  },
+  {
+   "file": "e08",
+   "end": 3.9,
+   "start": 45.31,
+   "text": "The crown tends to move labially, but the main archwire blocks this movement.",
+   "dur": 3.901
+  },
+  {
+   "file": "e09",
+   "end": 2.32,
+   "start": 50.88,
+   "text": "So the movement is directed mainly to the root.",
+   "dur": 2.322
+  },
+  {
+   "file": "e10",
+   "end": 2.93,
+   "start": 54.4,
+   "text": "One wire controls the crown. The other controls the root.",
+   "dur": 2.926
+  }
+ ]
+}

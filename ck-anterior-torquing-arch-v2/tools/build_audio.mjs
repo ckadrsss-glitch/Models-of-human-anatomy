@@ -15,14 +15,15 @@ import { KEYWORDS } from '../src/kinetic.js';
 const SR = 48000, N = SR * DURATION;
 const mk = () => [new Float32Array(N), new Float32Array(N)];
 const [ML, MR] = mk(), [XL, XR] = mk();
-let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
+let seed = 23; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sm = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
 const add = (L, R, i, l, r = l) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; } };
 
 // ------------------------------------------------------------------ music
-const BPM = 100, beat = 60 / BPM;
-const chords = [
+const BPM = 104, beat = 60 / BPM;
+const TR = 2 ** (2 / 12); // RU-B variant: whole tone up (D → E)
+const chords0 = [
   [0, 73.42, [1, 1.5, 2, 2.4, 3.0, 4.5]],          // Dm9    hook
   [12.8, 55.0, [1, 1.5, 2, 2.67, 3.0, 3.56]],      // A7sus  straight wire: risk
   [16.2, 58.27, [1, 1.5, 2, 2.52, 3.0, 3.78]],     // B♭maj7 SS + omega
@@ -32,6 +33,7 @@ const chords = [
   [49.85, 58.27, [1, 1.5, 2, 2.52, 3.0, 4.5]],     // B♭maj9 root movement
   [54.3, 73.42, [1, 1.5, 2, 2.25, 3.0, 4.0]],      // D add9 final + outro
 ];
+const chords = chords0.map(([t, r, v]) => [t, r * TR, v]);
 const chordAt = (t) => { let i = 0; while (i < chords.length - 1 && t >= chords[i + 1][0]) i++; return i; };
 const HOLD = [W.most6 - 0.35, W.crown7 - 0.1];
 const energy = (t) => 0.62 + 0.14 * sm((t - 12.8) / 2) + 0.14 * sm((t - 16.2) / 3) + 0.08 * sm((t - 35.8) / 1) - 0.45 * (sm((t - HOLD[0]) / 0.4) - sm((t - HOLD[1]) / 1.2))

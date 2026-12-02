@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path');
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.log('pageerror', e.message)); p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('console', m.text().slice(0, 300)); });
-  await p.goto(`http://localhost:${port}/index.html?render=1${process.env.FILM_LANG === 'en' ? '&lang=en' : ''}`);
+  await p.goto(`http://localhost:${port}/index.html?render=1${process.env.FILM_LANG ? '&lang=' + process.env.FILM_LANG : ''}`);
   await p.waitForFunction('window.ready === true', null, { timeout: 300000 });
   for (const t of ts) {
     const t0 = Date.now();

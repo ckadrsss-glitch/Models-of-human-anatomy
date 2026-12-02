@@ -2,8 +2,8 @@
 //  Timeline of «FIRST vs SECOND PREMOLAR EXTRACTIONS» (61 s, 30 fps). Every frame is a pure function of t.
 //  All kinetic words and animation events are tied to the actual narration words (src/voice.js, ElevenLabs Scribe).
 // ============================================================================
-import { w, DURATION_OUT, ANIM_END, KIM, toOut, toAnim, LANG } from './voice.js';
-export { toOut, toAnim, LANG };
+import { w, DURATION_OUT, ANIM_END, OUTRO_ANIM, ASK, KIM, toOut, toAnim, LANG, V2 } from './voice.js';
+export { toOut, toAnim, LANG, V2, ASK };
 
 // The film is authored in ANIMATION time (V1 timeline + the Kim block inserted at 44.0 s); the video and the audio run in
 // OUTPUT time. src/voice.js → WARP maps one onto the other with an anchor on every narration word.
@@ -11,7 +11,7 @@ export const FPS = 30;
 export const DURATION = DURATION_OUT;          // output duration (video, audio, player)
 export const ANIM_DURATION = ANIM_END;
 export const KLEN = KIM[1] - KIM[0];           // 20.6 s of animation time
-export const OUTRO_T0 = 58.6 + KLEN;           // animation time
+export const OUTRO_T0 = OUTRO_ANIM;            // animation time (58.6 + KLEN; V2: after the closing question)
 
 export const clamp01 = (x) => Math.min(1, Math.max(0, x));
 export const smooth = (x) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
@@ -31,13 +31,14 @@ export const SC = {
   factors: [28.6, 44.0],
   kim: [KIM[0], KIM[1]],
   resolve: [44.0 + KLEN, 53.6 + KLEN],
-  sheet: [53.6 + KLEN, OUTRO_T0],
+  sheet: [53.6 + KLEN, ASK ? ASK[0] : OUTRO_T0],
+  ask: ASK,
   outro: [OUTRO_T0, ANIM_END],
 };
 // Kim's-analysis block (animation time)
 export const KIMT = { c1: [KIM[0], KIM[0] + 8.9], c2: [KIM[0] + 8.9, KIM[0] + 15.8], fin: [KIM[0] + 15.8, KIM[1]] };
 export const SCENE_LIST = [
-  ['01 Hook', 0], ['02 Principle', 5.2], ['03 Guide', 13.7], ['04 Class?', 26.0], ['05 Factors', 28.6], ['05D Kim · Class III', KIM[0]], ['06 Resolution', 44.0 + KLEN], ['07 Guide card', 53.6 + KLEN], ['Outro', OUTRO_T0],
+  ['01 Hook', 0], ['02 Principle', 5.2], ['03 Guide', 13.7], ['04 Class?', 26.0], ['05 Factors', 28.6], ['05D Kim · Class III', KIM[0]], ['06 Resolution', 44.0 + KLEN], ['07 Guide card', 53.6 + KLEN], ...(ASK ? [['Question', ASK[0]]] : []), ['Outro', OUTRO_T0],
 ].map(([n, t]) => [n, toOut(t)]);   // output time (player buttons)
 
 // ------------------------------------------------------------------ word anchors (absolute film time)
@@ -60,7 +61,16 @@ const STEMS = {
   remember: ['v6', 'запомните', 'remember'], notJust: ['v6', 'просто', 'just'], tooth: ['v6', 'зуб', 'tooth'], how: ['v6', 'как', 'how'],
   space: ['v6', 'пространство', 'space'], biomech: ['v6', 'биомеханика', 'biomechanics'], defines: ['v6', 'определяет', 'defined'],
 };
-export const WD = Object.fromEntries(Object.entries(STEMS).map(([k, [id, ru, en]]) => [k, w(id, LANG === 'en' ? en : ru)[0]]));
+// HOOK OPTIMIZATION V2 (English): new hook / mid-hook / closing question words
+const V2STEMS = {
+  fours: ['v1', 'same'], fives: ['v1', 'not'], same: ['v1', 'same'], deficit: ['v1', 'crowding'], different: ['v1', 'not'], goals: ['v1', 'which'],
+  classWord: ['v4', 'real'], notAll: ['v4', 'crowding'],
+  hSame1: ['v1', 'same', 0], hCrowd: ['v1', 'crowding'], hSame2: ['v1', 'same', 1], hPlan: ['v1', 'plan'], hNot: ['v1', 'not'], hWhich: ['v1', 'which'], hExtract: ['v1', 'extract'],
+  mWhat: ['v4', 'what'], mReal: ['v4', 'real'], mCrowd: ['v4', 'crowding'],
+  qFirst: ['q', 'first'], qWhat: ['q', 'what'], qDecision: ['q', 'decision'],
+};
+export const WD = Object.fromEntries(Object.entries(STEMS).map(([k, [id, ru, en]]) => [k, (V2 && V2STEMS[k]) ? null : w(id, LANG === 'ru' ? ru : en)[0]]));
+if (V2) for (const [k, [id, stem, n]] of Object.entries(V2STEMS)) WD[k] = w(id, stem, n || 0)[0];
 
 // ------------------------------------------------------------------ scene 03: four schemes, 3.0 s each
 export const GUIDE = [

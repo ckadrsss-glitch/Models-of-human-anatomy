@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BRAND, backgroundCanvas, drawOutro } from './brand.js';
-import { DURATION, ANIM_DURATION, FPS, OUTRO_T0, SC, WD, GUIDE, GUIDE_LEN, FAC, KIMT, KLEN, toAnim, clamp01, smooth, smoother, lerp, ramp, win, easeOutBack } from './timeline.js';
+import { DURATION, ANIM_DURATION, FPS, OUTRO_T0, SC, WD, GUIDE, GUIDE_LEN, FAC, KIMT, KLEN, toAnim, V2, clamp01, smooth, smoother, lerp, ramp, win, easeOutBack } from './timeline.js';
 import { MODELS, poseAt, stageOf, applyPose, plan, distribution, V, tooth } from './model.js';
 import { SKULL_POSES, skullToothPose, KIM_STATES, kimToothPose } from './skullpose.js';
 import { CONTOURS } from './contours.js';
@@ -106,6 +106,7 @@ export class Film {
     else if (t < SC.factors[1]) this.sceneSkull(t, x);
     else if (t < SC.kim[1]) this.sceneKim(t, x);
     else if (t < SC.resolve[1]) this.sceneDual(t, x);
+    else if (SC.ask && t >= SC.ask[0]) this.sceneAsk(t, x);
     else this.sceneSheet(t, x);
     this.drawTop(x, 1 - ramp(t, OUTRO_T0, OUTRO_T0 + 0.6));
     if (t >= OUTRO_T0) drawOutro(x, t - OUTRO_T0);
@@ -150,6 +151,8 @@ export class Film {
     // treatment progress / extraction per model
     let uA = 0, uB = 0, eA = 0, eB = 0, gA = 0, gB = 0, redA = 1, redB = 1, dimA = 0, dimB = 0;
     if (inHook) { redA = redB = 0.75 + 0.25 * Math.sin(t * 5); }
+    // V2 hook: neutral models first ("same crowding · same extractions?"), the different premolars light up on "not necessarily"
+    if (inHook && V2) { const rv = ramp(t, WD.hNot - 0.05, WD.hNot + 0.2); redA = redB = rv * (0.8 + 0.2 * Math.sin(t * 6)); }
     if (inPrin) {
       eA = ramp(t, 5.5, 6.3); uA = smoother((t - 6.3) / 2.6); gA = ramp(t, 6.4, 6.9);
       eB = ramp(t, 9.45, 10.2); uB = smoother((t - 10.2) / 2.7); gB = ramp(t, 10.3, 10.8);
@@ -163,8 +166,13 @@ export class Film {
     }
     const open = 3.2;
     const camT = [-11, -73.5, 70.5];
-    const zoom = inHook ? lerp(1.06, 1.0, smooth(t / 5)) : 1.0;
-    const az = inHook ? -50 + 4 * smooth(t / 5) : -46;
+    let zoom = inHook ? lerp(1.06, 1.0, smooth(t / 5)) : 1.0;
+    let az = inHook ? -50 + 4 * smooth(t / 5) : -46;
+    if (inHook && V2) {
+      // dynamic camera: push-out + orbit on the opening line, punch-in on "not necessarily", settle on the question
+      zoom = lerp(1.22, 1.03, smoother(t / WD.hNot)) - 0.05 * Math.exp(-(((t - WD.hNot - 0.12) / 0.22) ** 2)) - 0.03 * ramp(t, WD.hWhich, SC.hook[1]);
+      az = lerp(-60, -47, smoother(t / WD.hNot)) + 1.5 * ramp(t, WD.hNot, SC.hook[1]);
+    }
     const dist = 182 * zoom;
     this.lookCam(this.cams.top, camT, az, 6, dist);
     this.lookCam(this.cams.bot, camT, az, 6, dist);
@@ -232,7 +240,7 @@ export class Film {
       this.text(x, sub, bx + 4, by + 92, { size: 27, weight: 600, color: '#dfe6ef', align: 'left', spacing: 2 });
       x.restore();
     };
-    const aB = a3 * (s.inHook ? 1 : 1);
+    const aB = a3 * (s.inHook && V2 ? ramp(t, WD.hNot - 0.05, WD.hNot + 0.2) : 1);
     badge(PANEL.top, '4s', '14 · 24 · 34 · 44', COL.red, aB * (s.inPrin ? 1 - 0.5 * ramp(t, 8.9, 9.4) * (1 - ramp(t, 12.9, 13.4)) : 1));
     badge(PANEL.bot, '5s', '15 · 25 · 35 · 45', COL.red, aB * (s.inPrin ? 0.5 + 0.5 * ramp(t, 8.9, 9.4) : 1));
     // FDI tags on the visible extraction teeth (right side)
@@ -242,10 +250,12 @@ export class Film {
       this.pill(x, f, p[0], p[1] - lift, { color: COL.red, alpha: a, size: 26 });
     };
     if (s.inHook || s.inPrin) {
-      tag(pA, A, '14', a3 * (1 - s.eA)); tag(pA, A, '44', a3 * (1 - s.eA));
-      tag(pB, B, '15', a3 * (1 - s.eB)); tag(pB, B, '45', a3 * (1 - s.eB));
+      const tA = s.inHook && V2 ? ramp(t, WD.hNot, WD.hNot + 0.25) : 1;
+      tag(pA, A, '14', a3 * (1 - s.eA) * tA); tag(pA, A, '44', a3 * (1 - s.eA) * tA);
+      tag(pB, B, '15', a3 * (1 - s.eB) * tA); tag(pB, B, '45', a3 * (1 - s.eB) * tA);
     }
-    if (s.inHook) {
+    if (s.inHook && V2) this.hookV2(t, x, s);
+    if (s.inHook && !V2) {
       // planned closure paths preview: visual conflict
       const p = ramp(t, 0.15, 0.7);
       this.modelMarks(x, A, pA, MODELS.m4, 0, 0, a3 * p, { showVec: p });
@@ -306,6 +316,42 @@ export class Film {
       this.kinetic(x, 'SPACE DISTRIBUTION', W / 2, yC, { size: 62, color: '#ffffff', a: k2, pop: ramp(t, WD.space - 0.6, WD.space - 0.3), plate: true, accent: true });
       const k3 = win(t, WD.biomech - 0.1, SC.resolve[1], 0.2, 0.4);
       this.kinetic(x, 'BIOMECHANICS', W / 2, yC, { size: 92, color: '#ffffff', a: k3, pop: ramp(t, WD.biomech - 0.1, WD.biomech + 0.25), plate: true, glowCol: BRAND.colors.accent });
+    }
+  }
+
+  /** HOOK OPTIMIZATION V2: false belief → result first → prediction */
+  hookV2(t, x, s) {
+    const { A, B, pA, pB, a3 } = s;
+    const yC = (PANEL.top.y + PANEL.top.h + PANEL.bot.y) / 2;
+    // contrast: the different planned closure paths appear with the answer "not necessarily"
+    const p = ramp(t, WD.hNot + 0.05, WD.hNot + 0.45);
+    this.modelMarks(x, A, pA, MODELS.m4, 0, 0, a3 * p, { showVec: p });
+    this.modelMarks(x, B, pB, MODELS.m5, 0, 0, a3 * p, { showVec: p });
+    // same crowding on both models (identical initial anatomy in the model)
+    const cA = win(t, WD.hCrowd - 0.15, WD.hNot + 0.1, 0.2, 0.25);
+    this.pill(x, 'DEFICIT −4 mm / arch', W - 190, PANEL.top.y + 64, { color: '#ffffff', alpha: cA * 0.95, size: 22, bg: 'rgba(20,24,30,0.78)' });
+    this.pill(x, 'DEFICIT −4 mm / arch', W - 190, PANEL.bot.y + PANEL.bot.h - 40, { color: '#ffffff', alpha: cA * 0.95, size: 22, bg: 'rgba(20,24,30,0.78)' });
+    // beat 1 — false belief (visible from the very first frame)
+    const out1 = 1 - ramp(t, WD.hNot - 0.12, WD.hNot + 0.02);
+    this.kinetic(x, 'SAME CROWDING.', W / 2, yC - 52, { size: 66, color: '#ffffff', a: out1, pop: ramp(t, -0.3, 0.15), plate: true });
+    this.kinetic(x, 'SAME EXTRACTIONS?', W / 2, yC + 52, { size: 66, color: '#ffffff', a: ramp(t, WD.hSame2 - 0.08, WD.hSame2 + 0.1) * out1, pop: ramp(t, WD.hSame2 - 0.08, WD.hSame2 + 0.25), plate: true });
+    // beat 2 — result first: the contrast
+    const a2 = win(t, WD.hNot - 0.04, WD.hWhich + 0.02, 0.1, 0.14);
+    if (a2 > 0.01) {
+      const fl = Math.exp(-(((t - WD.hNot) / 0.12) ** 2));
+      x.save(); x.globalAlpha = 0.18 * fl; x.fillStyle = COL.red; x.fillRect(0, 0, W, H); x.restore();
+    }
+    this.kinetic(x, 'NOT NECESSARILY.', W / 2, yC, { size: 84, color: COL.red, a: a2, pop: ramp(t, WD.hNot - 0.04, WD.hNot + 0.22), plate: true, accent: true });
+    // beat 3 — prediction: the viewer decides
+    const a3b = ramp(t, WD.hWhich - 0.05, WD.hWhich + 0.12) * (1 - ramp(t, SC.hook[1] - 0.12, SC.hook[1]));
+    this.kinetic(x, 'WHICH WOULD', W / 2, yC - 50, { size: 70, color: '#ffffff', a: a3b, pop: ramp(t, WD.hWhich - 0.05, WD.hWhich + 0.25), plate: true });
+    this.kinetic(x, 'YOU EXTRACT?', W / 2, yC + 50, { size: 70, color: BRAND.colors.accent, a: a3b, pop: ramp(t, WD.hWhich + 0.1, WD.hWhich + 0.4), plate: true });
+    // A / B choice markers next to the model badges (pulse while the question stands)
+    const pu = 1 + 0.08 * Math.sin((t - WD.hWhich) * 9) * a3b;
+    for (const [R, lab] of [[PANEL.top, 'A'], [PANEL.bot, 'B']]) {
+      x.save(); x.translate(250, R.y + 74); x.scale(pu, pu);
+      this.pill(x, lab, 0, 0, { color: BRAND.colors.accent, alpha: a3b, size: 30 });
+      x.restore();
     }
   }
 
@@ -571,9 +617,16 @@ export class Film {
     if (s.st === SKULL_POSES.lips && s.u > 0.02) this.drawProfile(x, this.profilePts(0, 0, 0), { a: a * 0.8, fill: false, dash: true, col: 'rgba(255,214,196,0.6)' });
     this.drawProfile(x, prof, { a: profA });
     if (inMid) {
+      if (V2) {
+        // V2 mid-video hook: "But what if the real deciding factor isn't crowding?" → LOOK BEYOND CROWDING.
+        const aT1 = ramp(t, WD.mReal - 0.12, WD.mReal + 0.1), aT2 = ramp(t, WD.mCrowd - 0.12, WD.mCrowd + 0.1);
+        this.kinetic(x, 'LOOK BEYOND', W / 2, 400, { size: 96, color: '#ffffff', a: aT1 * a, pop: ramp(t, WD.mReal - 0.12, WD.mReal + 0.22), plate: true });
+        this.kinetic(x, 'CROWDING.', W / 2, 520, { size: 96, color: COL.amber, a: aT2 * a, pop: ramp(t, WD.mCrowd - 0.12, WD.mCrowd + 0.3), plate: true });
+      } else {
       const aT = ramp(t, WD.notAll - 0.15, WD.notAll + 0.1);
       this.kinetic(x, 'CLASS IS', W / 2, 400, { size: 96, color: '#ffffff', a: aT * a, pop: ramp(t, WD.notAll - 0.15, WD.notAll + 0.2), plate: true });
       this.kinetic(x, 'NOT ENOUGH', W / 2, 520, { size: 96, color: COL.amber, a: aT * a, pop: ramp(t, WD.notAll, WD.notAll + 0.35), plate: true });
+      }
       const aQ = ramp(t, SC.midhook[0] + 0.3, SC.midhook[0] + 0.8) * a;
       this.text(x, 'PROFILE  ·  VERTICAL  ·  INCISORS', W / 2, 1600, { size: 26, weight: 700, color: '#dfe6ef', alpha: aQ, spacing: 3 });
       return;
@@ -869,9 +922,22 @@ export class Film {
   }
   cephOf2(st) { const k = [st.v, st.r, st.M, st.C].map((v) => v.toFixed(3)).join('|'); this._ceph2 = this._ceph2 || new Map(); if (!this._ceph2.has(k)) this._ceph2.set(k, ceph(st.v, st.r, st.M, st.C)); return this._ceph2.get(k); }
 
+  // ================================================================== V2 — closing clinical question (before the brand outro)
+  sceneAsk(t, x) {
+    const a = ramp(t, SC.ask[0], SC.ask[0] + 0.3);
+    const p1 = ramp(t, WD.qFirst - 0.1, WD.qFirst + 0.25), p2 = ramp(t, WD.qWhat - 0.1, WD.qWhat + 0.25);
+    this.kinetic(x, 'FIRST OR SECOND', W / 2, 720, { size: 74, color: '#ffffff', a: a * ramp(t, WD.qFirst - 0.12, WD.qFirst + 0.05), pop: p1, plate: true });
+    this.kinetic(x, 'PREMOLARS?', W / 2, 830, { size: 74, color: '#ffffff', a: a * ramp(t, WD.qFirst + 0.1, WD.qFirst + 0.3), pop: ramp(t, WD.qFirst + 0.1, WD.qFirst + 0.4), plate: true });
+    const cA = a * ramp(t, WD.qFirst + 0.3, WD.qFirst + 0.6);
+    this.pill(x, '4s', W / 2 - 110, 960, { color: COL.red, alpha: cA, size: 44 });
+    this.text(x, 'or', W / 2, 962, { size: 34, weight: 700, color: '#dfe6ef', alpha: cA });
+    this.pill(x, '5s', W / 2 + 110, 960, { color: COL.red, alpha: cA, size: 44 });
+    this.kinetic(x, 'WHAT DRIVES YOUR DECISION?', W / 2, 1110, { size: 54, color: BRAND.colors.accent, a: a * ramp(t, WD.qWhat - 0.12, WD.qWhat + 0.05), pop: p2, plate: true, accent: true });
+  }
+
   // ================================================================== scene 07 — saveable guide card
   sceneSheet(t, x) {
-    const a = ramp(t, SC.sheet[0], SC.sheet[0] + 0.45);
+    const a = ramp(t, SC.sheet[0], SC.sheet[0] + 0.45) * (V2 ? 1 - ramp(t, SC.sheet[1] - 0.3, SC.sheet[1]) : 1);
     if (a < 0.01) return;
     const y0 = 300, cx = 70, cw = W - 140;
     x.save(); x.globalAlpha = a;

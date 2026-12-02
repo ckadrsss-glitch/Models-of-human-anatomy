@@ -9,8 +9,8 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import { VOICE_OUT as VOICE } from '../src/voice.js';
-import { DURATION, OUTRO_T0, SC, WD, GUIDE, FAC, KIMT, KLEN, toOut, toAnim, LANG } from '../src/timeline.js';
-const AD = LANG === 'en' ? 'assets/audio_en' : 'assets/audio', BD = LANG === 'en' ? 'build/en' : 'build';
+import { DURATION, OUTRO_T0, SC, WD, GUIDE, FAC, KIMT, KLEN, toOut, toAnim, LANG, V2 } from '../src/timeline.js';
+const AD = { ru: 'assets/audio', en: 'assets/audio_en', en2: 'assets/audio_en2' }[LANG], BD = { ru: 'build', en: 'build/en', en2: 'build/en2' }[LANG];
 // event times are written in ANIMATION time and converted to output time (O) where the sound is placed
 const O = toOut;
 
@@ -184,6 +184,12 @@ tone(WD.notJust - 0.04, 1567.98, 0.3, 0.01, 12); tone(WD.space - 0.6, 1567.98, 0
 tone(WD.biomech - 0.03, 587.33, 2.2, 0.022, 1.6); tone(WD.biomech, 880, 2.0, 0.016, 1.8);
 // guide card: rows tick
 for (let k = 0; k < 13; k++) tone(SC.sheet[0] + 0.25 + k * 0.1, 1760 + (k % 3) * 220, 0.18, 0.004, 18);
+// V2: hook accents (punch on «not necessarily», question rise), closing question
+if (V2) {
+  thud(WD.hNot - 0.03, 0.2); tone(WD.hNot - 0.02, 146.83, 1.0, 0.03, 3); whoosh(WD.hNot - 0.12, 0.35, 0.3);
+  tone(WD.hSame2 - 0.03, 1318.5, 0.3, 0.008, 14); glide(WD.hWhich, 1.0, 520, 780, 0.008); tone(WD.hWhich - 0.03, 1567.98, 0.3, 0.01, 12);
+  whoosh(SC.ask[0] - 0.1, 0.6, 0.25); tone(WD.qFirst - 0.03, 880, 0.6, 0.014, 6); tone(WD.qWhat - 0.03, 1174.66, 0.8, 0.016, 5);
+}
 // outro (logo)
 tone(OUTRO_T0 + 0.55, 440, 2.4, 0.05, 1.6); tone(OUTRO_T0 + 0.57, 659.25, 2.4, 0.04, 1.6); tone(OUTRO_T0 + 1.15, 880, 1.8, 0.035, 1.8);
 

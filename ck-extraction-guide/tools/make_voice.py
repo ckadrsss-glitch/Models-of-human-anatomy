@@ -10,8 +10,10 @@
 import json, os, subprocess
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANG = os.environ.get('FILM_LANG', 'ru')            # ru (default) | en — same voice, same animation timeline
-VD = os.path.join(ROOT, 'assets', 'voice' if LANG == 'ru' else 'voice_en')
+LANG = os.environ.get('FILM_LANG', 'ru')            # ru (default) | en | en2 (English, hook-optimised V2) — same voice
+VD = os.path.join(ROOT, 'assets', 'voice' if LANG == 'ru' else 'voice_en')          # source takes
+OD = os.path.join(ROOT, 'assets', {'ru': 'voice', 'en': 'voice_en', 'en2': 'voice_en2'}[LANG])   # cut segments
+os.makedirs(OD, exist_ok=True)
 W = json.load(open(os.path.join(ROOT, 'docs', 'scribe_words.json' if LANG == 'ru' else 'scribe_words_en.json')))
 SR = 48000
 T_ANIM, T_OUT = 1.07, 1.12
@@ -53,14 +55,27 @@ EN = {   # id: (raw, from, to, text)
   'k3': ('raw9', 0, 4.17, "That's why it's important to look not only at CF, but at each indicator separately."),
   'v6': ('raw6', 0, 8.49, "But remember the key point. We're not just choosing a tooth to extract. We're choosing how to use the space we gain. And that is defined by our biomechanics."),
 }
-if LANG == 'en':
+QLEN_A = 0.0                              # V2: closing question beat (animation seconds) before the brand outro
+if LANG == 'en2':
+    # HOOK OPTIMIZATION V2: new triple hook (v1), new mid-video hook (v4), closing question (q); tighter gaps
+    EN = dict(EN)
+    EN['v1'] = ('raw_h', 0, 6.36, 'Same amount of crowding. Same extraction plan? Not necessarily. Which premolars would you extract?')
+    EN['v4'] = ('raw_m', 0, 2.78, "But what if the real deciding factor isn't crowding?")
+    EN['q'] = ('raw_q', 0, 3.10, 'First or second premolars? What drives your decision?')
+    GAP_K = 0.5
+    QLEN_A = 3.0
+    SEG = [(x[0], x[1], x[2], x[3], x[4], 1.2 if x[0] == 'v2a' else x[5], x[6]) for x in SEG]   # a beat to think after «Which premolars would you extract?»
+    SEG = SEG + [('q', 'raw_q', 0, 3.10, 79.2 + 0.2, 0.15, '')]
+if LANG in ('en', 'en2'):
     T_OUT = 1.06                          # English narration has more room: closer to natural speed
     # (id, raw, from, to, animation start, gap, text, animation duration of the Russian segment)
-    SEG = [(sid, *EN[sid][:3], ast, gap, EN[sid][3], (b - a) / T_ANIM) for sid, raw, a, b, ast, gap, text in SEG]
+    SEG = [(sid, *EN[sid][:3], ast, gap, EN[sid][3], (b - a) / T_ANIM if sid != 'q' else QLEN_A - 0.4) for sid, raw, a, b, ast, gap, text in SEG]
 else:
     SEG = [(sid, raw, a, b, ast, gap, text, (b - a) / T_ANIM) for sid, raw, a, b, ast, gap, text in SEG]
 
-SHEET_A, OUTRO_A, END_A = 53.6 + KLEN, 58.6 + KLEN, 61.0 + KLEN
+SHEET_A, ASK_A = 53.6 + KLEN, 58.6 + KLEN
+OUTRO_A = ASK_A + QLEN_A
+END_A = OUTRO_A + 2.4
 SHEET_GAP, SHEET_OUT, OUTRO_OUT = 0.12, 4.4, 2.3
 
 def decode(path, a, b):
@@ -68,7 +83,7 @@ def decode(path, a, b):
                        capture_output=True, check=True).stdout
     return np.frombuffer(x, dtype=np.float32).copy()
 
-def trim_pauses(x, words, a):
+def trim_pauses(x, words, a, keep_s=0.18):
     """shorten silent runs > 0.20 s between words to 0.18 s; returns trimmed signal and map raw(rel) → trimmed(rel)"""
     hop = int(0.01 * SR)
     rms = np.sqrt(np.convolve(x ** 2, np.ones(hop) / hop, mode='same') + 1e-12)
@@ -81,8 +96,8 @@ def trim_pauses(x, words, a):
             j = i
             while j < w1 and sil[j]: j += 1
             L = (j - i) / SR
-            if L > 0.20:
-                keep = int(0.18 * SR); c0 = i + keep // 2; c1 = j - (keep - keep // 2)
+            if L > keep_s + 0.02:
+                keep = int(keep_s * SR); c0 = i + keep // 2; c1 = j - (keep - keep // 2)
                 cuts.append((c0, c1))
             i = j
         else: i += 1
@@ -103,14 +118,17 @@ tcur = 0.0
 for sid, raw, a, b, ast, gap, text, adur in SEG:
     words = [w for w in W[raw] if w[1] >= a - 1e-6 and w[1] < b]
     x = decode(os.path.join(VD, raw + '.mp3'), a, b)
-    y, f, removed = trim_pauses(x, words, a)
+    y, f, removed = trim_pauses(x, words, a, 0.34 if (LANG == 'en2' and sid == 'v1') else 0.18)   # V2 hook: keep the beats
     n = int(0.015 * SR); y[:n] *= np.linspace(0, 1, n); m = int(0.04 * SR); y[-m:] *= np.linspace(1, 0, m)
     tmp = os.path.join(VD, f'_t_{sid}.f32')
     y.astype(np.float32).tofile(tmp)
-    dst = os.path.join(VD, f'o_{sid}.wav')
+    dst = os.path.join(OD, f'o_{sid}.wav')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', tmp, '-af', f'atempo={T_OUT}', '-ar', str(SR), dst], check=True)
     os.remove(tmp)
     dur = len(y) / SR / T_OUT
+    if sid == 'q':                            # the question follows the saveable guide card
+        sheet_o = tcur + SHEET_GAP; tcur = sheet_o + SHEET_OUT
+        warp.append((SHEET_A, sheet_o)); warp.append((ASK_A, tcur))
     ost = tcur + max(0.06, gap * GAP_K)
     sa = adur / (b - a)                       # raw seconds → animation seconds (fits the authored animation window)
     aw = [[w[0], round(ast + (w[1] - a) * sa, 3), round(ast + (w[2] - a) * sa, 3)] for w in words]
@@ -122,10 +140,15 @@ for sid, raw, a, b, ast, gap, text, adur in SEG:
     warp.append((ast + adur, ost + dur))
     print(f'{sid:4s} anim {ast:6.2f}  out {ost:6.2f}–{ost + dur:6.2f}  (−{removed:.2f} s pauses)')
     tcur = ost + dur
-sheet_o = tcur + SHEET_GAP
-outro_o = sheet_o + SHEET_OUT
-end_o = outro_o + OUTRO_OUT
-warp += [(SHEET_A, sheet_o), (OUTRO_A, outro_o), (END_A, end_o)]
+if QLEN_A:
+    outro_o = tcur + 0.35
+    end_o = outro_o + OUTRO_OUT
+    warp += [(OUTRO_A, outro_o), (END_A, end_o)]
+else:
+    sheet_o = tcur + SHEET_GAP
+    outro_o = sheet_o + SHEET_OUT
+    end_o = outro_o + OUTRO_OUT
+    warp += [(SHEET_A, sheet_o), (OUTRO_A, outro_o), (END_A, end_o)]
 warp.sort()
 mono = [warp[0]]
 for p in warp[1:]:
@@ -136,6 +159,8 @@ js = ('// generated by tools/make_voice.py — narration «Принц Нури»
       '// OUTPUT time (pauses ≤ 0.18 s, tempo ×1.12); WARP: [animation, output] anchors on every word (monotone, piecewise linear).\n'
       f'export const DURATION_OUT = {round(end_o, 3)};\n'
       f'export const ANIM_END = {END_A};\n'
+      f'export const OUTRO_ANIM = {OUTRO_A};\n'
+      f'export const ASK = {json.dumps([ASK_A, OUTRO_A] if QLEN_A else None)};\n'
       f'export const KIM = [{KB0}, {KB0 + KLEN}];\n'
       'export const VOICE = ' + json.dumps(voice, ensure_ascii=False) + ';\n'
       'export const VOICE_OUT = ' + json.dumps(vout, ensure_ascii=False) + ';\n'

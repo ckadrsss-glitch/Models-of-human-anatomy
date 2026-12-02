@@ -1,0 +1,199 @@
+{
+ "vertices": 39586,
+ "triangles": 79166,
+ "units": "mm",
+ "up": "+Y",
+ "front": "+Z",
+ "recentre": [
+  0.0,
+  1600.8753662109375,
+  -1.5517616271972656
+ ],
+ "source": "Z-Anatomy (CC BY-SA 4.0), derived from BodyParts3D (c) DBCLS (CC BY-SA 2.1 JP)",
+ "objects": [
+  [
+   "Tongue",
+   1,
+   0,
+   343
+  ],
+  [
+   "Soft palate",
+   2,
+   343,
+   1884
+  ],
+  [
+   "Uvula of palate",
+   2,
+   2227,
+   753
+  ],
+  [
+   "Nasopharynx",
+   3,
+   2980,
+   978
+  ],
+  [
+   "Oropharynx",
+   3,
+   3958,
+   1274
+  ],
+  [
+   "Laryngopharynx",
+   3,
+   5232,
+   1238
+  ],
+  [
+   "Superior pharyngeal constrictor.l",
+   4,
+   6470,
+   2669
+  ],
+  [
+   "Superior pharyngeal constrictor.r",
+   4,
+   9139,
+   2669
+  ],
+  [
+   "Middle pharyngeal constrictor.l",
+   4,
+   11808,
+   1476
+  ],
+  [
+   "Middle pharyngeal constrictor.r",
+   4,
+   13284,
+   1476
+  ],
+  [
+   "Inferior pharyngeal constrictor.l",
+   4,
+   14760,
+   1850
+  ],
+  [
+   "Inferior pharyngeal constrictor.r",
+   4,
+   16610,
+   1850
+  ],
+  [
+   "Epiglottis",
+   5,
+   18460,
+   1650
+  ],
+  [
+   "Hyoid bone",
+   6,
+   20110,
+   664
+  ],
+  [
+   "Major alar cartilage.l",
+   7,
+   20774,
+   174
+  ],
+  [
+   "Major alar cartilage.r",
+   7,
+   20948,
+   174
+  ],
+  [
+   "Nasal septal cartilage",
+   7,
+   21122,
+   182
+  ],
+  [
+   "Lateral process of nasal septal cartilage.l",
+   7,
+   21304,
+   174
+  ],
+  [
+   "Lateral process of nasal septal cartilage.r",
+   7,
+   21478,
+   174
+  ],
+  [
+   "Orbicularis oris muscle.l",
+   8,
+   21652,
+   940
+  ],
+  [
+   "Orbicularis oris muscle.r",
+   8,
+   22592,
+   940
+  ],
+  [
+   "Gingiva",
+   9,
+   23532,
+   12304
+  ],
+  [
+   "Genioglossus muscle.l",
+   10,
+   35836,
+   1875
+  ],
+  [
+   "Genioglossus muscle.r",
+   10,
+   37711,
+   1875
+  ]
+ ],
+ "chunks": [
+  {
+   "name": "position",
+   "offset": 0,
+   "bytes": 475032,
+   "dtype": "float32",
+   "shape": [
+    39586,
+    3
+   ]
+  },
+  {
+   "name": "normal",
+   "offset": 475032,
+   "bytes": 118758,
+   "dtype": "int8",
+   "shape": [
+    39586,
+    3
+   ]
+  },
+  {
+   "name": "part",
+   "offset": 593792,
+   "bytes": 39586,
+   "dtype": "uint8",
+   "shape": [
+    39586
+   ]
+  },
+  {
+   "name": "index",
+   "offset": 633380,
+   "bytes": 949992,
+   "dtype": "uint32",
+   "shape": [
+    237498
+   ]
+  }
+ ]
+}

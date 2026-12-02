@@ -1,0 +1,420 @@
+{
+ "checks": 69,
+ "failed": 0,
+ "items": [
+  {
+   "name": "REF PP–FH (palatal plane ∥ FH)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "REF FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "APDI_II PP–FH (palatal plane ∥ FH)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "APDI_II FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "APDI_III PP–FH (palatal plane ∥ FH)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "APDI_III FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO PP–FH (palatal plane ∥ FH)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI PP–FH (palatal plane ∥ FH)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "PA PP–FH (palatal plane ∥ FH)",
+   "value": 0.001,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "PA FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "PB PP–FH (palatal plane ∥ FH)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "PB FH horizontal (Po–Or)",
+   "value": 0,
+   "target": 0,
+   "pass": true
+  },
+  {
+   "name": "REF ODI",
+   "value": 74.5,
+   "target": 74.5,
+   "pass": true
+  },
+  {
+   "name": "REF APDI",
+   "value": 81.4,
+   "target": 81.4,
+   "pass": true
+  },
+  {
+   "name": "REF CF",
+   "value": 155.9,
+   "target": 155.9,
+   "pass": true
+  },
+  {
+   "name": "REF facial angle",
+   "value": 87.8,
+   "target": 87.8,
+   "pass": true
+  },
+  {
+   "name": "APDI_II APDI",
+   "value": 75,
+   "target": 75,
+   "pass": true
+  },
+  {
+   "name": "APDI_III APDI",
+   "value": 88,
+   "target": 88,
+   "pass": true
+  },
+  {
+   "name": "APDI_II MP = REF MP",
+   "value": 24.1,
+   "target": 24.099958594017828,
+   "pass": true
+  },
+  {
+   "name": "APDI_III MP = REF MP",
+   "value": 24.1,
+   "target": 24.099958594017828,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO ODI",
+   "value": 66,
+   "target": 66,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI ODI",
+   "value": 83,
+   "target": 83,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO APDI",
+   "value": 81.4,
+   "target": 81.4,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI APDI",
+   "value": 81.4,
+   "target": 81.4,
+   "pass": true
+  },
+  {
+   "name": "PA ODI",
+   "value": 85,
+   "target": 85,
+   "pass": true
+  },
+  {
+   "name": "PA APDI",
+   "value": 69.998,
+   "target": 70,
+   "pass": true
+  },
+  {
+   "name": "PA CF",
+   "value": 154.997,
+   "target": 155,
+   "pass": true
+  },
+  {
+   "name": "PB ODI",
+   "value": 65,
+   "target": 65,
+   "pass": true
+  },
+  {
+   "name": "PB APDI",
+   "value": 90,
+   "target": 90,
+   "pass": true
+  },
+  {
+   "name": "PB CF",
+   "value": 155,
+   "target": 155,
+   "pass": true
+  },
+  {
+   "name": "REF APDI = FA + ABNP + PP",
+   "value": 81.4,
+   "target": 81.40001733560038,
+   "pass": true
+  },
+  {
+   "name": "REF ODI = ABMP + PP",
+   "value": 74.5,
+   "target": 74.50002407038178,
+   "pass": true
+  },
+  {
+   "name": "REF with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 155.9,
+   "target": 155.90004140598217,
+   "pass": true
+  },
+  {
+   "name": "REF AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "REF occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "APDI_II APDI = FA + ABNP + PP",
+   "value": 75,
+   "target": 75.00002577368944,
+   "pass": true
+  },
+  {
+   "name": "APDI_II ODI = ABMP + PP",
+   "value": 80.9,
+   "target": 80.90004116270306,
+   "pass": true
+  },
+  {
+   "name": "APDI_II with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 155.9,
+   "target": 155.9000669363925,
+   "pass": true
+  },
+  {
+   "name": "APDI_II AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "APDI_II occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "APDI_III APDI = FA + ABNP + PP",
+   "value": 88,
+   "target": 87.99992974179187,
+   "pass": true
+  },
+  {
+   "name": "APDI_III ODI = ABMP + PP",
+   "value": 67.9,
+   "target": 67.90011893326826,
+   "pass": true
+  },
+  {
+   "name": "APDI_III with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 155.9,
+   "target": 155.90004867506013,
+   "pass": true
+  },
+  {
+   "name": "APDI_III AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "APDI_III occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO APDI = FA + ABNP + PP",
+   "value": 81.4,
+   "target": 81.39995426129852,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO ODI = ABMP + PP",
+   "value": 66,
+   "target": 66.00001896714998,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 147.4,
+   "target": 147.39997322844852,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "ODI_LO occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI APDI = FA + ABNP + PP",
+   "value": 81.4,
+   "target": 81.39999026354465,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI ODI = ABMP + PP",
+   "value": 83,
+   "target": 83.00005110092177,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 164.4,
+   "target": 164.40004136446643,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "ODI_HI occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "PA APDI = FA + ABNP + PP",
+   "value": 69.998,
+   "target": 69.9979502007539,
+   "pass": true
+  },
+  {
+   "name": "PA ODI = ABMP + PP",
+   "value": 85,
+   "target": 84.99953421145094,
+   "pass": true
+  },
+  {
+   "name": "PA with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 154.997,
+   "target": 154.99748441220484,
+   "pass": true
+  },
+  {
+   "name": "PA AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "PA occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "PB APDI = FA + ABNP + PP",
+   "value": 90,
+   "target": 90.00005357497376,
+   "pass": true
+  },
+  {
+   "name": "PB ODI = ABMP + PP",
+   "value": 65,
+   "target": 65.00011052788295,
+   "pass": true
+  },
+  {
+   "name": "PB with PP ∥ FH: CF = 180 − FH/MP",
+   "value": 155,
+   "target": 155.00016410285673,
+   "pass": true
+  },
+  {
+   "name": "PB AB-plane sign: − when B behind A",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "PB occlusion kept (overbite > 0)",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "APDI order: II < REF < III",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  },
+  {
+   "name": "ODI order: LO < REF < HI",
+   "value": 1,
+   "target": 1,
+   "pass": true
+  }
+ ]
+}

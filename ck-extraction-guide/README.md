@@ -16,6 +16,7 @@
 |---|---|
 | Итоговое видео | `export/CK_BIOMECHANICS_EXTRACTION_CLINICAL_GUIDE_INSTAGRAM.mp4` (русская озвучка, 69,3 с) |
 | English version | `export/CK_BIOMECHANICS_EXTRACTION_CLINICAL_GUIDE_INSTAGRAM_EN.mp4` (English narration, same voice, 69.6 s) — [docs/SCRIPT_EN.md](docs/SCRIPT_EN.md), player `index.html?lang=en` |
+| English V2 · hook optimization | `export/CK_BIOMECHANICS_EXTRACTION_CLINICAL_GUIDE_INSTAGRAM_EN_V2.mp4` (new triple hook, LOOK BEYOND CROWDING mid-hook, closing question, 74.0 s) — [docs/SCRIPT_EN_V2.md](docs/SCRIPT_EN_V2.md), player `index.html?lang=en2` |
 | Сценарий по таймкодам | [docs/SCRIPT.md](docs/SCRIPT.md) |
 | Научная модель, допущения, проверка | [docs/SCIENCE.md](docs/SCIENCE.md), [docs/QA_REPORT.json](docs/QA_REPORT.json) (186 проверок) |
 | Озвучка | `assets/voice/raw1…raw9.mp3` (дубли ElevenLabs), сегменты `o_*.wav`, тайминги слов `docs/scribe_words.json` → `src/voice.js` |

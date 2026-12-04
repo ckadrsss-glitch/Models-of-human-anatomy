@@ -19,21 +19,17 @@
 | 52–57 | Последовательно: скелетный II класс → проклинация/протрузия L1 → компенсация | P1_11 | Выраженное скелетное несоответствие сопровождается зубоальвеолярной компенсацией. | A marked skeletal discrepancy, masked by dentoalveolar compensation. |
 | 57–62 | 22°/4 · 25°/4 → SAME TARGETS FOR EVERY PATIENT? → PART 2 → логотип | P1_12 | Но должны ли мы стремиться к одинаковому положению резцов у каждого пациента? | So should every patient get the same incisor targets? |
 
-## PART 2 — STEINER TREATMENT PLANNING
+## PART 2 — STEINER TREATMENT PLANNING (без Chevron Diagram — по решению автора)
 
-| Время | Сцена | Кадр | RU (бриф) | EN (черновик) |
+Новая озвучка RU — **на утверждение** (строки брифа сохранены, кроме строк о подбородке и Chevron; добавлены 2 строки о демонстрации на модели и о пациентке):
+
+| Время | Сцена | Кадр | RU | EN (черновик) |
 |---|---|---|---|---|
-| 0–4 | Три пациента (ANB 0/2/6) с одинаковыми 22°/4 · 25°/4 → crossbite / fits / щель · STOP USING THE SAME TARGETS · STEINER'S ACCEPTABLE COMPROMISE | P2_01 | Почему двадцать два и двадцать пять градусов подходят не каждому пациенту? | Why don't twenty-two and twenty-five degrees fit every patient? |
-| 4–9 | Индивидуализация по скелету | (переход) | Steiner предложил индивидуализировать положение резцов в зависимости от скелетного соотношения. | Steiner adjusted incisor targets to the skeletal relationship. |
-| 9–18 | Таблица Acceptable Compromise (короткими срезами, без долгой статики) + синхронно резцы на модели: ANB 0 → 2 → 6 | P2_02, P2_03 | Посмотрите на таблицу Acceptable Compromise. При изменении ANB меняется и расчётное положение верхних и нижних резцов. | Here's his Acceptable Compromise table. As ANB changes, so do the upper and lower incisor targets. |
-| 18–21 | Выраженность подбородка, Pog–NB | (переход) | Но необходимо учитывать ещё и выраженность подбородка. | But the chin matters too. |
-| 21–33 | Chevron: Problem → ANB → Pog → Resolved (раскладка — по слайду лекции) | P2_04 | Для этого используется Chevron Diagram. Сначала записываем исходные параметры. Затем определяем предполагаемый конечный ANB, учитываем положение Pogonion и формируем индивидуальные ориентиры. | That's what the chevron diagram is for. Record the starting values, estimate the final ANB, factor in pogonion — and arrive at individual targets. |
-| 33–49 | Случай 2 (18 лет): бимаксиллярная протрузия, межрезцовый 97°, Pog–NB −1 → Problem Diagram → ANB/Pog/Resolved (значения после вашего утверждения; «предполагаемый ориентир, не результат») | P2_05 | Посмотрите на эту пациентку. Выраженная протрузия обеих групп резцов и уменьшенный межрезцовый угол. | Take this patient: both incisor groups protrusive, the interincisal angle reduced. |
-| 49–57 | Сагиттальный срез альвеолы: корни, вестибулярная/нёбная/язычная кортикальные пластинки, границы перемещения | (срез — в разработке, см. ниже) | Но даже рассчитав необходимое положение зубов, мы должны понимать, позволяет ли анатомия выполнить такое перемещение. | But even with the target calculated, ask whether the anatomy allows that movement. |
-| 57–62 | INDIVIDUAL TARGETS · BIOLOGICAL LIMITS · DIAGNOSIS BEFORE MECHANICS → логотип → петля к первому кадру | P2_07 | Нормы — это ориентир. Положение зубов должно быть индивидуальным. | Norms are a guide. Incisor position should be individual. |
-
-### Сцена «Biological limits» (Part 2, 49–57 с)
-План: сечение черепа Z-Anatomy в срединной сагиттальной плоскости (как разрез дыхательных путей в McNamara) → контуры альвеолярного отростка, кортикальных пластинок и корней резцов; расчётная цель (из Resolved) накладывается на ширину симфиза/альвеолы. Без вывода о показаниях к удалению или операции. Кадр сделаю после утверждения расчёта.
-
-### Хронометраж
-Тексты брифа в темпе «Принца Нури» (по опыту Kim V2: ~13 символов/с) дают около 50–55 с речи на часть → 55–65 с с паузами и логотипом укладываются без ускорения.
+| 0–4 | Три пациента (ANB 0/2/6) с одинаковыми 22°/4 · 25°/4 → обратное перекрытие / контакт / щель · STOP USING THE SAME TARGETS · STEINER'S ACCEPTABLE COMPROMISE | P2_01 | Почему двадцать два и двадцать пять градусов подходят не каждому пациенту? | Why don't twenty-two and twenty-five degrees fit every patient? |
+| 4–9 | Индивидуализация по скелету | (переход) | Steiner предложил индивидуализировать положение резцов в зависимости от скелетного соотношения. | Steiner tied incisor targets to the skeletal relationship. |
+| 9–20 | Таблица Acceptable Compromise (раздатка лекции, короткими срезами) — ANB 2° IDEAL, затем 0° и 6° | P2_02 | Посмотрите на таблицу Acceptable Compromise. При изменении ANB меняется и расчётное положение верхних и нижних резцов. | Here's his Acceptable Compromise table. As ANB changes, so do the upper and lower incisor targets. |
+| 20–30 | На модели: ANB 0° и 6° — стандарт (красный пунктир) → ориентир таблицы; резцы возвращаются в контакт | P2_03 | *(новая)* При ANB ноль градусов стандартные значения дают обратное перекрытие, а при шести — увеличенную сагиттальную щель. Ориентиры из таблицы восстанавливают контакт резцов. | *(new)* At an ANB of zero, the standard targets put the incisors in crossbite; at six, they open a large overjet. The table's values bring the incisors back into contact. |
+| 30–40 | Пациентка 18 лет: бимаксиллярная протрузия, межрезцовый 97°, Pog–NB −1 | P2_05 | Посмотрите на эту пациентку. Выраженная протрузия обеих групп резцов и уменьшенный межрезцовый угол. | Take this patient: both incisor groups protrusive, the interincisal angle reduced. |
+| 40–47 | Сейчас (красный) vs ориентир таблицы для ANB 4.5° (бирюзовый контур): U1 19.5°/1.5 мм · L1 27.5°/4.6 мм; «ориентир, не результат лечения» | P2_04 | *(новая)* Для её ANB таблица задаёт ориентиры резцов значительно ближе к линиям NA и NB. | *(new)* For her ANB, the table places the incisors much closer to the NA and NB lines. |
+| 47–55 | Сагиттальный срез альвеолы: корни, вестибулярная/нёбная/язычная кортикальные пластинки, границы перемещения (~11–12 мм ретракции до ориентира) | (срез — после утверждения) | Но даже рассчитав необходимое положение зубов, мы должны понимать, позволяет ли анатомия выполнить такое перемещение. | But even with a target in hand, ask whether the anatomy allows that movement. |
+| 55–60 | INDIVIDUAL TARGETS · BIOLOGICAL LIMITS · DIAGNOSIS BEFORE MECHANICS → логотип → петля к первому кадру | P2_07 | Нормы — это ориентир. Положение зубов должно быть индивидуальным. | Norms are a guide. Incisor position should be individual. |

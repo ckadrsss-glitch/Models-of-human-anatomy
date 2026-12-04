@@ -8,7 +8,7 @@ import { Film } from './film.js';
 import { STATES as ST } from './states.js';
 import { backgroundCanvas, drawTopLabel, drawLogo, BRAND } from './brand.js';
 import { lineX } from './morph.js';
-import { CHART, chevrons } from './chevron.js';
+const CHART = [[-1, 25, 7, 22, 3.25], [0, 24, 6, 23, 3.5], [1, 23, 5, 24, 3.75], [2, 22, 4, 25, 4], [3, 21, 3, 26, 4.25], [4, 20, 2, 27, 4.5], [5, 19, 1, 28, 4.75], [6, 18, 0, 29, 5], [7, 17, -1, 30, 5.25], [8, 16, -2, 31, 5.5]];   // lecture handout (slide 13)
 
 const W = BRAND.width, H = BRAND.height;
 const C = { line: '#33e3c6', ang: '#ffc24a', dev: '#ff6e6e', soft: '#f6c7ab', white: '#ffffff', dim: '#c9d4e6', ref: '#9fb3cf' };
@@ -278,18 +278,17 @@ export const KEYS = {
       this.vals(x, [[`модель: U1–NA ${nice(c.U1NAdeg)}°/${nice(c.U1NAmm)} mm · L1–NB ${nice(c.L1NBdeg)}°/${nice(c.L1NBmm)} mm`, C.ang, 36], ['красный пунктир — стандарт 22°/4 и 25°/4 при том же скелете', C.dim, 30, 600]]);
     }, { alpha: 0.75 });
   },
-  P2_04() {   // chevron sequence for patient 2 — algorithm of slide 12; estimates ANB 4.5° / Pog −1 mm are a PROPOSAL (approval pending)
-    const r = chevrons({ anb: 4.5, u1mm: 12.5, u1deg: 35, l1mm: 15.5, l1deg: 43.5, pog: -1 }, { anbEnd: 4.5, pogEnd: -1 });
-    const f = (v) => (Math.round(v * 10) / 10).toString().replace('-', '−');
-    return this.renderComp(CAM.full, [{ P: ST.REF }], function (x) {
-      this.title(x, 'CHEVRON DIAGRAM', 'алгоритм слайда лекции · оценки — на утверждение', { size: 64 });
-      this.chevron(x, 300, 690, { anb: '4.5°', u1mm: '12.5', u1deg: '35°', l1mm: '15.5', l1deg: '43.5°', pog: '−1' }, { title: 'PROBLEM', s: 0.82 });
-      this.chevron(x, 790, 690, { anb: `${f(r.anb.anb)}°`, u1mm: `B ${f(r.anb.u1mm)}`, l1mm: `C ${f(r.anb.l1mm)}` }, { title: 'ANB', s: 0.82, hl: ['anb'] });
-      this.chevron(x, 300, 1170, { pog: `E ${f(r.pog.pog)}`, u1mm: `F ${f(r.pog.u1mm)}`, l1mm: `E ${f(r.pog.l1mm)}` }, { title: 'Pog', s: 0.82, hl: ['pog'] });
-      this.chevron(x, 790, 1170, { anb: `${f(r.resolved.anb)}°`, u1mm: `G ${f(r.resolved.u1mm)}`, u1deg: `I ${f(r.resolved.u1deg)}°`, l1mm: `H ${f(r.resolved.l1mm)}`, l1deg: `J ${f(r.resolved.l1deg)}°`, pog: `${f(r.resolved.pog)}` }, { title: 'RESOLVED', s: 0.82, hl: ['u1mm', 'l1mm'] });
-      this.text(x, 'F = E − (C − B)  ·  U1 = (B + F) / 2  ·  L1 = (C + E) / 2', 540, 1490, { size: 32, weight: 700, color: C.ang });
-      this.text(x, 'расчётный ориентир, не результат лечения', 540, 1540, { size: 30, weight: 600, color: C.dim });
-    }, { alpha: 0.1 });
+  P2_04() {   // patient 2: present incisors vs the Acceptable Compromise orientation for ANB 4.5° (ghost); not a treatment result
+    return this.renderComp(CAM.teeth, [{ P: ST.CASE2 }], function (x, [[d, c]]) {
+      this.na(x, d, c); this.nb(x, d, c);
+      this.incisorGhost(x, d, ST.CASE2_AC, 'U', 0.85, C.line); this.incisorGhost(x, d, ST.CASE2_AC, 'L', 0.85, C.line);
+      this.axis(x, d, c.apexU, c.tipU, C.dev); this.axis(x, d, c.apexL, c.tipL, C.dev);
+      this.perp(x, d, c.U1f, c.N, c.A, `${nice(c.U1NAmm)} mm`, { dx: 60, dy: -40, col: C.dev });
+      this.perp(x, d, c.L1fNB, c.N, c.B, `${nice(c.L1NBmm)} mm`, { dx: 60, dy: 50, col: C.dev });
+      this.title(x, 'ANB 4.5°', 'ориентир по таблице — бирюзовый контур', { size: 80 });
+      this.vals(x, [[`сейчас: U1–NA ${nice(c.U1NAdeg)}°/${nice(c.U1NAmm)} mm · L1–NB ${nice(c.L1NBdeg)}°/${nice(c.L1NBmm)} mm`, C.dev, 34],
+        ['таблица (ANB 4.5°): U1 19.5° / 1.5 mm · L1 27.5° / 4.6 mm', C.line, 34], ['ориентир, не результат лечения', C.dim, 30, 600]]);
+    }, { alpha: 0.75 });
   },
   P2_05() {   // clinical case 2 → problem diagram
     return this.renderComp(CAM.full, [{ P: ST.CASE2 }], function (x, [[d, c]]) {

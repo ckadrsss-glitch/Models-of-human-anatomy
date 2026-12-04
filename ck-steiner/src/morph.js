@@ -25,6 +25,8 @@
 //    nas   mm   sagittal position of the fronto-nasal region (nasion, glabella, nasal bones), + forward
 //    u1t   mm   bodily (parallel) translation of the upper incisors along FH, + forward (inclination unchanged)
 //    l1t   mm   bodily translation of the lower incisors along FH (mandibular frame), + forward
+//    sel   mm   vertical position of the sella turcica region (+ up; inner cranial base, not visible on the rendered skull) — SN inclination
+//    gon   mm   vertical position of the mandibular angle region (+ up; ramus/gonial-angle morphology) — occlusal-to-mandibular-plane angle
 //    pog   mm   prominence of the bony chin (symphysis below point B) along FH, + forward (B practically unchanged)
 //    pal   mm   vertical position of the posterior hard palate around PNS (+ up), local smooth warp behind the
 //               molars (calibration only: the specimen's palatal plane is tipped 5.9° upward anteriorly to the
@@ -50,7 +52,7 @@ export const FH_DEG = Math.atan2(SRC.Po[1] - SRC.Or[1], SRC.Or[0] - SRC.Po[0]) *
 // film-horizontal direction expressed in source space (sagittal shifts move points parallel to FH)
 export const HOR = [Math.cos(FH_DEG * Math.PI / 180), -Math.sin(FH_DEG * Math.PI / 180)];
 export const SCALE = 1.13074;
-export const ZERO = { rot: 0, chin: 0, max: 0, u1: 0, l1: 0, u1v: 0, l1v: 0, nas: 0, pal: 0, u1t: 0, l1t: 0, pog: 0 };
+export const ZERO = { rot: 0, chin: 0, max: 0, u1: 0, l1: 0, u1v: 0, l1v: 0, nas: 0, pal: 0, u1t: 0, l1t: 0, pog: 0, sel: 0, gon: 0 };
 
 const C0 = SRC.C0;
 const APEX_U = CONTOURS.apexU, APEX_L = CONTOURS.apexL;
@@ -77,6 +79,8 @@ const wMax = (wp) => sstep(50, 64, wp[0]) * sstep(-34, -44, wp[1]);
 const wNas = (wp) => sstep(52, 72, wp[0]) * sstep(-34, -18, wp[1]) * sstep(80, 40, wp[1]);
 const wPal = (wp) => sstep(22, 32, wp[0]) * sstep(54, 46, wp[0]) * sstep(-58, -52, wp[1]) * sstep(-28, -40, wp[1]);
 const wPog = (wp) => sstep(-90.5, -96, wp[1]) * sstep(58, 74, wp[0]);
+const wSel = (wp) => 1 - sstep(6, 22, Math.hypot(wp[0] - 19.0, wp[1] + 3.5));
+const wGon = (wp) => sstep(45, 15, wp[0]) * sstep(-55, -72, wp[1]);
 const wAlv = (wp) => sstep(-55, -63, wp[1]) * sstep(30, 40, wp[0]);
 const wTooth = (p) => sstep(-55, -63, p[1]);   // upper teeth: evaluated per vertex → roots bend with the alveolus, crowns rigid
 
@@ -89,7 +93,7 @@ export function warp2(p, part, P, inc = 0, wp = p) {
   let q = [p[0], p[1]];
   if (part === 1 || part === 3) {
     if (inc === 2) { q = rot(q, APEX_L, P.l1); q[1] += P.l1v; q = [q[0] + HOR[0] * (P.l1t || 0), q[1] + HOR[1] * (P.l1t || 0)]; }
-    if (part === 1) { const w = wChin(wp) * P.chin; q = [q[0] + CHIN_DIR[0] * w, q[1] + CHIN_DIR[1] * w]; const g = wPog(wp) * (P.pog || 0); q = [q[0] + HOR[0] * g, q[1] + HOR[1] * g]; }
+    if (part === 1) { const w = wChin(wp) * P.chin; q = [q[0] + CHIN_DIR[0] * w, q[1] + CHIN_DIR[1] * w]; const g = wPog(wp) * (P.pog || 0); q = [q[0] + HOR[0] * g, q[1] + HOR[1] * g + (P.gon || 0) * wGon(wp)]; }
     q = rot(q, C0, P.rot);
   } else if (part === 2) {
     if (inc === 1) { q = rot(q, APEX_U, -P.u1); q[1] -= P.u1v; q = [q[0] + HOR[0] * (P.u1t || 0), q[1] + HOR[1] * (P.u1t || 0)]; }
@@ -97,7 +101,7 @@ export function warp2(p, part, P, inc = 0, wp = p) {
     q = mixp(q, rot(q, C0, P.rot), wTooth(p));
   } else {
     const sh = P.max * wMax(wp) + P.nas * wNas(wp);
-    q = [q[0] + HOR[0] * sh, q[1] + HOR[1] * sh + (P.pal || 0) * wPal(wp)];
+    q = [q[0] + HOR[0] * sh, q[1] + HOR[1] * sh + (P.pal || 0) * wPal(wp) + (P.sel || 0) * wSel(wp)];
     q = mixp(q, rot(q, C0, P.rot), wAlv(wp));
   }
   return G(q);
@@ -334,7 +338,7 @@ export function airway(c) {
 const f = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 const v2 = (a) => `vec2(${f(a[0])}, ${f(a[1])})`;
 export const WARP_GLSL = /* glsl */`
-uniform float uRot; uniform float uChin; uniform float uMax; uniform float uU1; uniform float uL1; uniform float uU1v; uniform float uL1v; uniform float uNas; uniform float uPal; uniform float uU1t; uniform float uL1t; uniform float uPog;
+uniform float uRot; uniform float uChin; uniform float uMax; uniform float uU1; uniform float uL1; uniform float uU1v; uniform float uL1v; uniform float uNas; uniform float uPal; uniform float uU1t; uniform float uL1t; uniform float uPog; uniform float uSel; uniform float uGon;
 vec2 rotCW(vec2 p, vec2 c, float deg){ float a = radians(deg); float cs = cos(a), sn = sin(a);
   vec2 d = p - c; return vec2(c.x + d.x*cs + d.y*sn, c.y - d.x*sn + d.y*cs); }
 vec2 toFilm(vec2 q){ vec2 r = rotCW(q, ${v2(SRC.N)}, ${f(-FH_DEG)}); return ${f(SCALE)}*(r - ${v2(SRC.N)}); }
@@ -343,7 +347,7 @@ vec3 warpPoint(vec3 P, float part, float inc, vec3 anc, float rig){
   vec2 wp = mix(P, anc, rig).zy;
   if (part > 0.5 && part < 1.5 || part > 2.5) {
     if (inc > 1.5) { q = rotCW(q, ${v2(APEX_L)}, uL1); q.y += uL1v; q += ${v2(HOR)}*uL1t; }
-    if (part < 1.5) { float w = smoothstep(40.0, 70.0, wp.x)*smoothstep(-80.0, -93.0, wp.y)*uChin; q += ${v2(CHIN_DIR)}*w; q += ${v2(HOR)}*(smoothstep(-90.5, -96.0, wp.y)*smoothstep(58.0, 74.0, wp.x)*uPog); }
+    if (part < 1.5) { float w = smoothstep(40.0, 70.0, wp.x)*smoothstep(-80.0, -93.0, wp.y)*uChin; q += ${v2(CHIN_DIR)}*w; q += ${v2(HOR)}*(smoothstep(-90.5, -96.0, wp.y)*smoothstep(58.0, 74.0, wp.x)*uPog); q.y += uGon*smoothstep(45.0, 15.0, wp.x)*smoothstep(-55.0, -72.0, wp.y); }
     q = rotCW(q, ${v2(C0)}, uRot);
   } else if (part > 1.5) {
     if (inc > 0.5 && inc < 1.5) { q = rotCW(q, ${v2(APEX_U)}, -uU1); q.y -= uU1v; q += ${v2(HOR)}*uU1t; }
@@ -351,6 +355,7 @@ vec3 warpPoint(vec3 P, float part, float inc, vec3 anc, float rig){
     q = mix(q, rotCW(q, ${v2(C0)}, uRot), smoothstep(-55.0, -63.0, P.y));
   } else {
     q += ${v2(HOR)}*(uMax*smoothstep(50.0, 64.0, wp.x)*smoothstep(-34.0, -44.0, wp.y) + uNas*smoothstep(52.0, 72.0, wp.x)*smoothstep(-34.0, -18.0, wp.y)*smoothstep(80.0, 40.0, wp.y));
+    q.y += uSel*(1.0 - smoothstep(6.0, 22.0, length(wp - vec2(19.0, -3.5))));
     q.y += uPal*smoothstep(22.0, 32.0, wp.x)*smoothstep(54.0, 46.0, wp.x)*smoothstep(-58.0, -52.0, wp.y)*smoothstep(-28.0, -40.0, wp.y);
     q = mix(q, rotCW(q, ${v2(C0)}, uRot), smoothstep(-55.0, -63.0, wp.y)*smoothstep(30.0, 40.0, wp.x));
   }

@@ -165,7 +165,7 @@ export const KEYS = {
       this.lineAngle(x, d, c.N, c.S, c.Gn, c.Go, `SN–GoGn ${nice(c.SNGoGn)}°`, { radius: 90, lr: 1.6, ldx: -40 });
       this.title(x, 'VERTICAL', 'SN–OP · SN–GoGn');
       this.vals(x, [[`SN–GoGn ${nice(c.SNGoGn)}°  ·  SN–OP ${nice(c.SNOP)}°`, C.ang, 44], ['гипердивергентный паттерн (пунктир — 32°) · не прогноз роста', C.dim, 32, 600],
-        [`модель: эталон SN–OP ${nice(this.cephOf(ST.REF).SNOP)}° при ориентире 14° (анатомия не искажалась)`, C.dim, 28, 500]]);
+        ['Steiner: SN–OP 14° · SN–GoGn 32°', C.dim, 30, 600]]);
     }, { alpha: 0.85 });
   },
   P1_06() {   // dental: U1–NA 22°/4 mm, L1–NB 25°/4 mm, interincisal 131°
@@ -178,7 +178,7 @@ export const KEYS = {
       this.perp(x, d, c.U1f, c.N, c.A, `${nice(c.U1NAmm)} mm`, { dx: 30 });
       this.perp(x, d, c.L1fNB, c.N, c.B, `${nice(c.L1NBmm)} mm`, { dx: 30, dy: 36 });
       this.title(x, 'DENTAL', 'U1–NA · L1–NB');
-      this.vals(x, [[`U1–NA ${nice(c.U1NAdeg)}° / ${nice(c.U1NAmm)} mm   ·   L1–NB ${nice(c.L1NBdeg)}° / ${nice(c.L1NBmm)} mm`, C.ang, 38], [`межрезцовый угол ${nice(c.II)}° (слайд: 130°, расчёт по округлённым: 131°)`, C.dim, 32, 600]]);
+      this.vals(x, [[`U1–NA ${nice(c.U1NAdeg)}° / ${nice(c.U1NAmm)} mm   ·   L1–NB ${nice(c.L1NBdeg)}° / ${nice(c.L1NBmm)} mm`, C.ang, 38], [`межрезцовый угол ${nice(c.II)}°`, C.dim, 34, 600]]);
     }, { alpha: 0.75 });
   },
   P1_07() {   // example A: same 22°, −2 / 4 / 8 mm (bodily)
@@ -232,7 +232,7 @@ export const KEYS = {
       this.title(x, 'CLINICAL CASE', 'КОМПЕНСАЦИЯ II КЛАССА');
       this.vals(x, [[`SNA ${nice(c.SNA)}°  ·  SNB ${nice(c.SNB)}°  ·  ANB ${nice(c.ANB)}°`, C.dev, 40],
         [`U1–NA ${nice(c.U1NAdeg)}°/${nice(c.U1NAmm)} mm  ·  L1–NB ${nice(c.L1NBdeg)}°/${nice(c.L1NBmm)} mm`, C.ang, 38],
-        [`SN–GoGn ${nice(c.SNGoGn)}°  ·  Pog–NB ${nice(c.PogNB)} mm  ·  межрезц. ${nice(c.II)}° (слайд 104°)`, C.dim, 32, 600]], { y: 1340 });
+        [`SN–GoGn ${nice(c.SNGoGn)}°  ·  Pog–NB ${nice(c.PogNB)} mm  ·  межрезц. ${nice(c.II)}°`, C.dim, 32, 600]], { y: 1340 });
     }, { alpha: 0.85 });
   },
   P1_12() {   // final question
@@ -275,7 +275,7 @@ export const KEYS = {
       this.perp(x, d, c.U1f, c.N, c.A, `${nice(c.U1NAmm)} mm`, { dx: 30 });
       this.perp(x, d, c.L1fNB, c.N, c.B, `${nice(c.L1NBmm)} mm`, { dx: 30, dy: 36 });
       this.title(x, 'ANB 6°', 'U1 18° / 0 mm · L1 29° / 5 mm');
-      this.vals(x, [[`модель: U1–NA ${nice(c.U1NAdeg)}°/${nice(c.U1NAmm)} mm · L1–NB ${nice(c.L1NBdeg)}°/${nice(c.L1NBmm)} mm`, C.ang, 36], ['красный пунктир — стандарт 22°/4 и 25°/4 при том же скелете', C.dim, 30, 600]]);
+      this.vals(x, [[`U1–NA ${nice(c.U1NAdeg)}°/${nice(c.U1NAmm)} mm · L1–NB ${nice(c.L1NBdeg)}°/${nice(c.L1NBmm)} mm`, C.ang, 36], ['красный пунктир — стандарт 22°/4 и 25°/4 при том же скелете', C.dim, 30, 600]]);
     }, { alpha: 0.75 });
   },
   P2_04() {   // patient 2: present incisors vs the Acceptable Compromise orientation for ANB 4.5° (ghost); not a treatment result

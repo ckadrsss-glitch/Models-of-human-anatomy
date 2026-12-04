@@ -38,14 +38,16 @@ function solve(ceph, base, keys, targets, { iters = 80, h = 0.02 } = {}) {
 
 const M = await import(MORPH.href);
 const { ceph } = M;
-const BASE = { rot: 1.2567, chin: 5.4215, max: 0, u1: -5.3422, l1: -1.8033, u1v: 0, l1v: 0, nas: 7.9061, pal: 5.1282, u1t: 0, l1t: 0, pog: 0 };
+const BASE = { rot: 1.2567, chin: 5.4215, max: 0, u1: -5.3422, l1: -1.8033, u1v: 0, l1v: 0, nas: 7.9061, pal: 5.1282, u1t: 0, l1t: 0, pog: 0, sel: 0, gon: 0 };
 const fit = (keys, targets, base) => { const s = solve(ceph, base, keys, targets, { iters: 300 }); if (s.err > 1e-5) console.warn('residual', JSON.stringify(targets), s.err.toExponential(2)); return s.P; };
 // REF: Steiner's classical values (SNA 82, SNB 80, ANB 2, SN–GoGn 32, U1–NA 22°/4 mm, L1–NB 25°/4 mm); SN–OP left as measured
-const REF = fit(['max', 'nas', 'rot', 'chin', 'pog', 'u1', 'u1t', 'l1', 'l1t'],
-  [['SNA', 82], ['SNB', 80], ['SNGoGn', 32], ['U1NAdeg', 22], ['U1NAmm', 4], ['L1NBdeg', 25], ['L1NBmm', 4], ['PogNB', 4], ['PPup', 0, 0.3]], BASE);   // ideal tracing (slide 11): Pog–NB 4 = L1–NB 4
+// stage 1 — cranial base and mandibular angle: SN–OP 14°, SN–GoGn 32° (Steiner), then the full reference
+const SK = fit(['sel', 'gon'], [['SNOP', 14], ['SNGoGn', 32]], BASE);
+const REF = fit(['max', 'nas', 'rot', 'chin', 'pog', 'gon', 'u1', 'u1t', 'l1', 'l1t'],
+  [['SNA', 82], ['SNB', 80], ['SNOP', 14], ['SNGoGn', 32], ['U1NAdeg', 22], ['U1NAmm', 4], ['L1NBdeg', 25], ['L1NBmm', 4], ['PogNB', 4], ['PPup', 0, 0.3]], SK);   // ideal tracing (slide 11): Pog–NB 4 = L1–NB 4
 const keepT = (P, extra = []) => [['U1NAdeg', ceph(P).U1NAdeg, 0.2], ['L1NBdeg', ceph(P).L1NBdeg, 0.2], ...extra];
 function caseFit(sk, dn) {
-  const S1 = fit(['max', 'rot', 'chin', 'pog'], Object.entries(sk), REF); const c0 = ceph(REF);
+  const S1 = fit(['max', 'rot', 'chin', 'pog', 'gon'], Object.entries(sk), REF); const c0 = ceph(REF);
   return fit(['u1', 'u1t', 'l1', 'l1t', 'l1v'], [...Object.entries(dn), ['tipDY', 2.0, 0.5]], S1);
 }
 const STATES = {
@@ -65,8 +67,8 @@ const STATES = {
   // Part 2: skeletal ANB 0° / 6° (mandible), incisors at REF values, then at the Acceptable Compromise values
   ANB0: fit(['chin', 'rot'], [['SNB', 82], ['SNGoGn', 32]], REF), ANB6: fit(['chin', 'rot'], [['SNB', 76], ['SNGoGn', 32]], REF),
   // clinical examples (lecture): skeleton first (incisors at REF), then incisors with the skeleton fixed
-  CASE1: caseFit({ SNA: 88, SNB: 78, SNGoGn: 32, PogNB: 0 }, { U1NAdeg: 20, U1NAmm: 4, L1NBdeg: 45, L1NBmm: 12 }),
-  CASE2: caseFit({ SNA: 83.5, SNB: 79, SNGoGn: 35, PogNB: -1 }, { U1NAdeg: 35, U1NAmm: 12.5, L1NBdeg: 43.5, L1NBmm: 15.5 }),
+  CASE1: caseFit({ SNA: 88, SNB: 78, SNOP: 14, SNGoGn: 32, PogNB: 0 }, { U1NAdeg: 20, U1NAmm: 4, L1NBdeg: 45, L1NBmm: 12 }),
+  CASE2: caseFit({ SNA: 83.5, SNB: 79, SNOP: 12.5, SNGoGn: 35, PogNB: -1 }, { U1NAdeg: 35, U1NAmm: 12.5, L1NBdeg: 43.5, L1NBmm: 15.5 }),
 };
 const tgt = (base, u, um, l, lm) => fit(['u1', 'u1t', 'l1', 'l1t', 'l1v'], [['U1NAdeg', u], ['U1NAmm', um], ['L1NBdeg', l], ['L1NBmm', lm], ['tipDY', 1.5, 0.5]], base);
 STATES.ANB0_STD = tgt(STATES.ANB0, 22, 4, 25, 4); STATES.ANB6_STD = tgt(STATES.ANB6, 22, 4, 25, 4);

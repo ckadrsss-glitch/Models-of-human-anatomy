@@ -124,7 +124,7 @@ roughnessFactor = clamp(roughnessFactor + uTex*0.12*(vnoise(vObj*1.7)-0.5), 0.05
 export function createSkull(geometry, opts = {}) {
   const uniforms = {
     uRot: { value: 0 }, uChin: { value: 0 }, uMax: { value: 0 }, uU1: { value: 0 },
-    uL1: { value: 0 }, uU1v: { value: 0 }, uL1v: { value: 0 }, uNas: { value: 0 }, uPal: { value: 0 }, uU1t: { value: 0 }, uL1t: { value: 0 }, uPog: { value: 0 },
+    uL1: { value: 0 }, uU1v: { value: 0 }, uL1v: { value: 0 }, uNas: { value: 0 }, uPal: { value: 0 }, uU1t: { value: 0 }, uL1t: { value: 0 }, uPog: { value: 0 }, uSel: { value: 0 }, uGon: { value: 0 },
   };
   const mats = makeMaterials(uniforms);
   const mesh = new THREE.Mesh(geometry, mats);
@@ -136,7 +136,7 @@ export function createSkull(geometry, opts = {}) {
     set(P) {
       const u = uniforms;
       u.uRot.value = P.rot; u.uChin.value = P.chin; u.uMax.value = P.max; u.uU1.value = P.u1;
-      u.uL1.value = P.l1; u.uU1v.value = P.u1v; u.uL1v.value = P.l1v; u.uNas.value = P.nas; u.uPal.value = P.pal || 0; u.uU1t.value = P.u1t || 0; u.uL1t.value = P.l1t || 0; u.uPog.value = P.pog || 0;
+      u.uL1.value = P.l1; u.uU1v.value = P.u1v; u.uL1v.value = P.l1v; u.uNas.value = P.nas; u.uPal.value = P.pal || 0; u.uU1t.value = P.u1t || 0; u.uL1t.value = P.l1t || 0; u.uPog.value = P.pog || 0; u.uSel.value = P.sel || 0; u.uGon.value = P.gon || 0;
     },
     setVisible(on) { group.visible = on; },
   };

@@ -2,7 +2,7 @@
 # Encode rendered frames + final mix into the two deliverables (1080×1920, 30 fps, H.264 High + AAC):
 #   MASTER    — maximum quality (CRF 12, preset slow, AAC 320 kbit/s)
 #   INSTAGRAM — two-pass, video bitrate recomputed from the real duration so the file stays < 25 MB, AAC 128 kbit/s, yuv420p, faststart
-# usage: bash tools/encode.sh [framesDir=build/frames_v2] [audio=assets/audio/mix.m4a] [name=CK_BIOMECHANICS_KIM_ANALYSIS]
+# usage: bash tools/encode.sh <framesDir> <audio> <name>   e.g. build/frames_p1 assets/audio/mix_p1.m4a CK_BIOMECHANICS_STEINER_PART1_RU
 set -euo pipefail
 cd "$(dirname "$0")/.."
 FR=${1:-build/frames}; AU=${2:-assets/audio/mix.m4a}; NAME=${3:-CK_BIOMECHANICS_KIM_ANALYSIS}; OUT=export; mkdir -p "$OUT" build

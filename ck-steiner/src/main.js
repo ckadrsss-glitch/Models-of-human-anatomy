@@ -2,6 +2,8 @@
 // with sound), frame-accurate MP4 export (WebCodecs H.264 + AAC + mp4-muxer), headless render API.
 import { Film } from './film.js';
 import './keys.js';
+import { install } from './run.js';
+import { PART } from './part.js';
 import { SCENES, FPS } from './timeline.js';
 import { LANG, DURATION_OUT as DURATION, unwarp } from './lang.js';
 
@@ -10,8 +12,9 @@ const RENDER = q.has('render');
 const film = new Film();
 film.subtitles = q.has('subs');
 const $ = (id) => document.getElementById(id);
-const NAME = 'CK_BIOMECHANICS_KIM_ANALYSIS_V2_RETENTION' + (LANG === 'en' ? '_EN' : '');
+const NAME = `CK_BIOMECHANICS_STEINER_PART${PART}_` + (LANG === 'en' ? 'EN' : 'RU');
 
+install(film);
 $('stage').appendChild(film.out);
 if (RENDER) document.body.classList.add('render');
 
@@ -22,7 +25,7 @@ $('loading')?.remove();
 
 if (!RENDER) {
   let playing = false, t = +(q.get('t') || 0), last = 0, recording = null;
-  const audio = $('audio');
+  const audio = $('audio'); audio.src = `assets/audio/mix_p${PART}.m4a`;
   if (LANG === 'en') { audio.src = 'assets/audio/mix_en.m4a'; document.documentElement.lang = 'en'; }
   const scrub = $('scrub'), time = $('time');
   // subtitle durations from the actual clips

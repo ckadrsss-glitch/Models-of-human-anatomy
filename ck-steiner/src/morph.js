@@ -154,9 +154,9 @@ function softProfile(c, P) {
   const prn = nose([119.0, -44.5]); prn[0] += P.max * SCALE * 0.5;
   const cm = nose([113.0, -50.5]); cm[0] += P.max * SCALE * 0.6;   // columella
   const sn = [c.A[0] + 15.5, c.ANS[1] - 3.5];     // subnasale
-  const ls = [0.6 * (c.U1f[0] + 13.0) + 0.4 * (c.A[0] + 18.0), c.U1f[1] + 3.0];   // labrale superius: follows ~60 % of incisor change
+  const ls = [0.6 * (c.U1f[0] + 13.0) + 0.4 * (c.A[0] + 18.0) + 2.0, c.U1f[1] + 3.0];   // Steiner: +2 mm so that the reference lips touch the S-line   // labrale superius: follows ~60 % of incisor change
   const sto = [c.tipU[0] + 4.5, c.tipU[1] + 2.4]; // stomion: upper incisal edge 2–3 mm below the lip at rest
-  const li = [c.L1f[0] + 13.5, c.L1f[1] - 3.5];   // labrale inferius
+  const li = [c.L1f[0] + 15.9, c.L1f[1] - 3.5];   // labrale inferius
   const bs = [c.B[0] + 11.5, c.B[1] - 1.0];       // soft-tissue B (labiomental fold)
   const pgs = [c.Pog[0] + 11.0, c.Pog[1] - 1.0];  // soft-tissue pogonion
   const mes = [c.Me[0] + 3.0, c.Me[1] - 7.5];     // soft-tissue menton

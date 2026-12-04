@@ -11,19 +11,8 @@ import { lineX } from './morph.js';
 const CHART = [[-1, 25, 7, 22, 3.25], [0, 24, 6, 23, 3.5], [1, 23, 5, 24, 3.75], [2, 22, 4, 25, 4], [3, 21, 3, 26, 4.25], [4, 20, 2, 27, 4.5], [5, 19, 1, 28, 4.75], [6, 18, 0, 29, 5], [7, 17, -1, 30, 5.25], [8, 16, -2, 31, 5.5]];   // lecture handout (slide 13)
 
 const W = BRAND.width, H = BRAND.height;
-const C = { line: '#33e3c6', ang: '#ffc24a', dev: '#ff6e6e', soft: '#f6c7ab', white: '#ffffff', dim: '#c9d4e6', ref: '#9fb3cf' };
-const r1 = (v) => (Math.round(v * 10) / 10).toFixed(1).replace('-', '−');
-const ri = (v) => String(Math.round(v)).replace('-', '−');
-const nice = (v) => (Math.abs(v - Math.round(v)) < 0.05 ? ri(v) : r1(v));
-const CAM = {
-  full: { k: 4.3, cz: -32, cy: -60 },
-  skel: { k: 5.1, cz: -30, cy: -52 },
-  vert: { k: 5.0, cz: -32, cy: -70 },
-  teeth: { k: 12.5, cz: 8, cy: -88 },
-  soft: { k: 7.0, cz: 8, cy: -88 },
-  pair: { k: 3.5, cz: -19.7, cy: -40, dyA: 148.7, dyB: -35.6, clipA: [240, 885], clipB: [885, 1530] },
-  tri: { k: 2.9, cz: -16, cy: -60, dy: [176.5, 0, -176.5], clip: [[240, 750], [750, 1260], [1260, 1770]] },
-};
+import { C, CAM, r1, ri, nice } from './style.js';
+export { C, CAM, r1, ri, nice };
 const foot = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], l = d[0] * d[0] + d[1] * d[1], t = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / l; return [a[0] + d[0] * t, a[1] + d[1] * t]; };
 
 Object.assign(Film.prototype, {
@@ -68,7 +57,7 @@ Object.assign(Film.prototype, {
     const A = flipA ? [2 * X[0] - p2[0], 2 * X[1] - p2[1]] : p2, B = flipB ? [2 * X[0] - q2[0], 2 * X[1] - q2[1]] : q2;
     this.angle(x, d, X, A, B, str, { color: col, radius, lr, size, ldx, ldy });
   },
-  vals(x, rows, { y = 1400, w = 1000 } = {}) { return this.panel(x, 540, y, rows.map(([t, c, s = 40, wgt = 800]) => ({ t, c, s, w: wgt, lh: s + 16 })), { w }); },
+  vals(x, rows, { y = 1400, w = 1000, alpha = 1 } = {}) { return this.panel(x, 540, y, rows.map(([t, c, s = 40, wgt = 800]) => ({ t, c, s, w: wgt, lh: s + 16 })), { w, alpha }); },
   incisorGhost(x, d, P, which, a = 0.6, col = C.white) {
     const c = this.cephOf(P), Pp = (q) => this.proj(d, q);
     this.polyline(x, (which === 'U' ? c.incU : c.incL).map(Pp), { color: col, width: 2.6, alpha: a, dash: [8, 7], close: true });

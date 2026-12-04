@@ -8,6 +8,7 @@ import { Film } from './film.js';
 import { STATES as ST } from './states.js';
 import { backgroundCanvas, drawTopLabel, drawLogo, BRAND } from './brand.js';
 import { lineX } from './morph.js';
+import { CHART, chevrons } from './chevron.js';
 
 const W = BRAND.width, H = BRAND.height;
 const C = { line: '#33e3c6', ang: '#ffc24a', dev: '#ff6e6e', soft: '#f6c7ab', white: '#ffffff', dim: '#c9d4e6', ref: '#9fb3cf' };
@@ -81,17 +82,31 @@ Object.assign(Film.prototype, {
     const L = this.bisect(this.proj(d, c.N), this.proj(d, c.S), this.proj(d, c.B), 240);
     this.text(x, `SNB ${nice(c.SNB)}°`, L[0] - 120, L[1] + 70, { size: 40, weight: 800, color: C.ang });
   },
-  /** Steiner chevron (layout pending the lecture photograph): ANB at the apex, U1–NA on the left arm, L1–NB on the right, Pog–NB right of L1 */
-  chevron(x, cx, cy, v, { title = '', col = C.white, s = 1, hl = null } = {}) {
+  /** Steiner chevron as on the lecture slide «Chevron's Diagram»: «<» — ANB at the top end, Pog–NB at the bottom end;
+   *  upper arm: U1–NA mm outside (left), U1–NA angle inside (right); lower arm: L1–NB mm outside, L1–NB angle inside */
+  chevron(x, cx, cy, v, { title = '', col = C.white, s = 1, hl = [] } = {}) {
     const P = (dx, dy) => [cx + dx * s, cy + dy * s];
     x.save(); x.strokeStyle = col; x.lineWidth = 5 * s; x.lineCap = 'round'; x.lineJoin = 'round';
-    x.beginPath(); x.moveTo(...P(-150, 80)); x.lineTo(...P(0, -40)); x.lineTo(...P(150, 80)); x.stroke(); x.restore();
-    const t = (str, dx, dy, c = C.white, sz = 40) => str !== '' && str != null && this.text(x, String(str), ...P(dx, dy), { size: sz * s, weight: 800, color: c });
-    t(v.anb, 0, -88, hl === 'anb' ? C.ang : C.white, 46);
-    t(v.u1mm, -120, 18, C.white); t(v.u1deg, -130, 130, C.dim, 34);
-    t(v.l1mm, 120, 18, hl === 'l1' ? C.ang : C.white); t(v.l1deg, 130, 130, C.dim, 34);
-    t(v.pog, 230, 18, hl === 'pog' ? C.ang : C.line);
-    if (title) this.text(x, title, cx, cy + 200 * s, { size: 34 * s, weight: 700, color: col });
+    x.beginPath(); x.moveTo(...P(50, -150)); x.lineTo(...P(-100, 0)); x.lineTo(...P(50, 150)); x.stroke(); x.restore();
+    const t = (key, dx, dy, c, sz = 42, al = 'center') => { const str = v[key]; if (str === '' || str == null) return;
+      this.text(x, String(str), ...P(dx, dy), { size: sz * s, weight: 800, color: hl.includes(key) ? C.ang : c, align: al }); };
+    t('anb', 60, -190, C.line, 46); t('pog', 60, 192, C.line, 46);
+    t('u1mm', -60, -96, C.white, 42, 'right'); t('u1deg', 6, -40, C.dim, 34, 'left');
+    t('l1mm', -60, 108, C.white, 42, 'right'); t('l1deg', 6, 52, C.dim, 34, 'left');
+    if (title) this.text(x, title, cx - 20 * s, cy + 262 * s, { size: 34 * s, weight: 800, color: col, spacing: 2 });
+  },
+  /** one cell of the chart of compromises (slide 13): «>» — ANB above; angles left, mm right; ideal (2°) in red */
+  chartCell(x, cx, cy, r, { s = 1, ideal = false, hl = false } = {}) {
+    const col = ideal ? C.dev : hl ? C.line : '#ffffff', P = (dx, dy) => [cx + dx * s, cy + dy * s];
+    x.save(); x.globalAlpha = 0.9; x.fillStyle = 'rgba(12,22,38,0.92)'; x.strokeStyle = hl || ideal ? col : 'rgba(255,255,255,0.35)'; x.lineWidth = hl || ideal ? 3 : 1.5;
+    x.beginPath(); x.roundRect(...P(-90, -120), 180 * s, 240 * s, 14); x.fill(); x.stroke(); x.restore();
+    x.save(); x.strokeStyle = col; x.lineWidth = 4 * s; x.lineCap = 'round'; x.beginPath(); x.moveTo(...P(-20, -60)); x.lineTo(...P(25, 0)); x.lineTo(...P(-20, 60)); x.stroke(); x.restore();
+    const sg = (v) => String(v).replace('-', '−');
+    this.text(x, `${sg(r[0])}°`, ...P(0, -92), { size: 36 * s, weight: 800, color: ideal ? C.dev : C.line, shadow: false });
+    this.text(x, `${r[1]}°`, ...P(-34, -30), { size: 30 * s, weight: 700, color: col, shadow: false, align: 'right' });
+    this.text(x, sg(r[2]), ...P(34, -30), { size: 30 * s, weight: 700, color: col, shadow: false, align: 'left' });
+    this.text(x, `${r[3]}°`, ...P(-34, 34), { size: 30 * s, weight: 700, color: col, shadow: false, align: 'right' });
+    this.text(x, sg(r[4]), ...P(30, 78), { size: 28 * s, weight: 700, color: col, shadow: false, align: 'center' });
   },
 
   key(name) { const f = KEYS[name]; if (!f) throw new Error('no key ' + name); return f.call(this); },
@@ -242,18 +257,14 @@ export const KEYS = {
       this.text(x, 'STOP USING THE SAME TARGETS', 540, 1830, { size: 50, weight: 800, color: C.dev, maxW: 1000 });
     });
   },
-  P2_02() {   // Acceptable Compromise table (from the brief; layout to be matched to the lecture photo)
+  P2_02() {   // chart of compromises, chevron cells exactly as on the lecture handout (slide 13); ideal 2° red
     return this.renderComp(CAM.full, [{ P: ST.REF }], function (x) {
-      this.title(x, 'ACCEPTABLE COMPROMISE', 'STEINER', { size: 66 });
-      const rows = [[-1, 25, 7, 22, 3.25], [0, 24, 6, 23, 3.5], [1, 23, 5, 24, 3.75], [2, 22, 4, 25, 4], [3, 21, 3, 26, 4.25], [4, 20, 2, 27, 4.5], [5, 19, 1, 28, 4.75], [6, 18, 0, 29, 5], [7, 17, -1, 30, 5.25], [8, 16, -2, 31, 5.5]];
-      const xs = [150, 360, 560, 760, 950], y0 = 520;
-      ['ANB', 'U1–NA°', 'U1–NA mm', 'L1–NB°', 'L1–NB mm'].forEach((h, i) => this.text(x, h, xs[i], y0, { size: 34, weight: 800, color: i ? C.ang : C.line }));
-      rows.forEach((r, k) => {
-        const y = y0 + 80 + k * 84, hl = r[0] === 2 ? C.ang : (r[0] === 0 || r[0] === 6) ? C.line : null;
-        if (hl) { x.save(); x.globalAlpha = 0.18; x.fillStyle = hl; x.beginPath(); x.roundRect(60, y - 36, 960, 72, 14); x.fill(); x.restore(); }
-        r.forEach((v, i) => this.text(x, `${String(v).replace('-', '−')}${i === 0 ? '°' : (i === 1 || i === 3) ? '°' : ''}`, xs[i], y, { size: 42, weight: r[0] === 2 ? 800 : 600, color: '#ffffff' }));
-      });
-      this.text(x, 'на 1° ANB: U1 −1° / −1 mm · L1 +1° / +0.25 mm', 540, 1470, { size: 34, weight: 600, color: C.dim });
+      this.title(x, 'ACCEPTABLE COMPROMISE', 'ACCEPTABLE ARRANGEMENTS · STEINER', { size: 64 });
+      CHART.forEach((r, i) => this.chartCell(x, 140 + (i % 5) * 200, 640 + Math.floor(i / 5) * 300, r, { ideal: r[0] === 2, hl: r[0] === 0 || r[0] === 6 }));
+      this.text(x, 'IDEAL', 540, 470, { size: 34, weight: 800, color: C.dev, spacing: 4 });
+      this.text(x, 'угол U1–NA · мм U1–NA', 540, 1180, { size: 32, weight: 600, color: C.dim });
+      this.text(x, 'угол L1–NB · мм L1–NB', 540, 1226, { size: 32, weight: 600, color: C.dim });
+      this.text(x, 'на 1° ANB: U1 −1° / −1 mm · L1 +1° / +0.25 mm', 540, 1300, { size: 34, weight: 700, color: C.ang });
     }, { alpha: 0.1 });
   },
   P2_03() {   // ANB 6°: standard vs acceptable-compromise incisors (ghost = standard)
@@ -267,14 +278,17 @@ export const KEYS = {
       this.vals(x, [[`модель: U1–NA ${nice(c.U1NAdeg)}°/${nice(c.U1NAmm)} mm · L1–NB ${nice(c.L1NBdeg)}°/${nice(c.L1NBmm)} mm`, C.ang, 36], ['красный пунктир — стандарт 22°/4 и 25°/4 при том же скелете', C.dim, 30, 600]]);
     }, { alpha: 0.75 });
   },
-  P2_04() {   // chevrons — PROVISIONAL layout (to be matched to the lecture photograph)
+  P2_04() {   // chevron sequence for patient 2 — algorithm of slide 12; estimates ANB 4.5° / Pog −1 mm are a PROPOSAL (approval pending)
+    const r = chevrons({ anb: 4.5, u1mm: 12.5, u1deg: 35, l1mm: 15.5, l1deg: 43.5, pog: -1 }, { anbEnd: 4.5, pogEnd: -1 });
+    const f = (v) => (Math.round(v * 10) / 10).toString().replace('-', '−');
     return this.renderComp(CAM.full, [{ P: ST.REF }], function (x) {
-      this.title(x, 'CHEVRON DIAGRAM', 'черновая раскладка — сверить с фото лекции', { size: 66 });
-      this.chevron(x, 300, 640, { anb: '4.5°', u1mm: '12.5', u1deg: '35°', l1mm: '15.5', l1deg: '43.5°', pog: '−1' }, { title: 'PROBLEM', s: 0.85 });
-      this.chevron(x, 780, 640, { anb: '?', u1mm: '', u1deg: '', l1mm: '', l1deg: '', pog: '' }, { title: 'ANB', s: 0.85, hl: 'anb' });
-      this.chevron(x, 300, 1120, { anb: '', u1mm: '', u1deg: '', l1mm: '?', l1deg: '', pog: '?' }, { title: 'Pog', s: 0.85, hl: 'pog' });
-      this.chevron(x, 780, 1120, { anb: '', u1mm: '?', u1deg: '', l1mm: '?', l1deg: '', pog: '' }, { title: 'RESOLVED', s: 0.85, hl: 'l1' });
-      this.text(x, 'значения ANB / Pog / Resolved — после утверждения расчёта', 540, 1460, { size: 32, weight: 600, color: C.dev });
+      this.title(x, 'CHEVRON DIAGRAM', 'алгоритм слайда лекции · оценки — на утверждение', { size: 64 });
+      this.chevron(x, 300, 690, { anb: '4.5°', u1mm: '12.5', u1deg: '35°', l1mm: '15.5', l1deg: '43.5°', pog: '−1' }, { title: 'PROBLEM', s: 0.82 });
+      this.chevron(x, 790, 690, { anb: `${f(r.anb.anb)}°`, u1mm: `B ${f(r.anb.u1mm)}`, l1mm: `C ${f(r.anb.l1mm)}` }, { title: 'ANB', s: 0.82, hl: ['anb'] });
+      this.chevron(x, 300, 1170, { pog: `E ${f(r.pog.pog)}`, u1mm: `F ${f(r.pog.u1mm)}`, l1mm: `E ${f(r.pog.l1mm)}` }, { title: 'Pog', s: 0.82, hl: ['pog'] });
+      this.chevron(x, 790, 1170, { anb: `${f(r.resolved.anb)}°`, u1mm: `G ${f(r.resolved.u1mm)}`, u1deg: `I ${f(r.resolved.u1deg)}°`, l1mm: `H ${f(r.resolved.l1mm)}`, l1deg: `J ${f(r.resolved.l1deg)}°`, pog: `${f(r.resolved.pog)}` }, { title: 'RESOLVED', s: 0.82, hl: ['u1mm', 'l1mm'] });
+      this.text(x, 'F = E − (C − B)  ·  U1 = (B + F) / 2  ·  L1 = (C + E) / 2', 540, 1490, { size: 32, weight: 700, color: C.ang });
+      this.text(x, 'расчётный ориентир, не результат лечения', 540, 1540, { size: 30, weight: 600, color: C.dim });
     }, { alpha: 0.1 });
   },
   P2_05() {   // clinical case 2 → problem diagram

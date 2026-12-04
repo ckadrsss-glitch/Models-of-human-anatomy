@@ -41,8 +41,8 @@ const { ceph } = M;
 const BASE = { rot: 1.2567, chin: 5.4215, max: 0, u1: -5.3422, l1: -1.8033, u1v: 0, l1v: 0, nas: 7.9061, pal: 5.1282, u1t: 0, l1t: 0, pog: 0 };
 const fit = (keys, targets, base) => { const s = solve(ceph, base, keys, targets, { iters: 300 }); if (s.err > 1e-5) console.warn('residual', JSON.stringify(targets), s.err.toExponential(2)); return s.P; };
 // REF: Steiner's classical values (SNA 82, SNB 80, ANB 2, SN–GoGn 32, U1–NA 22°/4 mm, L1–NB 25°/4 mm); SN–OP left as measured
-const REF = fit(['max', 'nas', 'rot', 'chin', 'u1', 'u1t', 'l1', 'l1t'],
-  [['SNA', 82], ['SNB', 80], ['SNGoGn', 32], ['U1NAdeg', 22], ['U1NAmm', 4], ['L1NBdeg', 25], ['L1NBmm', 4], ['PPup', 0, 0.3]], BASE);
+const REF = fit(['max', 'nas', 'rot', 'chin', 'pog', 'u1', 'u1t', 'l1', 'l1t'],
+  [['SNA', 82], ['SNB', 80], ['SNGoGn', 32], ['U1NAdeg', 22], ['U1NAmm', 4], ['L1NBdeg', 25], ['L1NBmm', 4], ['PogNB', 4], ['PPup', 0, 0.3]], BASE);   // ideal tracing (slide 11): Pog–NB 4 = L1–NB 4
 const keepT = (P, extra = []) => [['U1NAdeg', ceph(P).U1NAdeg, 0.2], ['L1NBdeg', ceph(P).L1NBdeg, 0.2], ...extra];
 function caseFit(sk, dn) {
   const S1 = fit(['max', 'rot', 'chin', 'pog'], Object.entries(sk), REF); const c0 = ceph(REF);

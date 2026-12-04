@@ -12,7 +12,7 @@ const RENDER = q.has('render');
 const film = new Film();
 film.subtitles = q.has('subs');
 const $ = (id) => document.getElementById(id);
-const NAME = `CK_BIOMECHANICS_STEINER_PART${PART}_` + (LANG === 'en' ? 'EN' : 'RU');
+const NAME = (PART === 's' ? 'CK_BIOMECHANICS_STEINER_ANALYSIS_' : `CK_BIOMECHANICS_STEINER_PART${PART}_`) + (LANG === 'en' ? 'EN' : 'RU');
 
 install(film);
 $('stage').appendChild(film.out);

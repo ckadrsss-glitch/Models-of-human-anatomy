@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.log('pageerror', e.message));
-  await p.goto(`http://localhost:${port}/index.html?render=1&part=${process.env.PART || 1}`); await p.waitForFunction('window.ready===true', null, { timeout: 300000 });
+  await p.goto(`http://localhost:${port}/index.html?render=1&part=${process.env.PART || "s"}`); await p.waitForFunction('window.ready===true', null, { timeout: 300000 });
   const all = names.length ? names : await p.evaluate(async () => Object.keys((await import('/src/keys.js')).KEYS));
   for (const n of all) {
     const data = await p.evaluate((n) => { CK.key(n); return CK.grab('image/jpeg', 0.92); }, n);

@@ -44,18 +44,20 @@ Object.assign(Film.prototype, {
   sn(x, d, c, o = {}) { this.plane(x, d, c.S, c.N, -0.08, 1.12, { color: C.line, width: 5, ...o }); },
   na(x, d, c, o = {}) { this.plane(x, d, c.N, c.A, -0.05, 1.7, { color: C.line, width: 5, ...o }); },
   nb(x, d, c, o = {}) { this.plane(x, d, c.N, c.B, -0.05, 1.32, { color: C.line, width: 5, ...o }); },
-  axis(x, d, apex, tip, col = C.white, ext = 0.35) { this.plane(x, d, apex, tip, -ext, 1 + ext, { color: col, width: 4, glow: 0.3 }); },
+  axis(x, d, apex, tip, col = C.white, ext = 0.35, alpha = 1) { this.plane(x, d, apex, tip, -ext, 1 + ext, { color: col, width: 4, glow: 0.3, alpha }); },
   /** perpendicular distance from p to line a–b with a value tag */
-  perp(x, d, p, a, b, str, { col = C.ang, dx = 26, dy = 0, align = 'left', size = 40 } = {}) {
+  perp(x, d, p, a, b, str, { col = C.ang, dx = 26, dy = 0, align = 'left', size = 40, alpha = 1 } = {}) {
+    if (alpha <= 0.003) return;
     const f = foot(p, a, b), P = this.proj(d, p), Fp = this.proj(d, f);
-    this.line(x, Fp, P, { color: col, width: 4.5 }); this.dot(x, P, { r: 6, color: col }); this.dot(x, Fp, { r: 4, color: col });
-    if (str) this.text(x, str, (P[0] + Fp[0]) / 2 + dx, (P[1] + Fp[1]) / 2 + dy, { size, weight: 800, color: col, align });
+    this.line(x, Fp, P, { color: col, width: 4.5, alpha }); this.dot(x, P, { r: 6, color: col, alpha }); this.dot(x, Fp, { r: 4, color: col, alpha });
+    if (str) this.text(x, str, (P[0] + Fp[0]) / 2 + dx, (P[1] + Fp[1]) / 2 + dy, { size, weight: 800, color: col, align, alpha });
   },
   /** angle between two lines (p1→p2 and q1→q2) drawn at their intersection with a value */
-  lineAngle(x, d, p1, p2, q1, q2, str, { col = C.ang, radius = 60, lr = 1.9, size = 40, ldx = 0, ldy = 0, flipA = false, flipB = false } = {}) {
+  lineAngle(x, d, p1, p2, q1, q2, str, { col = C.ang, radius = 60, lr = 1.9, size = 40, ldx = 0, ldy = 0, flipA = false, flipB = false, alpha = 1, progress = 1 } = {}) {
+    if (alpha <= 0.003) return;
     const X = lineX(p1, [p2[0] - p1[0], p2[1] - p1[1]], q1, [q2[0] - q1[0], q2[1] - q1[1]]);
     const A = flipA ? [2 * X[0] - p2[0], 2 * X[1] - p2[1]] : p2, B = flipB ? [2 * X[0] - q2[0], 2 * X[1] - q2[1]] : q2;
-    this.angle(x, d, X, A, B, str, { color: col, radius, lr, size, ldx, ldy });
+    this.angle(x, d, X, A, B, str, { color: col, radius, lr, size, ldx, ldy, alpha, progress });
   },
   vals(x, rows, { y = 1400, w = 1000, alpha = 1 } = {}) { return this.panel(x, 540, y, rows.map(([t, c, s = 40, wgt = 800]) => ({ t, c, s, w: wgt, lh: s + 16 })), { w, alpha }); },
   incisorGhost(x, d, P, which, a = 0.6, col = C.white) {
@@ -99,9 +101,23 @@ Object.assign(Film.prototype, {
   },
 
   /** overjet: incisal edge of U1 → labial surface of L1, horizontal (as measured in ceph().overjet) */
-  ojMark(x, d, c, col = C.ang) {
+  ojMark(x, d, c, col = C.ang, alpha = 1) {
+    if (alpha <= 0.003) return;
     const a = this.proj(d, c.tipU), b = this.proj(d, [c.tipU[0] - c.overjet, c.tipU[1]]);
-    this.line(x, a, b, { color: col, width: 5 }); this.dot(x, a, { r: 6, color: col }); this.dot(x, b, { r: 6, color: col });
+    this.line(x, a, b, { color: col, width: 5, alpha }); this.dot(x, a, { r: 6, color: col, alpha }); this.dot(x, b, { r: 6, color: col, alpha });
+  },
+  /** right-hand tag column with a dark backing so values never sit on the face: rows [[text, color, size, alpha]] */
+  tags(x, xr, y0, rows, { a = 1, gap = 10 } = {}) {
+    if (a <= 0.003) return;
+    const vis = rows.filter((r) => (r[3] ?? 1) > 0.003);
+    if (!vis.length) return;
+    const w = Math.max(...vis.map((r) => this.tw(r[0], r[2] ?? 40, 800))) + 44;
+    let h = 18; vis.forEach((r) => (h += (r[2] ?? 40) + gap)); h += 8;
+    const al = Math.max(...vis.map((r) => r[3] ?? 1)) * a;
+    x.save(); x.globalAlpha = al * 0.86; x.fillStyle = 'rgba(10,18,32,0.9)'; x.strokeStyle = 'rgba(201,212,230,0.25)'; x.lineWidth = 1.5;
+    x.beginPath(); x.roundRect(xr - w + 22, y0 - 4, w, h, 16); x.fill(); x.stroke(); x.restore();
+    let y = y0 + 14;
+    for (const [t, c, s = 40, ra = 1] of rows) { if (ra <= 0.003) continue; this.text(x, t, xr, y + s / 2, { size: s, weight: 800, color: c, align: 'right', alpha: a * ra, shadow: false }); y += s + gap; }
   },
   key(name) { const f = KEYS[name]; if (!f) throw new Error('no key ' + name); return f.call(this); },
 });

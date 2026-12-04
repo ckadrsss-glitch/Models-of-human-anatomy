@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path');
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const { DURATION_OUT } = await import('../src/lang.js');   // FILM_LANG=en → English output clock
   const total = Math.round(DURATION_OUT * 30);
-  const LQ = `&part=${process.env.PART || 1}` + (process.env.FILM_LANG === 'en' ? '&lang=en' : '');
+  const LQ = `&part=${process.env.PART || "s"}` + (process.env.FILM_LANG === 'en' ? '&lang=en' : '');
   const from = +(process.argv[4] || 0), to = +(process.argv[5] || total);
   const todo = [];
   for (let i = from; i < to; i++) if (!fs.existsSync(path.join(out, `${String(i).padStart(5, '0')}.jpg`))) todo.push(i);

@@ -59,8 +59,8 @@ const STATES = {
   // vertical patterns (mandibular rotation)
   HYPO: fit(['rot'], [['SNGoGn', 25]], REF), HYPER: fit(['rot'], [['SNGoGn', 39]], REF),
   // example A: same U1–NA 22°, different position (bodily); lower incisors follow to keep the overjet
-  U1_M2: fit(['u1t', 'l1t'], [['U1NAmm', -2], ['U1NAdeg', 22], ['overjet', ceph(REF).overjet]], REF),
-  U1_P8: fit(['u1t', 'l1t'], [['U1NAmm', 8], ['U1NAdeg', 22], ['overjet', ceph(REF).overjet]], REF),
+  U1_M2: fit(['u1t', 'l1t', 'u1'], [['U1NAmm', -2], ['U1NAdeg', 22], ['overjet', ceph(REF).overjet]], REF),
+  U1_P8: fit(['u1t', 'l1t', 'u1'], [['U1NAmm', 8], ['U1NAdeg', 22], ['overjet', ceph(REF).overjet]], REF),
   // example B: same 4 mm, different inclination
   U1_40: fit(['u1', 'u1t'], [['U1NAdeg', 40], ['U1NAmm', 4]], REF),
   U1_03: fit(['u1', 'u1t'], [['U1NAdeg', 3], ['U1NAmm', 4]], REF),
@@ -70,8 +70,24 @@ const STATES = {
   CASE1: caseFit({ SNA: 88, SNB: 78, SNOP: 14, SNGoGn: 32, PogNB: 0 }, { U1NAdeg: 20, U1NAmm: 4, L1NBdeg: 45, L1NBmm: 12 }),
   CASE2: caseFit({ SNA: 83.5, SNB: 79, SNOP: 12.5, SNGoGn: 35, PogNB: -1 }, { U1NAdeg: 35, U1NAmm: 12.5, L1NBdeg: 43.5, L1NBmm: 15.5 }),
 };
+// ---- standalone film (rework): two CONDITIONAL patients with the same increased overjet, different causes
+function patient(sk, dn) {
+  const S1 = fit(['max', 'rot', 'chin', 'pog', 'gon'], Object.entries(sk), REF);
+  return fit(['u1', 'u1t', 'l1', 'l1t', 'l1v'], [...Object.entries(dn), ['tipDY', 2.0, 0.5]], S1);
+}
+// A — skeletal: retrognathic mandible (ANB 8°), hyperdivergent, upper incisors at the reference, lowers compensated
+STATES.PA = patient({ SNA: 82, SNB: 74, SNOP: 18, SNGoGn: 38, PogNB: 1 }, { U1NAdeg: 22, U1NAmm: 4, L1NBdeg: 32, overjet: 7 });
+// B — dental: skeleton close to the reference (ANB 3°), proclined and protruded upper incisors, same overjet
+STATES.PB = patient({ SNA: 82, SNB: 79, SNOP: 13, SNGoGn: 31, PogNB: 3 }, { U1NAdeg: 34, overjet: 7, L1NBdeg: 26, L1NBmm: 4.5 });
+// same ANB 2°, different jaw positions
+STATES.ANB2_HI = fit(['max', 'chin', 'rot'], [['SNA', 86], ['SNB', 84], ['SNGoGn', 32]], REF);
+STATES.ANB2_LO = fit(['max', 'chin', 'rot'], [['SNA', 78], ['SNB', 76], ['SNGoGn', 32]], REF);
+// vertical patterns with a matching occlusal plane (mandibular rotation + gonial angle)
+STATES.HYPO2 = fit(['rot', 'gon', 'chin'], [['SNGoGn', 25], ['SNOP', 9], ['SNB', 81]], REF);
+STATES.HYPER2 = fit(['rot', 'gon', 'chin'], [['SNGoGn', 39], ['SNOP', 19], ['SNB', 78]], REF);
 const tgt = (base, u, um, l, lm) => fit(['u1', 'u1t', 'l1', 'l1t', 'l1v'], [['U1NAdeg', u], ['U1NAmm', um], ['L1NBdeg', l], ['L1NBmm', lm], ['tipDY', 1.5, 0.5]], base);
 STATES.ANB0_STD = tgt(STATES.ANB0, 22, 4, 25, 4); STATES.ANB6_STD = tgt(STATES.ANB6, 22, 4, 25, 4);
+STATES.ANB2_HI = tgt(STATES.ANB2_HI, 22, 4, 25, 4); STATES.ANB2_LO = tgt(STATES.ANB2_LO, 22, 4, 25, 4);
 STATES.ANB0_AC = tgt(STATES.ANB0, 24, 6, 23, 3.5);
 // patient 2 with incisors at the Acceptable Compromise orientation for her ANB 4.5° (table, interpolated between 4° and 5°)
 STATES.CASE2_AC = tgt(STATES.CASE2, 19.5, 1.5, 27.5, 4.625); STATES.ANB6_AC = tgt(STATES.ANB6, 18, 0, 29, 5);

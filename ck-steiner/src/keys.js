@@ -98,6 +98,11 @@ Object.assign(Film.prototype, {
     this.text(x, sg(r[4]), ...P(30, 78), { size: 28 * s, weight: 700, color: col, shadow: false, align: 'center' });
   },
 
+  /** overjet: incisal edge of U1 → labial surface of L1, horizontal (as measured in ceph().overjet) */
+  ojMark(x, d, c, col = C.ang) {
+    const a = this.proj(d, c.tipU), b = this.proj(d, [c.tipU[0] - c.overjet, c.tipU[1]]);
+    this.line(x, a, b, { color: col, width: 5 }); this.dot(x, a, { r: 6, color: col }); this.dot(x, b, { r: 6, color: col });
+  },
   key(name) { const f = KEYS[name]; if (!f) throw new Error('no key ' + name); return f.call(this); },
 });
 
@@ -296,6 +301,110 @@ export const KEYS = {
       this.text(x, 'BIOLOGICAL LIMITS', 540, 860, { size: 76, weight: 800, color: C.line });
       this.text(x, 'DIAGNOSIS BEFORE MECHANICS', 540, 1000, { size: 62, weight: 800, color: '#ffffff' });
       drawLogo(x, 540, 1360, { scale: 0.7 });
+    }, { alpha: 0.12 });
+  },
+  // ======================= STANDALONE FILM (rework) — conditional patients A / B =======================
+  S_01() {   // hook: two conditional patients, same overjet 7 mm
+    return this.renderComp(CAM.pair, pairSk(ST.PA, ST.PB), function (x, items) {
+      items.forEach(([d, c], j) => {
+        this.soft(x, d, c, { fill: 0.16, edge: 0.65, clip: d.clip });
+        this.axis(x, d, c.apexU, c.tipU, C.white, 0.12); this.axis(x, d, c.apexL, c.tipL, C.white, 0.12);
+        this.ojMark(x, d, c);
+        const y0 = d.clip[0] + 100;
+        this.text(x, `ПАЦИЕНТ ${'AB'[j]}`, 1046, y0, { size: 48, weight: 800, color: C.white, align: 'right' });
+        this.text(x, 'условный пример', 1046, y0 + 54, { size: 34, weight: 600, color: C.dim, align: 'right' });
+        this.text(x, `OVERJET ${nice(c.overjet)} mm`, 1046, y0 + 120, { size: 46, weight: 800, color: C.ang, align: 'right' });
+      });
+      this.bigPill(x, 885, [['SAME OVERJET.', C.ang]], { size: 60 });
+    });
+  },
+  S_02() {   // hook 2: different causes; title over the continuing animation
+    return this.renderComp(CAM.pair, pairSk(ST.PA, ST.PB), function (x, items) {
+      items.forEach(([d, c], j) => {
+        this.soft(x, d, c, { fill: 0.12, edge: 0.5, clip: d.clip });
+        this.sn(x, d, c, { width: 3.5 }); this.na(x, d, c, { width: 3.5 }); this.nb(x, d, c, { width: 3.5 });
+        this.axis(x, d, c.apexU, c.tipU, j ? C.dev : C.white, 0.15); this.axis(x, d, c.apexL, c.tipL, C.white, 0.15);
+        const y0 = d.clip[0] + 100;
+        this.text(x, j ? 'ЗУБЫ' : 'ЧЕЛЮСТИ', 1046, y0, { size: 56, weight: 800, color: C.dev, align: 'right' });
+        this.text(x, j ? `U1–NA ${nice(c.U1NAdeg)}° / ${nice(c.U1NAmm)} mm` : `ANB ${nice(c.ANB)}°`, 1046, y0 + 64, { size: 42, weight: 800, color: C.ang, align: 'right' });
+      });
+      this.bigPill(x, 885, [['DIFFERENT CAUSES.', C.dev]], { size: 60 });
+      this.text(x, 'STEINER ANALYSIS', 540, 1640, { size: 72, weight: 800, spacing: 6 });
+    });
+  },
+  S_03() {   // same ANB 2°, different jaw positions
+    return this.renderComp(CAM.pair, pairSk(ST.ANB2_HI, ST.ANB2_LO), function (x, items) {
+      items.forEach(([d, c], j) => {
+        this.ghost(x, d, ST.REF, 0.45);
+        this.sn(x, d, c, { width: 3.5 }); this.na(x, d, c, { width: 3.5 }); this.nb(x, d, c, { width: 3.5 });
+        const y0 = d.clip[0] + 100;
+        this.text(x, `SNA ${nice(c.SNA)}°`, 1046, y0, { size: 46, weight: 800, color: C.ang, align: 'right' });
+        this.text(x, `SNB ${nice(c.SNB)}°`, 1046, y0 + 58, { size: 46, weight: 800, color: C.ang, align: 'right' });
+        this.text(x, `ANB ${nice(c.ANB)}°`, 1046, y0 + 124, { size: 52, weight: 800, color: C.line, align: 'right' });
+        this.text(x, j ? 'обе челюсти назад' : 'обе челюсти вперёд', 1046, y0 + 180, { size: 36, weight: 700, color: C.dim, align: 'right' });
+      });
+      this.bigPill(x, 885, [['SAME ANB.', C.line], [' DIFFERENT JAWS.', C.dev]], { size: 50 });
+      this.text(x, 'ANB не интерпретируют изолированно', 540, 1620, { size: 44, weight: 800, color: C.white, maxW: 1000 });
+    });
+  },
+  S_04() {   // vertical: hypo / normo / hyper with mandibular and occlusal planes
+    return this.renderComp(CAM.tri, triSk([ST.HYPO2, ST.REF, ST.HYPER2]), function (x, items) {
+      items.forEach(([d, c], j) => {
+        this.sn(x, d, c, { width: 3.5 });
+        this.plane(x, d, c.m6, c.p4, -2.6, 3.4, { color: C.line, width: 3.5, dash: [12, 8] });
+        this.plane(x, d, c.Go, c.Gn, -0.1, 1.15, { color: j === 1 ? C.line : C.dev, width: 4 });
+        const y0 = d.clip[0] + 80;
+        this.text(x, ['ГИПОДИВЕРГЕНТНЫЙ', 'НОРМОДИВЕРГЕНТНЫЙ', 'ГИПЕРДИВЕРГЕНТНЫЙ'][j], 1046, y0, { size: 38, weight: 800, color: j === 1 ? C.line : C.dev, align: 'right' });
+        this.text(x, `SN–GoGn ${nice(c.SNGoGn)}°`, 1046, y0 + 58, { size: 44, weight: 800, color: C.ang, align: 'right' });
+        this.text(x, `SN–OP ${nice(c.SNOP)}°`, 1046, y0 + 112, { size: 40, weight: 700, color: C.ang, align: 'right' });
+      });
+    });
+  },
+  S_05() {   // dental hook 2: same angle, different position (bodily)
+    return this.renderComp(CAM.teeth, [{ P: ST.U1_P8 }], function (x, [[d, c]]) {
+      this.na(x, d, c);
+      this.incisorGhost(x, d, ST.REF, 'U', 0.7);
+      this.axis(x, d, c.apexU, c.tipU);
+      this.lineAngle(x, d, c.apexU, c.tipU, c.N, c.A, `${nice(c.U1NAdeg)}°`, { radius: 70, lr: 1.9 });
+      this.perp(x, d, c.U1f, c.N, c.A, `${nice(c.U1NAmm)} mm`, { dx: 30, col: C.dev });
+      this.title(x, 'SAME ANGLE.', 'DIFFERENT POSITION.', { col: C.ang });
+      this.vals(x, [['U1–NA 22°:  4 mm → 8 mm', C.ang, 44], ['корпусное перемещение — наклон тот же', C.dim, 34, 600]]);
+    }, { alpha: 0.75 });
+  },
+  S_06() {   // clinical application: skeletal + vertical, A vs B
+    return this.renderComp(CAM.pair, pairSk(ST.PA, ST.PB), function (x, items) {
+      items.forEach(([d, c], j) => {
+        this.sn(x, d, c, { width: 3.5 }); this.na(x, d, c, { width: 3.5 }); this.nb(x, d, c, { width: 3.5 });
+        this.plane(x, d, c.Go, c.Gn, -0.1, 1.15, { color: j ? C.line : C.dev, width: 3.5 });
+        const y0 = d.clip[0] + 100, bad = (v) => (v ? C.dev : C.line);
+        this.text(x, `ПАЦИЕНТ ${'AB'[j]}`, 1046, y0, { size: 44, weight: 800, color: C.white, align: 'right' });
+        this.text(x, `ANB ${nice(c.ANB)}°`, 1046, y0 + 62, { size: 50, weight: 800, color: bad(c.ANB > 4), align: 'right' });
+        this.text(x, `SNB ${nice(c.SNB)}°`, 1046, y0 + 118, { size: 40, weight: 700, color: bad(c.SNB < 77), align: 'right' });
+        this.text(x, `SN–GoGn ${nice(c.SNGoGn)}°`, 1046, y0 + 168, { size: 40, weight: 700, color: bad(c.SNGoGn > 36), align: 'right' });
+      });
+      this.bigPill(x, 885, [['SKELETON', C.line], [' · ', C.dim], ['VERTICAL', C.line]], { size: 50 });
+    });
+  },
+  S_07() {   // clinical application: incisors, compensation, profile
+    return this.renderComp(CAM.pair, pairSk(ST.PA, ST.PB), function (x, items) {
+      items.forEach(([d, c], j) => {
+        this.soft(x, d, c, { fill: 0.16, edge: 0.65, clip: d.clip });
+        this.na(x, d, c, { width: 3.5 }); this.nb(x, d, c, { width: 3.5 });
+        this.axis(x, d, c.apexU, c.tipU, j ? C.dev : C.white, 0.15); this.axis(x, d, c.apexL, c.tipL, j ? C.white : C.dev, 0.15);
+        const y0 = d.clip[0] + 100;
+        this.text(x, `U1–NA ${nice(c.U1NAdeg)}° / ${nice(c.U1NAmm)} mm`, 1046, y0, { size: 40, weight: 800, color: j ? C.dev : C.line, align: 'right' });
+        this.text(x, `L1–NB ${nice(c.L1NBdeg)}° / ${nice(c.L1NBmm)} mm`, 1046, y0 + 56, { size: 40, weight: 800, color: j ? C.line : C.dev, align: 'right' });
+        this.text(x, j ? 'проклинация U1' : 'компенсация L1', 1046, y0 + 112, { size: 38, weight: 800, color: C.ang, align: 'right' });
+        this.text(x, `губы к S-line: ${r1(c.ULs)} / ${r1(c.LLs)} mm`, 1046, y0 + 164, { size: 34, weight: 700, color: C.soft, align: 'right' });
+      });
+      this.bigPill(x, 885, [['SAME OVERJET', C.ang], [' ≠ ', C.dim], ['SAME PLAN', C.dev]], { size: 50 });
+    });
+  },
+  S_08() {   // final typography + logo
+    return this.renderComp(CAM.full, [{ P: ST.REF }], function (x) {
+      this.text(x, 'UNDERSTAND THE PATIENT.', 540, 760, { size: 70, weight: 800, color: C.line, maxW: 1000 });
+      this.text(x, 'NOT JUST THE NUMBERS.', 540, 880, { size: 70, weight: 800, color: C.ang, maxW: 1000 });
+      drawLogo(x, 540, 1300, { scale: 0.7 });
     }, { alpha: 0.12 });
   },
 };

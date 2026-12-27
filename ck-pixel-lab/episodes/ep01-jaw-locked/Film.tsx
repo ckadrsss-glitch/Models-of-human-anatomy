@@ -5,7 +5,7 @@ import {camera, dither, easeIn, easeInOut, easeOut, glitch, mosaic, prog, shade,
 import {type Ctx, NATIVE, PixelStage, type Sprites} from '../../engine/ts/PixelStage';
 import tmj from '../../public/ep01/tmj.json';
 import raw from './beatmap.json';
-import {bracket, close, LAST_OPEN, lockedTitle, profile, room, section, seq, SPRITES, TMJ_N} from './Episode';
+import {bracket, close, LAST_OPEN, profile, room, section, seq, SPRITES, TMJ_N} from './Episode';
 
 const beatmap = raw as Beatmap;
 export const FILM_FRAMES = Math.round(beatmap.duration * NATIVE.fps);

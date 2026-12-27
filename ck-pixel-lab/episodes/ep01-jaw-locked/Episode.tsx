@@ -2,14 +2,14 @@ import {useCallback} from 'react';
 import {type Beatmap, cueSheet} from '../../engine/ts/beatmap';
 import {camera, dither, easeIn, easeInOut, easeOut, glitch, mosaic, prog, shade, shake, slam} from '../../engine/ts/fx';
 import {type Ctx, NATIVE, PixelStage, type Sprites} from '../../engine/ts/PixelStage';
-import beatmap from './beatmap.prototype.json';
+import beatmap from './beatmap.animatic.json';
 import tmj from '../../public/ep01/tmj.json';
 
 const {width: W, height: H} = NATIVE;
-const TMJ_N = tmj.length;
-const LAST_OPEN = 7; // tmj_07 = physiological maximum opening, TMJ_N-1 = dislocated
-const seq = (p: string, n: number, pad = 0) => Array.from({length: n}, (_, i) => `${p}${String(i).padStart(pad, '0')}`);
-const SPRITES = [
+export const TMJ_N = tmj.length;
+export const LAST_OPEN = 7; // tmj_07 = physiological maximum opening, TMJ_N-1 = dislocated
+export const seq = (p: string, n: number, pad = 0) => Array.from({length: n}, (_, i) => `${p}${String(i).padStart(pad, '0')}`);
+export const SPRITES = [
 	'room_bg', 'room_couch', ...seq('body_', 7), 'room_arm', 'room_fg', 'cat_sleep', 'cat_awake', ...seq('headS_', 9),
 	...['yawn0', 'yawn1', 'yawn2', 'strain', 'half', 'wide', 'left', 'right', 'down'].map((n) => `close_${n}`),
 	'close_bg', 'burst', 't_jaw', 't_locked', 'prof_skin', 'prof_muscle', 'prof_bone',
@@ -18,7 +18,7 @@ const SPRITES = [
 ];
 
 /* ---------- scene painters (world space, 1 unit = 1 native px) ---------- */
-const room = (c: Ctx, s: Sprites, o: {head: number; breath?: number; cat?: string; arm?: number}) => {
+export const room = (c: Ctx, s: Sprites, o: {head: number | string; breath?: number; cat?: string; arm?: number}) => {
 	const b = o.breath ?? 0;
 	c.drawImage(s.room_bg, 0, 0);
 	c.drawImage(s.room_couch, 0, 0);
@@ -28,11 +28,11 @@ const room = (c: Ctx, s: Sprites, o: {head: number; breath?: number; cat?: strin
 	c.drawImage(s.room_arm, 0, 0);
 	c.drawImage(s.room_fg, 0, 0);
 };
-const close = (c: Ctx, s: Sprites, pose: string, bg = 'close_bg', dx = 0, dy = 0) => {
+export const close = (c: Ctx, s: Sprites, pose: string, bg = 'close_bg', dx = 0, dy = 0) => {
 	c.drawImage(s[bg], 0, 0);
 	c.drawImage(s[`close_${pose}`], 10 + dx, 104 + dy);
 };
-const profile = (c: Ctx, s: Sprites, skin: number, muscle: number) => {
+export const profile = (c: Ctx, s: Sprites, skin: number, muscle: number) => {
 	c.drawImage(s.tmj_bg, 0, 0);
 	c.drawImage(s.prof_bone, 0, 0);
 	// tissue peels outward from the joint
@@ -41,17 +41,17 @@ const profile = (c: Ctx, s: Sprites, skin: number, muscle: number) => {
 	wipe(muscle, s.prof_muscle);
 	wipe(skin, s.prof_skin);
 };
-const section = (c: Ctx, s: Sprites, i: number, panX: number) => {
+export const section = (c: Ctx, s: Sprites, i: number, panX: number) => {
 	c.drawImage(s.tmj_bg, -Math.round(panX * 0.3), 0);
 	c.drawImage(s.tmj_bg, -Math.round(panX * 0.3) + 340, 0);
 	c.drawImage(s[`tmj_${String(i).padStart(2, '0')}`], -Math.round(panX), 0);
 };
-const bracket = (c: Ctx, s: Sprites, i: number, panX: number, grow = 0) => {
+export const bracket = (c: Ctx, s: Sprites, i: number, panX: number, grow = 0) => {
 	const [x, y] = tmj[i];
 	const im = s.bracket;
 	c.drawImage(im, Math.round(x - panX - im.width / 2 - grow), Math.round(y - im.height / 2 - grow), im.width + grow * 2, im.height + grow * 2);
 };
-const lockedTitle = (c: Ctx, s: Sprites, f: number, hit: number, gap: number) => {
+export const lockedTitle = (c: Ctx, s: Sprites, f: number, hit: number, gap: number) => {
 	slam(c, s.t_jaw, W / 2, 50, f, hit);
 	slam(c, s.t_locked, W / 2, 107, f, hit + gap);
 };

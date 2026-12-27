@@ -2,7 +2,7 @@
 """Music -> beatmap.json (Librosa). Finds real onsets, bass accents and section changes, then snaps every scripted cue
 to an actual accent. No fixed BPM is assumed: tempo is reported only as information.
 usage: analyze_audio.py AUDIO EPISODE_DIR [--start s] [--duration s]   needs EPISODE_DIR/cues.script.json"""
-import argparse, json, pathlib, sys
+import argparse, json, pathlib, shutil, sys
 import numpy as np, librosa
 ap = argparse.ArgumentParser(); ap.add_argument("audio"); ap.add_argument("episode"); ap.add_argument("--start", type=float, default=0); ap.add_argument("--duration", type=float); a = ap.parse_args()
 FPS, HOP = 30, 256; ep = pathlib.Path(a.episode)
@@ -36,5 +36,7 @@ for i, c in enumerate(script):
 j = int(D[-1].argmin()); pick = [0]*n
 for i in range(n-1, -1, -1): pick[i] = j; j = B[i, j]
 tempo = float(np.atleast_1d(librosa.feature.tempo(y=y, sr=sr))[0])
-out = dict(source=pathlib.Path(a.audio).name, fps=FPS, duration=round(dur, 3), tempo_estimate=round(tempo, 1), cues={c["name"]: ev[p]["t"] for c, p in zip(script, pick)}, onsets=ev, transitions=[round(t, 3) for t in tr])
+pub = pathlib.Path(__file__).resolve().parents[1]/"public/audio"; pub.mkdir(parents=True, exist_ok=True); src = pathlib.Path(a.audio).resolve()
+if src.parent != pub: shutil.copy(src, pub/src.name)          # git-ignored: music is never committed
+out = dict(source=src.name, start=a.start, fps=FPS, duration=round(dur, 3), tempo_estimate=round(tempo, 1), cues={c["name"]: ev[p]["t"] for c, p in zip(script, pick)}, onsets=ev, transitions=[round(t, 3) for t in tr])
 (ep/"beatmap.json").write_text(json.dumps(out, indent=1)); print(f"{len(bass)} bass / {len(full)} full-band accents, {len(tr)} transitions, {n} cues snapped -> {ep/'beatmap.json'}")

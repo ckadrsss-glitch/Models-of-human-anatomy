@@ -19,4 +19,10 @@ crest = 178; c = [t.centre(p)[0] for p in P]; rep("closed: head in fossa, behind
 v = R_/"out/EP01_animatic_5s.mp4"
 if v.exists():
     j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", v])); s = j["streams"][0]; rep("animatic spec", (s["width"], s["height"], s["r_frame_rate"], s["nb_frames"], s["pix_fmt"], len(j["streams"])) == (1080, 1920, "30/1", "150", "yuv420p", 1), f"{int(j['format']['size'])/1e6:.1f} MB, silent")
+v = R_/"out/EP01_film.mp4"
+if v.exists():
+    j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", v])); s = next(x for x in j["streams"] if x["codec_type"] == "video"); n = int(s["nb_frames"]); mb = int(j["format"]["size"])/1e6
+    rep("film spec", (s["width"], s["height"], s["r_frame_rate"], s["pix_fmt"]) == (1080, 1920, "30/1", "yuv420p") and 750 <= n <= 1050 and mb < 25, f"{n/30:.1f} s, {mb:.1f} MB, audio: {any(x['codec_type'] == 'audio' for x in j['streams'])}")
+    g = lambda k: np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", v, "-vf", f"select=eq(n\\,{k}),scale=270:480:flags=neighbor", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]), np.uint8).astype(int)
+    df = np.abs(g(0)-g(n-1)); rep("seamless loop: last frame = first frame", (df > 40).mean() < .002, f"mean diff {df.mean():.2f}/255")
 sys.exit(not ok)

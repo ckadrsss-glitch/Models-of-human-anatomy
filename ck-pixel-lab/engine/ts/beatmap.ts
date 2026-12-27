@@ -1,6 +1,7 @@
 /** beatmap.json contract shared by tools/analyze_audio.py and every episode. Times are seconds from the start of the edit. */
 export type Beatmap = {
 	source: string | null; // null = visual prototype, timing is NOT musical
+	start?: number; // offset into the audio file
 	fps: number;
 	duration: number;
 	cues: Record<string, number>;

@@ -17,13 +17,14 @@
 | Condyle lies anterior to the articular eminence, articular surfaces separated, fixed there | PMC2925850, PMC12013238, PMC10499274 | `tmj.py` pose `dislocated` |
 | Mouth cannot be closed | PMC2925850, PMC10499274 | locked rig, jaw = 1 |
 | Bilateral: open bite, prognathic lower jaw. Unilateral: chin deviates | PMC3127760 | bilateral case, so no deviation is drawn |
-| After care: soft diet, avoid wide yawning, support the chin | PMC13238142 | recovery scene (final film) |
+| After care: soft diet, avoid wide yawning, support the chin | PMC13238142 | not shown; the film says only AFTER MEDICAL CARE |
 
 ## Rules enforced
 
 * Temporal bone is pixel-identical in every pose; condyle, neck and ramus move as one rigid body (`tools/qa.py`).
 * Physiological opening = rotation + translation to the eminence crest; dislocation = whole head past the crest and risen in front of it.
 * Dislocation is not disc displacement: the disc travels with the condyle in every pose. Disc position in a real dislocation varies; this is schematic.
+* The recovery scene shows the restored position after care, without hands or technique.
 * No click is shown or implied. No reduction manoeuvre is shown; the clinician palpates in front of the ear and keeps records.
 
 ## Geometry

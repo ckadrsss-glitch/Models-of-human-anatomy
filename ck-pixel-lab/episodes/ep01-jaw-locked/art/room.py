@@ -150,6 +150,9 @@ def cat(state="sleep"):
     if state == "sleep":
         for x in (11, 26): o.fill(o.stroke([(x-4, 32), (x, 34), (x+4, 32)], 1), INK)
         o.fill(o.stroke([(15, 41), (18, 42), (21, 41)], 1), INK)
+    elif state == "yawn":
+        for x in (11, 26): o.fill(o.stroke([(x-4, 28), (x, 26), (x+4, 29)], 2), INK)
+        m = o.ell(19, 40, 7, 8); o.fill(m, MU[0]); o.outline(m); o.fill(o.ell(19, 45, 4, 3), CO[4]); o.fill(o.rect(14, 33, 2, 4) | o.rect(22, 33, 2, 4), GR[5]); o.fill(o.rect(17, 29, 4, 2), CO[4])
     else:
         for x in (11, 26): e = o.ell(x+.5, 29, 5, 5.6); o.fill(e, LA[3]); o.outline(e); o.fill(o.ell(x+.5, 29, 1.7, 2.4), INK); o.fill(o.rect(x-2, 26, 2, 2), GR[5])
         o.fill(o.ell(18.5, 39, 2.4, 2.4), MU[0])

@@ -6,7 +6,7 @@ SK, HR, TL, NT, MU, BN, GR, RD, CY = (R[k] for k in "skin hair teal night muscle
 
 MAX = dict(skin=SK, hair=HR, style='messy')
 DOC = dict(skin=[HR[0], SK[0], SK[1], SK[2], SK[3], SK[4], SK[5]], hair=[NT[0], NT[1], NT[2], NT[3], NT[4]], style='bun')
-def face(o, X, Y, s=1., jaw=0., lid=1., gaze=(0, 0), raise_=0., worry=0., squint=0., tears=0, sweat=0, blush=0, rot=0, rim=NT[5], neck=True, ears=True, look=MAX):
+def face(o, X, Y, s=1., jaw=0., lid=1., gaze=(0, 0), raise_=0., worry=0., squint=0., tears=0, sweat=0, blush=0, rot=0, rim=NT[5], neck=True, ears=True, look=MAX, smile=0.):
     """draw head with origin (between the eyes) at X,Y"""
     SK, HR, style = look['skin'], look['hair'], look['style']; big = s > .6; J = jaw
     T = lambda pts, sx=1: xf(pts, s, X, Y, rot, sx)
@@ -91,8 +91,10 @@ def face(o, X, Y, s=1., jaw=0., lid=1., gaze=(0, 0), raise_=0., worry=0., squint
         for y in (-52, -45): o.fill(o.stroke(T([(-13, y), (-4, y-3), (5, y-3), (14, y)]), 1) & F & ~bh | False & F, SK[2])
     # --- mouth
     if J < .08:
-        o.fill(o.stroke(T([(-19, 62), (-7, 64), (0, 62.5), (8, 64), (20, 60)]), lw(2.6)), SK[0])
-        if big: o.fill(o.stroke(T([(-9, 71), (0, 73), (9, 71)]), 2), SK[2]); o.fill(o.stroke(T([(-8, 67), (0, 68), (7, 67)]), 2), SK[5])
+        o.fill(o.stroke(T([(-19-4*smile, 62-7*smile), (-9, 64+smile*2), (0, 62.5+smile*4), (9, 64+smile*2), (20+4*smile, 60-6*smile)]), lw(2.6)), SK[0])
+        if big: o.fill(o.stroke(T([(-9, 71), (0, 73), (9, 71)]), 2), SK[2]); o.fill(o.stroke(T([(-8, 67+smile*3), (0, 68+smile*4), (7, 67+smile*3)]), 2), SK[5])
+        if big and smile:
+            for k in (-1, 1): o.fill(o.stroke(T([(k*26, 46), (k*30, 54), (k*27, 61)]), 2), SK[2 if k < 0 else 1])
     else:
         t, b = 57-J*6, 66+J*66; w = 22+J*10; m = (t+b)/2
         LP = o.poly(T([(-w-4, m-4), (-w+3, t+3-J*2), (-9, t-4), (0, t-2), (9, t-4), (w-3, t+3-J*2), (w+4, m-4), (w+1, b-10*J), (w*.55, b+5), (0, b+7), (-w*.55, b+5), (-w-1, b-10*J)]))

@@ -2,7 +2,7 @@
 
 Vertical medical cartoons as an 8-bit-inspired retro game. **EP.01 — JAW LOCKED** (anterior TMJ dislocation).
 
-Status: **style approval** — 4 keyframes + 5 s silent animatic in `docs/preview/`. The final film is not rendered.
+Status: style approved. Full 30 s film assembled **silent** (`docs/preview/EP01_film_silent.mp4`); its timing is a prototype until the music file is supplied.
 
 ## CK PIXEL ENGINE
 
@@ -26,15 +26,21 @@ npm run keyframes; npm run animatic; npm run qa
 
 ## Music
 
-No audio is stored here. `beatmap.prototype.json` holds hand-set animation times (`source: null`), **not beats**.
-With the supplied fragment: `python tools/analyze_audio.py public/audio/<file> episodes/ep01-jaw-locked` detects real
-onsets, bass accents and section changes and snaps every event of `cues.script.json` to one of them.
+No audio is stored here. While `beatmap.json` has `source: null`, its times come from `tools/prototype_beatmap.py` and are **not beats**.
+With the supplied fragment (25-35 s):
+
+```bash
+python tools/analyze_audio.py <file> episodes/ep01-jaw-locked [--start s] [--duration s]
+npm run film && npm run qa
+```
+
+Every event of `cues.script.json` is moved onto a detected accent, film length follows the fragment, and the track is muxed in.
 
 ## Licences
 
 * Lateral skull and mandible sprites (`prof_bone`, `prof_muscle`, `prof_skin` mouth interior, `cl_bg` radiograph) are rendered from the
   Z-Anatomy mesh, CC BY-SA 4.0, derived from BodyParts3D © DBCLS (CC BY-SA 2.1 JP). They are adaptations:
-  **attribution and share-alike apply**, and the final film needs an on-screen credit.
+  **attribution and share-alike apply**, credited on screen in scene 3.
 * Characters, sets, typeface and the TMJ section are original drawings; no third-party game assets.
 * Remotion has its own licence (free for individuals and small companies).
 

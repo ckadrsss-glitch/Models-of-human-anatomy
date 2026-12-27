@@ -1,0 +1,12 @@
+{
+  "source": null,
+  "note": "VISUAL PROTOTYPE. No audio was supplied: these are hand-set animation times, not beats. Replaced by beatmap.json from tools/analyze_audio.py.",
+  "fps": 30,
+  "duration": 5.0,
+  "cues": {
+    "yawn": 0.1, "zoom_face": 1.1, "strain": 1.55, "lock": 1.7, "locked_text": 1.87,
+    "eyes_open": 2.5, "look_left": 2.67, "look_right": 2.83, "look_down": 3.0,
+    "profile": 3.17, "peel_skin": 3.33, "peel_muscle": 3.6, "dive": 3.8,
+    "section": 4.0, "condyle_move": 4.1, "condyle_lock": 4.57
+  }
+}

@@ -4,6 +4,16 @@ Vertical medical cartoons as an 8-bit-inspired retro game. **EP.01 — JAW LOCKE
 
 Status: EP.01 finished, 32 s, synced to the supplied track. Only the silent prototype is stored here (`docs/preview/EP01_film_silent.mp4`): music is never committed.
 
+**V2** (`episodes/ep01-jaw-locked/v2/`, composition `EP01-Film-V2`, 35 s) adds the mechanism, muscle spasm, professional reduction and
+aftercare. V1 is untouched; V2 reuses its sprites and keeps its own art, cues, beatmap and `public/ep01/v2`.
+
+```bash
+python episodes/ep01-jaw-locked/v2/build_assets.py                          # sprites, ~30 s
+python tools/analyze_audio.py <file> episodes/ep01-jaw-locked/v2 --start 6 --duration 35
+bash tools/render.sh film-v2                                                # out/EP01_film_V2.mp4
+python tools/qa_v2.py art & python tools/qa_v2.py film
+```
+
 ## CK PIXEL ENGINE
 
 | Layer | Files | Role |
@@ -40,7 +50,7 @@ Every event of `cues.script.json` is moved onto a detected accent, film length f
 
 ## Licences
 
-* Lateral skull and mandible sprites (`prof_bone`, `prof_muscle`, `prof_skin` mouth interior, `cl_bg` radiograph) are rendered from the
+* Lateral skull and mandible sprites (`prof_bone`, `prof_muscle`, `prof_skin` mouth interior, `cl_bg` radiograph, V2 `h_*`, `sp_*`) are rendered from the
   Z-Anatomy mesh, CC BY-SA 4.0, derived from BodyParts3D © DBCLS (CC BY-SA 2.1 JP). They are adaptations:
   **attribution and share-alike apply**, credited on screen in scene 3.
 * Characters, sets, typeface and the TMJ section are original drawings; no third-party game assets.

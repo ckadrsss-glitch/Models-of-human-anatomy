@@ -76,7 +76,7 @@ const animatic = (c: Ctx, f: number, s: Sprites) => {
 		c.translate(x, y);
 		if (f - K.lock === 1) { c.fillStyle = '#fff0b8'; c.fillRect(-9, -9, W + 18, H + 18); c.drawImage(s.close_yawn2, 10, 104); }
 		else close(c, s, 'yawn2', 'burst');
-		lockedTitle(c, s, f, at('locked_text') - 3, 3);
+		lockedTitle(c, s, f, at('locked_text'), 3);
 		c.setTransform(1, 0, 0, 1, 0, 0);
 	} else if (f < K.prof) {
 		const pose = f >= at('look_down') ? 'down' : f >= at('look_right') ? 'right' : f >= at('look_left') ? 'left' : f < K.eyes + 2 ? 'half' : 'wide';
@@ -101,7 +101,7 @@ const animatic = (c: Ctx, f: number, s: Sprites) => {
 		c.translate(x, y);
 		section(c, s, i, pan);
 		if (f >= b && (f - b < 4 || (f - b) % 6 < 4)) bracket(c, s, TMJ_N - 1, pan, Math.max(0, 8 - (f - b) * 3));
-		slam(c, s.t_tmj, W / 2, 50, f, K.sec + 1, 2);
+		slam(c, s.t_tmj, W / 2, 50, f, K.sec + 3, 2);
 		c.setTransform(1, 0, 0, 1, 0, 0);
 		if (f < b && Math.floor(f / 4) % 2 === 0) c.drawImage(s.t_replay, 8, 82);
 		mosaic(c, f - K.sec < 3 ? 11 - (f - K.sec) * 4 : 1);

@@ -92,10 +92,10 @@ export const shake = (frame: number, hit: number, amp: number, len: number) => {
 	return [Math.round((rnd(frame) - 0.5) * 2 * a), Math.round((rnd(frame + 99) - 0.5) * 2 * a)] as const;
 };
 
-/** Centred lettering slam: scales down onto the page from `from`x. */
+/** Centred lettering slam: flies in for 3 frames and lands exactly on `hit`. */
 export const slam = (ctx: Ctx, im: HTMLImageElement, x: number, y: number, frame: number, hit: number, from = 3) => {
-	if (frame < hit) return;
-	const z = Math.max(1, Math.round((from - (from - 1) * easeOut(prog(frame, hit, hit + 4))) * 4) / 4);
+	if (frame < hit - 3) return;
+	const z = Math.max(1, Math.round((from - (from - 1) * easeIn(prog(frame, hit - 4, hit))) * 4) / 4);
 	ctx.drawImage(im, Math.round(x - (im.width * z) / 2), Math.round(y - (im.height * z) / 2), Math.round(im.width * z), Math.round(im.height * z));
 };
 

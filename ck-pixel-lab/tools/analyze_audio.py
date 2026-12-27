@@ -4,7 +4,7 @@ to an actual accent. No fixed BPM is assumed: tempo is reported only as informat
 usage: analyze_audio.py AUDIO EPISODE_DIR [--start s] [--duration s]   needs EPISODE_DIR/cues.script.json"""
 import argparse, json, pathlib, shutil, sys
 import numpy as np, librosa
-ap = argparse.ArgumentParser(); ap.add_argument("audio"); ap.add_argument("episode"); ap.add_argument("--start", type=float, default=0); ap.add_argument("--duration", type=float); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("audio"); ap.add_argument("episode"); ap.add_argument("--start", type=float, default=0); ap.add_argument("--duration", type=float); ap.add_argument("--cues", default="cues.script.json"); a = ap.parse_args()
 FPS, HOP = 30, 256; ep = pathlib.Path(a.episode)
 y, sr = librosa.load(a.audio, sr=22050, mono=True, offset=a.start, duration=a.duration); dur = len(y)/sr
 if dur < 25: print(f"warning: clip is {dur:.1f}s, the episode needs 25-35s", file=sys.stderr)
@@ -21,12 +21,14 @@ if not ev: sys.exit("no musical accents found in this clip")
 # sections: chroma + timbre agglomerative boundaries
 C = np.vstack([librosa.util.normalize(librosa.feature.chroma_cqt(y=y, sr=sr, hop_length=1024), axis=0), librosa.util.normalize(librosa.feature.mfcc(y=y, sr=sr, hop_length=1024), axis=0)])
 k = max(2, min(8, int(dur//4))); tr = librosa.frames_to_time(librosa.segment.agglomerative(C, k), sr=sr, hop_length=1024).tolist()[1:]
-script = json.loads((ep/"cues.script.json").read_text())["cues"]      # [{name, at (0..1 of the edit), weight, band?}] in order
+script = json.loads((ep/a.cues).read_text())["cues"]      # [{name, at (0..1 of the edit), weight, band?}] in order
 # order-preserving assignment (dynamic programming): strong cues -> strong accents, minimal drift, one accent per cue
 n, m = len(script), len(ev)
 if m < n: sys.exit(f"only {m} accents for {n} cues: use a longer or more rhythmic fragment")
 INF = 1e9; D = np.full((n, m), INF); B = np.zeros((n, m), int)
-def cost(c, e): return abs(e["t"]-c["at"]*dur)*1.0+c["weight"]*(1-e["strength"])*2.2+(.6 if c.get("band") and c["band"] != e["band"] else 0)
+def cost(c, e):
+    if "t" in c: return abs(e["t"]-c["t"])*20          # directed cue: nearest real transient
+    return abs(e["t"]-c["at"]*dur)*1.0+c["weight"]*(1-e["strength"])*2.2+(.6 if c.get("band") and c["band"] != e["band"] else 0)
 for i, c in enumerate(script):
     best, arg = INF, -1
     for j, e in enumerate(ev):

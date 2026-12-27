@@ -2,7 +2,7 @@
 
 Vertical medical cartoons as an 8-bit-inspired retro game. **EP.01 — JAW LOCKED** (anterior TMJ dislocation).
 
-Status: style approved. Full 30 s film assembled **silent** (`docs/preview/EP01_film_silent.mp4`); its timing is a prototype until the music file is supplied.
+Status: EP.01 finished, 32 s, synced to the supplied track. Only the silent prototype is stored here (`docs/preview/EP01_film_silent.mp4`): music is never committed.
 
 ## CK PIXEL ENGINE
 
@@ -33,6 +33,8 @@ With the supplied fragment (25-35 s):
 python tools/analyze_audio.py <file> episodes/ep01-jaw-locked [--start s] [--duration s]
 npm run film && npm run qa
 ```
+
+EP.01 uses `--start 6 --duration 32 --cues cues.aura-farming.json`. Put the audio in `public/audio/` before rendering; `tools/sync_check.py` measures sync in the finished MP4.
 
 Every event of `cues.script.json` is moved onto a detected accent, film length follows the fragment, and the track is muxed in.
 
